@@ -1,0 +1,12 @@
+# 複製成 wrangler.toml（不要提交），填入你的值，然後在 auth/ 目錄執行：npx wrangler pages deploy
+name = "你的-pages-專案名"
+pages_build_output_dir = "../site/public"
+compatibility_date = "2026-11-01"
+
+[vars]
+GOOGLE_CLIENT_ID = "xxxxxxxx.apps.googleusercontent.com"
+ALLOWED_DOMAIN = "your-school.edu.tw"
+# 選用：網域內要擋掉的帳號（比對 @ 前面那段）。下例擋掉以入學年 100～200 開頭的學生帳號
+# BLOCKED_ACCOUNT_PATTERN = '^(1[0-9]{2}|200)'
+# 選用：另外放行的個人帳號（逗號分隔的完整信箱）
+# ALLOWED_EMAILS = "someone@gmail.com"

@@ -1,0 +1,36 @@
+# 把 site/public 部署成 GitHub Pages（示範站）。部署前先跑 npm test。
+# 注意：Pages 是公開網站。這個 workflow 只會發布 repo 內的虛構範本；真實課表（含教師姓名）請勿用這種方式公開，見 docs/部署到GitHub-Pages.md。
+name: Deploy demo to GitHub Pages
+
+on:
+  workflow_dispatch: # 手動執行；要在 Settings → Pages 啟用 GitHub Actions 後才會成功（私人 repo 需付費方案）
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm test
+      - name: 不可發布真實課表
+        run: test ! -e site/public/schedules.local.json
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site/public
+      - id: deployment
+        uses: actions/deploy-pages@v4

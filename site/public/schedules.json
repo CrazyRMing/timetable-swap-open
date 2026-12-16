@@ -1,0 +1,5961 @@
+{
+ "meta": {
+  "term": "115,1",
+  "term_label": "115學年度第1學期",
+  "school": "示範高中（虛構，僅供說明格式）",
+  "source": "synthetic sample",
+  "fetched_at": "2026-09-01"
+ },
+ "classes": [
+  {
+   "code": "401",
+   "label": "401｜一年一班",
+   "kind": "class",
+   "schedule": {
+    "days": [
+     {
+      "name": "一",
+      "periods": [
+       {
+        "entries": [
+         {
+          "course": "資訊",
+          "mark": "",
+          "teacher": "示範資訊甲"
+         }
+        ],
+        "period": "第一節",
+        "time": "08:10 / ︴ / 09:00"
+       },
+       {
+        "entries": [
+         {
+          "course": "彈性課程",
+          "mark": "",
+          "teacher": "示範國文甲"
+         }
+        ],
+        "period": "第二節",
+        "time": "09:10 / ︴ / 10:00"
+       },
+       {
+        "entries": [
+         {
+          "course": "彈性課程",
+          "mark": "",
+          "teacher": "示範國文甲"
+         }
+        ],
+        "period": "第三節",
+        "time": "10:10 / ︴ / 11:00"
+       },
+       {
+        "entries": [
+         {
+          "course": "體育",
+          "mark": "",
+          "teacher": "示範體育甲"
+         }
+        ],
+        "period": "第四節",
+        "time": "11:10 / ︴ / 12:00"
+       },
+       {
+        "entries": [
+         {
+          "course": "數學",
+          "mark": "",
+          "teacher": "示範數學甲"
+         }
+        ],
+        "period": "第五節",
+        "time": "13:05 / ︴ / 13:55"
+       },
+       {
+        "entries": [
+         {
+          "course": "班會",
+          "mark": "",
+          "teacher": "示範國文甲"
+         }
+        ],
+        "period": "第六節",
+        "time": "14:05 / ︴ / 14:55"
+       },
+       {
+        "entries": [
+         {
+          "course": "國文",
+          "mark": "",
+          "teacher": "示範國文甲"
+         }
+        ],
+        "period": "第七節",
+        "time": "15:10 / ︴ / 16:00"
+       }
+      ]
+     },
+     {
+      "name": "二",
+      "periods": [
+       {
+        "entries": [
+         {
+          "course": "歷史",
+          "mark": "",
+          "teacher": "示範歷史甲"
+         }
+        ],
+        "period": "第一節",
+        "time": "08:10 / ︴ / 09:00"
+       },
+       {
+        "entries": [
+         {
+          "course": "化學",
+          "mark": "",
+          "teacher": "示範化學甲"
+         }
+        ],
+        "period": "第二節",
+        "time": "09:10 / ︴ / 10:00"
+       },
+       {
+        "entries": [
+         {
+          "course": "國文",
+          "mark": "",
+          "teacher": "示範國文甲"
+         }
+        ],
+        "period": "第三節",
+        "time": "10:10 / ︴ / 11:00"
+       },
+       {
+        "entries": [
+         {
+          "course": "體育",
+          "mark": "",
+          "teacher": "示範體育甲"
+         }
+        ],
+        "period": "第四節",
+        "time": "11:10 / ︴ / 12:00"
+       },
+       {
+        "entries": [
+         {
+          "course": "英文",
+          "mark": "",
+          "teacher": "示範英文甲"
+         }
+        ],
+        "period": "第五節",
+        "time": "13:05 / ︴ / 13:55"
+       },
+       {
+        "entries": [
+         {
+          "course": "自習",
+          "mark": "",
+          "teacher": "示範數學甲"
+         }
+        ],
+        "period": "第六節",
+        "time": "14:05 / ︴ / 14:55"
+       },
+       {
+        "entries": [
+         {
+          "course": "生物",
+          "mark": "",
+          "teacher": "示範生物甲"
+         }
+        ],
+        "period": "第七節",
+        "time": "15:10 / ︴ / 16:00"
+       }
+      ]
+     },
+     {
+      "name": "三",
+      "periods": [
+       {
+        "entries": [
+         {
+          "course": "資訊",
+          "mark": "",
+          "teacher": "示範資訊甲"
+         }
+        ],
+        "period": "第一節",
+        "time": "08:10 / ︴ / 09:00"
+       },
+       {
+        "entries": [
+         {
+          "course": "自習",
+          "mark": "",
+          "teacher": "示範數學甲"
+         }
+        ],
+        "period": "第二節",
+        "time": "09:10 / ︴ / 10:00"
+       },
+       {
+        "entries": [
+         {
+          "course": "英文",
+          "mark": "",
+          "teacher": "示範英文甲"
+         }
+        ],
+        "period": "第三節",
+        "time": "10:10 / ︴ / 11:00"
+       },
+       {
+        "entries": [
+         {
+          "course": "歷史",
+          "mark": "",
+          "teacher": "示範歷史甲"
+         }
+        ],
+        "period": "第四節",
+        "time": "11:10 / ︴ / 12:00"
+       },
+       {
+        "entries": [
+         {
+          "course": "地理",
+          "mark": "",
+          "teacher": "示範地理甲"
+         }
+        ],
+        "period": "第五節",
+        "time": "13:05 / ︴ / 13:55"
+       },
+       {
+        "entries": [
+         {
+          "course": "物理",
+          "mark": "",
+          "teacher": "示範物理甲"
+         }
+        ],
+        "period": "第六節",
+        "time": "14:05 / ︴ / 14:55"
+       },
+       {
+        "entries": [
+         {
+          "course": "地理",
+          "mark": "",
+          "teacher": "示範地理甲"
+         }
+        ],
+        "period": "第七節",
+        "time": "15:10 / ︴ / 16:00"
+       }
+      ]
+     },
+     {
+      "name": "四",
+      "periods": [
+       {
+        "entries": [
+         {
+          "course": "公民",
+          "mark": "",
+          "teacher": "示範公民甲"
+         }
+        ],
+        "period": "第一節",
+        "time": "08:10 / ︴ / 09:00"
+       },
+       {
+        "entries": [
+         {
+          "course": "國文",
+          "mark": "",
+          "teacher": "示範國文甲"
+         }
+        ],
+        "period": "第二節",
+        "time": "09:10 / ︴ / 10:00"
+       },
+       {
+        "entries": [
+         {
+          "course": "化學",
+          "mark": "",
+          "teacher": "示範化學甲"
+         }
+        ],
+        "period": "第三節",
+        "time": "10:10 / ︴ / 11:00"
+       },
+       {
+        "entries": [
+         {
+          "course": "美術",
+          "mark": "",
+          "teacher": "示範美術甲"
+         }
+        ],
+        "period": "第四節",
+        "time": "11:10 / ︴ / 12:00"
+       },
+       {
+        "entries": [
+         {
+          "course": "音樂",
+          "mark": "",
+          "teacher": "示範音樂甲"
+         }
+        ],
+        "period": "第五節",
+        "time": "13:05 / ︴ / 13:55"
+       },
+       {
+        "entries": [
+         {
+          "course": "公民",
+          "mark": "",
+          "teacher": "示範公民甲"
+         }
+        ],
+        "period": "第六節",
+        "time": "14:05 / ︴ / 14:55"
+       },
+       {
+        "entries": [
+         {
+          "course": "數學",
+          "mark": "",
+          "teacher": "示範數學甲"
+         }
+        ],
+        "period": "第七節",
+        "time": "15:10 / ︴ / 16:00"
+       }
+      ]
+     },
+     {
+      "name": "五",
+      "periods": [
+       {
+        "entries": [
+         {
+          "course": "生物",
+          "mark": "",
+          "teacher": "示範生物甲"
+         }
+        ],
+        "period": "第一節",
+        "time": "08:10 / ︴ / 09:00"
+       },
+       {
+        "entries": [
+         {
+          "course": "國文",
+          "mark": "",
+          "teacher": "示範國文甲"
+         }
+        ],
+        "period": "第二節",
+        "time": "09:10 / ︴ / 10:00"
+       },
+       {
+        "entries": [
+         {
+          "course": "數學",
+          "mark": "",
+          "teacher": "示範數學甲"
+         }
+        ],
+        "period": "第三節",
+        "time": "10:10 / ︴ / 11:00"
+       },
+       {
+        "entries": [
+         {
+          "course": "英文",
+          "mark": "",
+          "teacher": "示範英文甲"
+         }
+        ],
+        "period": "第四節",
+        "time": "11:10 / ︴ / 12:00"
+       },
+       {
+        "entries": [
+         {
+          "course": "英文",
+          "mark": "",
+          "teacher": "示範英文甲"
+         }
+        ],
+        "period": "第五節",
+        "time": "13:05 / ︴ / 13:55"
+       },
+       {
+        "entries": [
+         {
+          "course": "數學",
+          "mark": "",
+          "teacher": "示範數學甲"
+         }
+        ],
+        "period": "第六節",
+        "time": "14:05 / ︴ / 14:55"
+       },
+       {
+        "entries": [
+         {
+          "course": "物理",
+          "mark": "",
+          "teacher": "示範物理甲"
+         }
+        ],
+        "period": "第七節",
+        "time": "15:10 / ︴ / 16:00"
+       }
+      ]
+     }
+    ],
+    "title": "範例學年 一年一班 班級課表",
+    "valid": true,
+    "url": "",
+    "status": 200
+   }
+  },
+  {
+   "code": "402",
+   "label": "402｜一年二班",
+   "kind": "class",
+   "schedule": {
+    "days": [
+     {
+      "name": "一",
+      "periods": [
+       {
+        "entries": [
+         {
+          "course": "化學",
+          "mark": "",
+          "teacher": "示範化學甲"
+         }
+        ],
+        "period": "第一節",
+        "time": "08:10 / ︴ / 09:00"
+       },
+       {
+        "entries": [
+         {
+          "course": "自習",
+          "mark": "",
+          "teacher": "示範數學甲"
+         }
+        ],
+        "period": "第二節",
+        "time": "09:10 / ︴ / 10:00"
+       },
+       {
+        "entries": [
+         {
+          "course": "音樂",
+          "mark": "",
+          "teacher": "示範音樂甲"
+         }
+        ],
+        "period": "第三節",
+        "time": "10:10 / ︴ / 11:00"
+       },
+       {
+        "entries": [
+         {
+          "course": "班會",
+          "mark": "",
+          "teacher": "示範國文甲"
+         }
+        ],
+        "period": "第四節",
+        "time": "11:10 / ︴ / 12:00"
+       },
+       {
+        "entries": [
+         {
+          "course": "英文",
+          "mark": "",
+          "teacher": "示範英文甲"
+         }
+        ],
+        "period": "第五節",
+        "time": "13:05 / ︴ / 13:55"
+       },
+       {
+        "entries": [
+         {
+          "course": "數學",
+          "mark": "",
+          "teacher": "示範數學甲"
+         }
+        ],
+        "period": "第六節",
+        "time": "14:05 / ︴ / 14:55"
+       },
+       {
+        "entries": [
+         {
+          "course": "公民",
+          "mark": "",
+          "teacher": "示範公民甲"
+         }
+        ],
+        "period": "第七節",
+        "time": "15:10 / ︴ / 16:00"
+       }
+      ]
+     },
+     {
+      "name": "二",
+      "periods": [
+       {
+        "entries": [
+         {
+          "course": "物理",
+          "mark": "",
+          "teacher": "示範物理甲"
+         }
+        ],
+        "period": "第一節",
+        "time": "08:10 / ︴ / 09:00"
+       },
+       {
+        "entries": [
+         {
+          "course": "英文",
+          "mark": "",
+          "teacher": "示範英文甲"
+         }
+        ],
+        "period": "第二節",
+        "time": "09:10 / ︴ / 10:00"
+       },
+       {
+        "entries": [
+         {
+          "course": "資訊",
+          "mark": "",
+          "teacher": "示範資訊甲"
+         }
+        ],
+        "period": "第三節",
+        "time": "10:10 / ︴ / 11:00"
+       },
+       {
+        "entries": [
+         {
+          "course": "數學",
+          "mark": "",
+          "teacher": "示範數學甲"
+         }
+        ],
+        "period": "第四節",
+        "time": "11:10 / ︴ / 12:00"
+       },
+       {
+        "entries": [
+         {
+          "course": "體育",
+          "mark": "",
+          "teacher": "示範體育甲"
+         }
+        ],
+        "period": "第五節",
+        "time": "13:05 / ︴ / 13:55"
+       },
+       {
+        "entries": [
+         {
+          "course": "生物",
+          "mark": "",
+          "teacher": "示範生物甲"
+         }
+        ],
+        "period": "第六節",
+        "time": "14:05 / ︴ / 14:55"
+       },
+       {
+        "entries": [
+         {
+          "course": "體育",
+          "mark": "",
+          "teacher": "示範體育甲"
+         }
+        ],
+        "period": "第七節",
+        "time": "15:10 / ︴ / 16:00"
+       }
+      ]
+     },
+     {
+      "name": "三",
+      "periods": [
+       {
+        "entries": [
+         {
+          "course": "英文",
+          "mark": "",
+          "teacher": "示範英文甲"
+         }
+        ],
+        "period": "第一節",
+        "time": "08:10 / ︴ / 09:00"
+       },
+       {
+        "entries": [
+         {
+          "course": "生物",
+          "mark": "",
+          "teacher": "示範生物甲"
+         }
+        ],
+        "period": "第二節",
+        "time": "09:10 / ︴ / 10:00"
+       },
+       {
+        "entries": [
+         {
+          "course": "國文",
+          "mark": "",
+          "teacher": "示範國文甲"
+         }
+        ],
+        "period": "第三節",
+        "time": "10:10 / ︴ / 11:00"
+       },
+       {
+        "entries": [
+         {
+          "course": "美術",
+          "mark": "",
+          "teacher": "示範美術甲"
+         }
+        ],
+        "period": "第四節",
+        "time": "11:10 / ︴ / 12:00"
+       },
+       {
+        "entries": [
+         {
+          "course": "彈性課程",
+          "mark": "",
+          "teacher": "示範國文甲"
+         }
+        ],
+        "period": "第五節",
+        "time": "13:05 / ︴ / 13:55"
+       },
+       {
+        "entries": [
+         {
+          "course": "自習",
+          "mark": "",
+          "teacher": "示範數學甲"
+         }
+        ],
+        "period": "第六節",
+        "time": "14:05 / ︴ / 14:55"
+       },
+       {
+        "entries": [
+         {
+          "course": "國文",
+          "mark": "",
+          "teacher": "示範國文甲"
+         }
+        ],
+        "period": "第七節",
+        "time": "15:10 / ︴ / 16:00"
+       }
+      ]
+     },
+     {
+      "name": "四",
+      "periods": [
+       {
+        "entries": [
+         {
+          "course": "物理",
+          "mark": "",
+          "teacher": "示範物理甲"
+         }
+        ],
+        "period": "第一節",
+        "time": "08:10 / ︴ / 09:00"
+       },
+       {
+        "entries": [
+         {
+          "course": "歷史",
+          "mark": "",
+          "teacher": "示範歷史甲"
+         }
+        ],
+        "period": "第二節",
+        "time": "09:10 / ︴ / 10:00"
+       },
+       {
+        "entries": [
+         {
+          "course": "歷史",
+          "mark": "",
+          "teacher": "示範歷史甲"
+         }
+        ],
+        "period": "第三節",
+        "time": "10:10 / ︴ / 11:00"
+       },
+       {
+        "entries": [
+         {
+          "course": "地理",
+          "mark": "",
+          "teacher": "示範地理甲"
+         }
+        ],
+        "period": "第四節",
+        "time": "11:10 / ︴ / 12:00"
+       },
+       {
+        "entries": [
+         {
+          "course": "英文",
+          "mark": "",
+          "teacher": "示範英文甲"
+         }
+        ],
+        "period": "第五節",
+        "time": "13:05 / ︴ / 13:55"
+       },
+       {
+        "entries": [
+         {
+          "course": "資訊",
+          "mark": "",
+          "teacher": "示範資訊甲"
+         }
+        ],
+        "period": "第六節",
+        "time": "14:05 / ︴ / 14:55"
+       },
+       {
+        "entries": [
+         {
+          "course": "國文",
+          "mark": "",
+          "teacher": "示範國文甲"
+         }
+        ],
+        "period": "第七節",
+        "time": "15:10 / ︴ / 16:00"
+       }
+      ]
+     },
+     {
+      "name": "五",
+      "periods": [
+       {
+        "entries": [
+         {
+          "course": "彈性課程",
+          "mark": "",
+          "teacher": "示範國文甲"
+         }
+        ],
+        "period": "第一節",
+        "time": "08:10 / ︴ / 09:00"
+       },
+       {
+        "entries": [
+         {
+          "course": "地理",
+          "mark": "",
+          "teacher": "示範地理甲"
+         }
+        ],
+        "period": "第二節",
+        "time": "09:10 / ︴ / 10:00"
+       },
+       {
+        "entries": [
+         {
+          "course": "公民",
+          "mark": "",
+          "teacher": "示範公民甲"
+         }
+        ],
+        "period": "第三節",
+        "time": "10:10 / ︴ / 11:00"
+       },
+       {
+        "entries": [
+         {
+          "course": "數學",
+          "mark": "",
+          "teacher": "示範數學甲"
+         }
+        ],
+        "period": "第四節",
+        "time": "11:10 / ︴ / 12:00"
+       },
+       {
+        "entries": [
+         {
+          "course": "化學",
+          "mark": "",
+          "teacher": "示範化學甲"
+         }
+        ],
+        "period": "第五節",
+        "time": "13:05 / ︴ / 13:55"
+       },
+       {
+        "entries": [
+         {
+          "course": "國文",
+          "mark": "",
+          "teacher": "示範國文甲"
+         }
+        ],
+        "period": "第六節",
+        "time": "14:05 / ︴ / 14:55"
+       },
+       {
+        "entries": [
+         {
+          "course": "數學",
+          "mark": "",
+          "teacher": "示範數學甲"
+         }
+        ],
+        "period": "第七節",
+        "time": "15:10 / ︴ / 16:00"
+       }
+      ]
+     }
+    ],
+    "title": "範例學年 一年二班 班級課表",
+    "valid": true,
+    "url": "",
+    "status": 200
+   }
+  },
+  {
+   "code": "501",
+   "label": "501｜二年一班",
+   "kind": "class",
+   "schedule": {
+    "days": [
+     {
+      "name": "一",
+      "periods": [
+       {
+        "entries": [
+         {
+          "course": "體育",
+          "mark": "",
+          "teacher": "示範體育甲"
+         }
+        ],
+        "period": "第一節",
+        "time": "08:10 / ︴ / 09:00"
+       },
+       {
+        "entries": [
+         {
+          "course": "歷史",
+          "mark": "",
+          "teacher": "示範歷史甲"
+         }
+        ],
+        "period": "第二節",
+        "time": "09:10 / ︴ / 10:00"
+       },
+       {
+        "entries": [
+         {
+          "course": "化學",
+          "mark": "",
+          "teacher": "示範化學甲"
+         }
+        ],
+        "period": "第三節",
+        "time": "10:10 / ︴ / 11:00"
+       },
+       {
+        "entries": [
+         {
+          "course": "班會",
+          "mark": "",
+          "teacher": "示範國文乙"
+         }
+        ],
+        "period": "第四節",
+        "time": "11:10 / ︴ / 12:00"
+       },
+       {
+        "entries": [
+         {
+          "course": "數學",
+          "mark": "",
+          "teacher": "示範數學乙"
+         }
+        ],
+        "period": "第五節",
+        "time": "13:05 / ︴ / 13:55"
+       },
+       {
+        "entries": [
+         {
+          "course": "自習",
+          "mark": "",
+          "teacher": "示範數學乙"
+         }
+        ],
+        "period": "第六節",
+        "time": "14:05 / ︴ / 14:55"
+       },
+       {
+        "entries": [
+         {
+          "course": "英文",
+          "mark": "",
+          "teacher": "示範英文乙"
+         }
+        ],
+        "period": "第七節",
+        "time": "15:10 / ︴ / 16:00"
+       }
+      ]
+     },
+     {
+      "name": "二",
+      "periods": [
+       {
+        "entries": [
+         {
+          "course": "化學",
+          "mark": "",
+          "teacher": "示範化學甲"
+         }
+        ],
+        "period": "第一節",
+        "time": "08:10 / ︴ / 09:00"
+       },
+       {
+        "entries": [
+         {
+          "course": "物理",
+          "mark": "",
+          "teacher": "示範物理甲"
+         }
+        ],
+        "period": "第二節",
+        "time": "09:10 / ︴ / 10:00"
+       },
+       {
+        "entries": [
+         {
+          "course": "美術",
+          "mark": "",
+          "teacher": "示範美術甲"
+         }
+        ],
+        "period": "第三節",
+        "time": "10:10 / ︴ / 11:00"
+       },
+       {
+        "entries": [
+         {
+          "course": "國文",
+          "mark": "",
+          "teacher": "示範國文乙"
+         }
+        ],
+        "period": "第四節",
+        "time": "11:10 / ︴ / 12:00"
+       },
+       {
+        "entries": [
+         {
+          "course": "資訊",
+          "mark": "",
+          "teacher": "示範資訊甲"
+         }
+        ],
+        "period": "第五節",
+        "time": "13:05 / ︴ / 13:55"
+       },
+       {
+        "entries": [
+         {
+          "course": "公民",
+          "mark": "",
+          "teacher": "示範公民甲"
+         }
+        ],
+        "period": "第六節",
+        "time": "14:05 / ︴ / 14:55"
+       },
+       {
+        "entries": [
+         {
+          "course": "物理",
+          "mark": "",
+          "teacher": "示範物理甲"
+         }
+        ],
+        "period": "第七節",
+        "time": "15:10 / ︴ / 16:00"
+       }
+      ]
+     },
+     {
+      "name": "三",
+      "periods": [
+       {
+        "entries": [
+         {
+          "course": "國文",
+          "mark": "",
+          "teacher": "示範國文乙"
+         }
+        ],
+        "period": "第一節",
+        "time": "08:10 / ︴ / 09:00"
+       },
+       {
+        "entries": [
+         {
+          "course": "數學",
+          "mark": "",
+          "teacher": "示範數學乙"
+         }
+        ],
+        "period": "第二節",
+        "time": "09:10 / ︴ / 10:00"
+       },
+       {
+        "entries": [
+         {
+          "course": "國文",
+          "mark": "",
+          "teacher": "示範國文乙"
+         }
+        ],
+        "period": "第三節",
+        "time": "10:10 / ︴ / 11:00"
+       },
+       {
+        "entries": [
+         {
+          "course": "地理",
+          "mark": "",
+          "teacher": "示範地理甲"
+         }
+        ],
+        "period": "第四節",
+        "time": "11:10 / ︴ / 12:00"
+       },
+       {
+        "entries": [
+         {
+          "course": "體育",
+          "mark": "",
+          "teacher": "示範體育甲"
+         }
+        ],
+        "period": "第五節",
+        "time": "13:05 / ︴ / 13:55"
+       },
+       {
+        "entries": [
+         {
+          "course": "生物",
+          "mark": "",
+          "teacher": "示範生物甲"
+         }
+        ],
+        "period": "第六節",
+        "time": "14:05 / ︴ / 14:55"
+       },
+       {
+        "entries": [
+         {
+          "course": "數學",
+          "mark": "",
+          "teacher": "示範數學乙"
+         }
+        ],
+        "period": "第七節",
+        "time": "15:10 / ︴ / 16:00"
+       }
+      ]
+     },
+     {
+      "name": "四",
+      "periods": [
+       {
+        "entries": [
+         {
+          "course": "歷史",
+          "mark": "",
+          "teacher": "示範歷史甲"
+         }
+        ],
+        "period": "第一節",
+        "time": "08:10 / ︴ / 09:00"
+       },
+       {
+        "entries": [
+         {
+          "course": "國文",
+          "mark": "",
+          "teacher": "示範國文乙"
+         }
+        ],
+        "period": "第二節",
+        "time": "09:10 / ︴ / 10:00"
+       },
+       {
+        "entries": [
+         {
+          "course": "生物",
+          "mark": "",
+          "teacher": "示範生物甲"
+         }
+        ],
+        "period": "第三節",
+        "time": "10:10 / ︴ / 11:00"
+       },
+       {
+        "entries": [
+         {
+          "course": "彈性課程",
+          "mark": "",
+          "teacher": "示範國文乙"
+         }
+        ],
+        "period": "第四節",
+        "time": "11:10 / ︴ / 12:00"
+       },
+       {
+        "entries": [
+         {
+          "course": "英文",
+          "mark": "",
+          "teacher": "示範英文乙"
+         }
+        ],
+        "period": "第五節",
+        "time": "13:05 / ︴ / 13:55"
+       },
+       {
+        "entries": [
+         {
+          "course": "英文",
+          "mark": "",
+          "teacher": "示範英文乙"
+         }
+        ],
+        "period": "第六節",
+        "time": "14:05 / ︴ / 14:55"
+       },
+       {
+        "entries": [
+         {
+          "course": "數學",
+          "mark": "",
+          "teacher": "示範數學乙"
+         }
+        ],
+        "period": "第七節",
+        "time": "15:10 / ︴ / 16:00"
+       }
+      ]
+     },
+     {
+      "name": "五",
+      "periods": [
+       {
+        "entries": [
+         {
+          "course": "公民",
+          "mark": "",
+          "teacher": "示範公民甲"
+         }
+        ],
+        "period": "第一節",
+        "time": "08:10 / ︴ / 09:00"
+       },
+       {
+        "entries": [
+         {
+          "course": "彈性課程",
+          "mark": "",
+          "teacher": "示範國文乙"
+         }
+        ],
+        "period": "第二節",
+        "time": "09:10 / ︴ / 10:00"
+       },
+       {
+        "entries": [
+         {
+          "course": "自習",
+          "mark": "",
+          "teacher": "示範數學乙"
+         }
+        ],
+        "period": "第三節",
+        "time": "10:10 / ︴ / 11:00"
+       },
+       {
+        "entries": [
+         {
+          "course": "音樂",
+          "mark": "",
+          "teacher": "示範音樂甲"
+         }
+        ],
+        "period": "第四節",
+        "time": "11:10 / ︴ / 12:00"
+       },
+       {
+        "entries": [
+         {
+          "course": "資訊",
+          "mark": "",
+          "teacher": "示範資訊甲"
+         }
+        ],
+        "period": "第五節",
+        "time": "13:05 / ︴ / 13:55"
+       },
+       {
+        "entries": [
+         {
+          "course": "地理",
+          "mark": "",
+          "teacher": "示範地理甲"
+         }
+        ],
+        "period": "第六節",
+        "time": "14:05 / ︴ / 14:55"
+       },
+       {
+        "entries": [
+         {
+          "course": "英文",
+          "mark": "",
+          "teacher": "示範英文乙"
+         }
+        ],
+        "period": "第七節",
+        "time": "15:10 / ︴ / 16:00"
+       }
+      ]
+     }
+    ],
+    "title": "範例學年 二年一班 班級課表",
+    "valid": true,
+    "url": "",
+    "status": 200
+   }
+  },
+  {
+   "code": "502",
+   "label": "502｜二年二班",
+   "kind": "class",
+   "schedule": {
+    "days": [
+     {
+      "name": "一",
+      "periods": [
+       {
+        "entries": [
+         {
+          "course": "歷史",
+          "mark": "",
+          "teacher": "示範歷史甲"
+         }
+        ],
+        "period": "第一節",
+        "time": "08:10 / ︴ / 09:00"
+       },
+       {
+        "entries": [
+         {
+          "course": "公民",
+          "mark": "",
+          "teacher": "示範公民甲"
+         }
+        ],
+        "period": "第二節",
+        "time": "09:10 / ︴ / 10:00"
+       },
+       {
+        "entries": [
+         {
+          "course": "美術",
+          "mark": "",
+          "teacher": "示範美術甲"
+         }
+        ],
+        "period": "第三節",
+        "time": "10:10 / ︴ / 11:00"
+       },
+       {
+        "entries": [
+         {
+          "course": "化學",
+          "mark": "",
+          "teacher": "示範化學甲"
+         }
+        ],
+        "period": "第四節",
+        "time": "11:10 / ︴ / 12:00"
+       },
+       {
+        "entries": [
+         {
+          "course": "地理",
+          "mark": "",
+          "teacher": "示範地理甲"
+         }
+        ],
+        "period": "第五節",
+        "time": "13:05 / ︴ / 13:55"
+       },
+       {
+        "entries": [
+         {
+          "course": "國文",
+          "mark": "",
+          "teacher": "示範國文乙"
+         }
+        ],
+        "period": "第六節",
+        "time": "14:05 / ︴ / 14:55"
+       },
+       {
+        "entries": [
+         {
+          "course": "自習",
+          "mark": "",
+          "teacher": "示範數學乙"
+         }
+        ],
+        "period": "第七節",
+        "time": "15:10 / ︴ / 16:00"
+       }
+      ]
+     },
+     {
+      "name": "二",
+      "periods": [
+       {
+        "entries": [
+         {
+          "course": "體育",
+          "mark": "",
+          "teacher": "示範體育甲"
+         }
+        ],
+        "period": "第一節",
+        "time": "08:10 / ︴ / 09:00"
+       },
+       {
+        "entries": [
+         {
+          "course": "地理",
+          "mark": "",
+          "teacher": "示範地理甲"
+         }
+        ],
+        "period": "第二節",
+        "time": "09:10 / ︴ / 10:00"
+       },
+       {
+        "entries": [
+         {
+          "course": "英文",
+          "mark": "",
+          "teacher": "示範英文乙"
+         }
+        ],
+        "period": "第三節",
+        "time": "10:10 / ︴ / 11:00"
+       },
+       {
+        "entries": [
+         {
+          "course": "公民",
+          "mark": "",
+          "teacher": "示範公民甲"
+         }
+        ],
+        "period": "第四節",
+        "time": "11:10 / ︴ / 12:00"
+       },
+       {
+        "entries": [
+         {
+          "course": "數學",
+          "mark": "",
+          "teacher": "示範數學乙"
+         }
+        ],
+        "period": "第五節",
+        "time": "13:05 / ︴ / 13:55"
+       },
+       {
+        "entries": [
+         {
+          "course": "資訊",
+          "mark": "",
+          "teacher": "示範資訊甲"
+         }
+        ],
+        "period": "第六節",
+        "time": "14:05 / ︴ / 14:55"
+       },
+       {
+        "entries": [
+         {
+          "course": "自習",
+          "mark": "",
+          "teacher": "示範數學乙"
+         }
+        ],
+        "period": "第七節",
+        "time": "15:10 / ︴ / 16:00"
+       }
+      ]
+     },
+     {
+      "name": "三",
+      "periods": [
+       {
+        "entries": [
+         {
+          "course": "體育",
+          "mark": "",
+          "teacher": "示範體育甲"
+         }
+        ],
+        "period": "第一節",
+        "time": "08:10 / ︴ / 09:00"
+       },
+       {
+        "entries": [
+         {
+          "course": "國文",
+          "mark": "",
+          "teacher": "示範國文乙"
+         }
+        ],
+        "period": "第二節",
+        "time": "09:10 / ︴ / 10:00"
+       },
+       {
+        "entries": [
+         {
+          "course": "化學",
+          "mark": "",
+          "teacher": "示範化學甲"
+         }
+        ],
+        "period": "第三節",
+        "time": "10:10 / ︴ / 11:00"
+       },
+       {
+        "entries": [
+         {
+          "course": "數學",
+          "mark": "",
+          "teacher": "示範數學乙"
+         }
+        ],
+        "period": "第四節",
+        "time": "11:10 / ︴ / 12:00"
+       },
+       {
+        "entries": [
+         {
+          "course": "物理",
+          "mark": "",
+          "teacher": "示範物理甲"
+         }
+        ],
+        "period": "第五節",
+        "time": "13:05 / ︴ / 13:55"
+       },
+       {
+        "entries": [
+         {
+          "course": "國文",
+          "mark": "",
+          "teacher": "示範國文乙"
+         }
+        ],
+        "period": "第六節",
+        "time": "14:05 / ︴ / 14:55"
+       },
+       {
+        "entries": [
+         {
+          "course": "音樂",
+          "mark": "",
+          "teacher": "示範音樂甲"
+         }
+        ],
+        "period": "第七節",
+        "time": "15:10 / ︴ / 16:00"
+       }
+      ]
+     },
+     {
+      "name": "四",
+      "periods": [
+       {
+        "entries": [
+         {
+          "course": "數學",
+          "mark": "",
+          "teacher": "示範數學乙"
+         }
+        ],
+        "period": "第一節",
+        "time": "08:10 / ︴ / 09:00"
+       },
+       {
+        "entries": [
+         {
+          "course": "英文",
+          "mark": "",
+          "teacher": "示範英文乙"
+         }
+        ],
+        "period": "第二節",
+        "time": "09:10 / ︴ / 10:00"
+       },
+       {
+        "entries": [
+         {
+          "course": "數學",
+          "mark": "",
+          "teacher": "示範數學乙"
+         }
+        ],
+        "period": "第三節",
+        "time": "10:10 / ︴ / 11:00"
+       },
+       {
+        "entries": [
+         {
+          "course": "英文",
+          "mark": "",
+          "teacher": "示範英文乙"
+         }
+        ],
+        "period": "第四節",
+        "time": "11:10 / ︴ / 12:00"
+       },
+       {
+        "entries": [
+         {
+          "course": "班會",
+          "mark": "",
+          "teacher": "示範國文乙"
+         }
+        ],
+        "period": "第五節",
+        "time": "13:05 / ︴ / 13:55"
+       },
+       {
+        "entries": [
+         {
+          "course": "彈性課程",
+          "mark": "",
+          "teacher": "示範國文乙"
+         }
+        ],
+        "period": "第六節",
+        "time": "14:05 / ︴ / 14:55"
+       },
+       {
+        "entries": [
+         {
+          "course": "物理",
+          "mark": "",
+          "teacher": "示範物理甲"
+         }
+        ],
+        "period": "第七節",
+        "time": "15:10 / ︴ / 16:00"
+       }
+      ]
+     },
+     {
+      "name": "五",
+      "periods": [
+       {
+        "entries": [
+         {
+          "course": "英文",
+          "mark": "",
+          "teacher": "示範英文乙"
+         }
+        ],
+        "period": "第一節",
+        "time": "08:10 / ︴ / 09:00"
+       },
+       {
+        "entries": [
+         {
+          "course": "歷史",
+          "mark": "",
+          "teacher": "示範歷史甲"
+         }
+        ],
+        "period": "第二節",
+        "time": "09:10 / ︴ / 10:00"
+       },
+       {
+        "entries": [
+         {
+          "course": "生物",
+          "mark": "",
+          "teacher": "示範生物甲"
+         }
+        ],
+        "period": "第三節",
+        "time": "10:10 / ︴ / 11:00"
+       },
+       {
+        "entries": [
+         {
+          "course": "生物",
+          "mark": "",
+          "teacher": "示範生物甲"
+         }
+        ],
+        "period": "第四節",
+        "time": "11:10 / ︴ / 12:00"
+       },
+       {
+        "entries": [
+         {
+          "course": "彈性課程",
+          "mark": "",
+          "teacher": "示範國文乙"
+         }
+        ],
+        "period": "第五節",
+        "time": "13:05 / ︴ / 13:55"
+       },
+       {
+        "entries": [
+         {
+          "course": "國文",
+          "mark": "",
+          "teacher": "示範國文乙"
+         }
+        ],
+        "period": "第六節",
+        "time": "14:05 / ︴ / 14:55"
+       },
+       {
+        "entries": [
+         {
+          "course": "資訊",
+          "mark": "",
+          "teacher": "示範資訊甲"
+         }
+        ],
+        "period": "第七節",
+        "time": "15:10 / ︴ / 16:00"
+       }
+      ]
+     }
+    ],
+    "title": "範例學年 二年二班 班級課表",
+    "valid": true,
+    "url": "",
+    "status": 200
+   }
+  }
+ ],
+ "teachers": [
+  {
+   "code": "001",
+   "label": "001｜示範國文甲",
+   "kind": "teacher",
+   "schedule": {
+    "days": [
+     {
+      "name": "一",
+      "periods": [
+       {
+        "entries": [],
+        "period": "第一節",
+        "time": "08:10 / ︴ / 09:00"
+       },
+       {
+        "entries": [
+         {
+          "class": "一年一班",
+          "course": "彈性課程",
+          "mark": ""
+         }
+        ],
+        "period": "第二節",
+        "time": "09:10 / ︴ / 10:00"
+       },
+       {
+        "entries": [
+         {
+          "class": "一年一班",
+          "course": "彈性課程",
+          "mark": ""
+         }
+        ],
+        "period": "第三節",
+        "time": "10:10 / ︴ / 11:00"
+       },
+       {
+        "entries": [
+         {
+          "class": "一年二班",
+          "course": "班會",
+          "mark": ""
+         }
+        ],
+        "period": "第四節",
+        "time": "11:10 / ︴ / 12:00"
+       },
+       {
+        "entries": [],
+        "period": "第五節",
+        "time": "13:05 / ︴ / 13:55"
+       },
+       {
+        "entries": [
+         {
+          "class": "一年一班",
+          "course": "班會",
+          "mark": ""
+         }
+        ],
+        "period": "第六節",
+        "time": "14:05 / ︴ / 14:55"
+       },
+       {
+        "entries": [
+         {
+          "class": "一年一班",
+          "course": "國文",
+          "mark": ""
+         }
+        ],
+        "period": "第七節",
+        "time": "15:10 / ︴ / 16:00"
+       }
+      ]
+     },
+     {
+      "name": "二",
+      "periods": [
+       {
+        "entries": [],
+        "period": "第一節",
+        "time": "08:10 / ︴ / 09:00"
+       },
+       {
+        "entries": [],
+        "period": "第二節",
+        "time": "09:10 / ︴ / 10:00"
+       },
+       {
+        "entries": [
+         {
+          "class": "一年一班",
+          "course": "國文",
+          "mark": ""
+         }
+        ],
+        "period": "第三節",
+        "time": "10:10 / ︴ / 11:00"
+       },
+       {
+        "entries": [],
+        "period": "第四節",
+        "time": "11:10 / ︴ / 12:00"
+       },
+       {
+        "entries": [],
+        "period": "第五節",
+        "time": "13:05 / ︴ / 13:55"
+       },
+       {
+        "entries": [],
+        "period": "第六節",
+        "time": "14:05 / ︴ / 14:55"
+       },
+       {
+        "entries": [],
+        "period": "第七節",
+        "time": "15:10 / ︴ / 16:00"
+       }
+      ]
+     },
+     {
+      "name": "三",
+      "periods": [
+       {
+        "entries": [],
+        "period": "第一節",
+        "time": "08:10 / ︴ / 09:00"
+       },
+       {
+        "entries": [],
+        "period": "第二節",
+        "time": "09:10 / ︴ / 10:00"
+       },
+       {
+        "entries": [
+         {
+          "class": "一年二班",
+          "course": "國文",
+          "mark": ""
+         }
+        ],
+        "period": "第三節",
+        "time": "10:10 / ︴ / 11:00"
+       },
+       {
+        "entries": [],
+        "period": "第四節",
+        "time": "11:10 / ︴ / 12:00"
+       },
+       {
+        "entries": [
+         {
+          "class": "一年二班",
+          "course": "彈性課程",
+          "mark": ""
+         }
+        ],
+        "period": "第五節",
+        "time": "13:05 / ︴ / 13:55"
+       },
+       {
+        "entries": [],
+        "period": "第六節",
+        "time": "14:05 / ︴ / 14:55"
+       },
+       {
+        "entries": [
+         {
+          "class": "一年二班",
+          "course": "國文",
+          "mark": ""
+         }
+        ],
+        "period": "第七節",
+        "time": "15:10 / ︴ / 16:00"
+       }
+      ]
+     },
+     {
+      "name": "四",
+      "periods": [
+       {
+        "entries": [],
+        "period": "第一節",
+        "time": "08:10 / ︴ / 09:00"
+       },
+       {
+        "entries": [
+         {
+          "class": "一年一班",
+          "course": "國文",
+          "mark": ""
+         }
+        ],
+        "period": "第二節",
+        "time": "09:10 / ︴ / 10:00"
+       },
+       {
+        "entries": [],
+        "period": "第三節",
+        "time": "10:10 / ︴ / 11:00"
+       },
+       {
+        "entries": [],
+        "period": "第四節",
+        "time": "11:10 / ︴ / 12:00"
+       },
+       {
+        "entries": [],
+        "period": "第五節",
+        "time": "13:05 / ︴ / 13:55"
+       },
+       {
+        "entries": [],
+        "period": "第六節",
+        "time": "14:05 / ︴ / 14:55"
+       },
+       {
+        "entries": [
+         {
+          "class": "一年二班",
+          "course": "國文",
+          "mark": ""
+         }
+        ],
+        "period": "第七節",
+        "time": "15:10 / ︴ / 16:00"
+       }
+      ]
+     },
+     {
+      "name": "五",
+      "periods": [
+       {
+        "entries": [
+         {
+          "class": "一年二班",
+          "course": "彈性課程",
+          "mark": ""
+         }
+        ],
+        "period": "第一節",
+        "time": "08:10 / ︴ / 09:00"
+       },
+       {
+        "entries": [
+         {
+          "class": "一年一班",
+          "course": "國文",
+          "mark": ""
+         }
+        ],
+        "period": "第二節",
+        "time": "09:10 / ︴ / 10:00"
+       },
+       {
+        "entries": [],
+        "period": "第三節",
+        "time": "10:10 / ︴ / 11:00"
+       },
+       {
+        "entries": [],
+        "period": "第四節",
+        "time": "11:10 / ︴ / 12:00"
+       },
+       {
+        "entries": [],
+        "period": "第五節",
+        "time": "13:05 / ︴ / 13:55"
+       },
+       {
+        "entries": [
+         {
+          "class": "一年二班",
+          "course": "國文",
+          "mark": ""
+         }
+        ],
+        "period": "第六節",
+        "time": "14:05 / ︴ / 14:55"
+       },
+       {
+        "entries": [],
+        "period": "第七節",
+        "time": "15:10 / ︴ / 16:00"
+       }
+      ]
+     }
+    ],
+    "title": "範例學年 示範國文甲 教師課表",
+    "valid": true,
+    "url": "",
+    "status": 200
+   }
+  },
+  {
+   "code": "002",
+   "label": "002｜示範國文乙",
+   "kind": "teacher",
+   "schedule": {
+    "days": [
+     {
+      "name": "一",
+      "periods": [
+       {
+        "entries": [],
+        "period": "第一節",
+        "time": "08:10 / ︴ / 09:00"
+       },
+       {
+        "entries": [],
+        "period": "第二節",
+        "time": "09:10 / ︴ / 10:00"
+       },
+       {
+        "entries": [],
+        "period": "第三節",
+        "time": "10:10 / ︴ / 11:00"
+       },
+       {
+        "entries": [
+         {
+          "class": "二年一班",
+          "course": "班會",
+          "mark": ""
+         }
+        ],
+        "period": "第四節",
+        "time": "11:10 / ︴ / 12:00"
+       },
+       {
+        "entries": [],
+        "period": "第五節",
+        "time": "13:05 / ︴ / 13:55"
+       },
+       {
+        "entries": [
+         {
+          "class": "二年二班",
+          "course": "國文",
+          "mark": ""
+         }
+        ],
+        "period": "第六節",
+        "time": "14:05 / ︴ / 14:55"
+       },
+       {
+        "entries": [],
+        "period": "第七節",
+        "time": "15:10 / ︴ / 16:00"
+       }
+      ]
+     },
+     {
+      "name": "二",
+      "periods": [
+       {
+        "entries": [],
+        "period": "第一節",
+        "time": "08:10 / ︴ / 09:00"
+       },
+       {
+        "entries": [],
+        "period": "第二節",
+        "time": "09:10 / ︴ / 10:00"
+       },
+       {
+        "entries": [],
+        "period": "第三節",
+        "time": "10:10 / ︴ / 11:00"
+       },
+       {
+        "entries": [
+         {
+          "class": "二年一班",
+          "course": "國文",
+          "mark": ""
+         }
+        ],
+        "period": "第四節",
+        "time": "11:10 / ︴ / 12:00"
+       },
+       {
+        "entries": [],
+        "period": "第五節",
+        "time": "13:05 / ︴ / 13:55"
+       },
+       {
+        "entries": [],
+        "period": "第六節",
+        "time": "14:05 / ︴ / 14:55"
+       },
+       {
+        "entries": [],
+        "period": "第七節",
+        "time": "15:10 / ︴ / 16:00"
+       }
+      ]
+     },
+     {
+      "name": "三",
+      "periods": [
+       {
+        "entries": [
+         {
+          "class": "二年一班",
+          "course": "國文",
+          "mark": ""
+         }
+        ],
+        "period": "第一節",
+        "time": "08:10 / ︴ / 09:00"
+       },
+       {
+        "entries": [
+         {
+          "class": "二年二班",
+          "course": "國文",
+          "mark": ""
+         }
+        ],
+        "period": "第二節",
+        "time": "09:10 / ︴ / 10:00"
+       },
+       {
+        "entries": [
+         {
+          "class": "二年一班",
+          "course": "國文",
+          "mark": ""
+         }
+        ],
+        "period": "第三節",
+        "time": "10:10 / ︴ / 11:00"
+       },
+       {
+        "entries": [],
+        "period": "第四節",
+        "time": "11:10 / ︴ / 12:00"
+       },
+       {
+        "entries": [],
+        "period": "第五節",
+        "time": "13:05 / ︴ / 13:55"
+       },
+       {
+        "entries": [
+         {
+          "class": "二年二班",
+          "course": "國文",
+          "mark": ""
+         }
+        ],
+        "period": "第六節",
+        "time": "14:05 / ︴ / 14:55"
+       },
+       {
+        "entries": [],
+        "period": "第七節",
+        "time": "15:10 / ︴ / 16:00"
+       }
+      ]
+     },
+     {
+      "name": "四",
+      "periods": [
+       {
+        "entries": [],
+        "period": "第一節",
+        "time": "08:10 / ︴ / 09:00"
+       },
+       {
+        "entries": [
+         {
+          "class": "二年一班",
+          "course": "國文",
+          "mark": ""
+         }
+        ],
+        "period": "第二節",
+        "time": "09:10 / ︴ / 10:00"
+       },
+       {
+        "entries": [],
+        "period": "第三節",
+        "time": "10:10 / ︴ / 11:00"
+       },
+       {
+        "entries": [
+         {
+          "class": "二年一班",
+          "course": "彈性課程",
+          "mark": ""
+         }
+        ],
+        "period": "第四節",
+        "time": "11:10 / ︴ / 12:00"
+       },
+       {
+        "entries": [
+         {
+          "class": "二年二班",
+          "course": "班會",
+          "mark": ""
+         }
+        ],
+        "period": "第五節",
+        "time": "13:05 / ︴ / 13:55"
+       },
+       {
+        "entries": [
+         {
+          "class": "二年二班",
+          "course": "彈性課程",
+          "mark": ""
+         }
+        ],
+        "period": "第六節",
+        "time": "14:05 / ︴ / 14:55"
+       },
+       {
+        "entries": [],
+        "period": "第七節",
+        "time": "15:10 / ︴ / 16:00"
+       }
+      ]
+     },
+     {
+      "name": "五",
+      "periods": [
+       {
+        "entries": [],
+        "period": "第一節",
+        "time": "08:10 / ︴ / 09:00"
+       },
+       {
+        "entries": [
+         {
+          "class": "二年一班",
+          "course": "彈性課程",
+          "mark": ""
+         }
+        ],
+        "period": "第二節",
+        "time": "09:10 / ︴ / 10:00"
+       },
+       {
+        "entries": [],
+        "period": "第三節",
+        "time": "10:10 / ︴ / 11:00"
+       },
+       {
+        "entries": [],
+        "period": "第四節",
+        "time": "11:10 / ︴ / 12:00"
+       },
+       {
+        "entries": [
+         {
+          "class": "二年二班",
+          "course": "彈性課程",
+          "mark": ""
+         }
+        ],
+        "period": "第五節",
+        "time": "13:05 / ︴ / 13:55"
+       },
+       {
+        "entries": [
+         {
+          "class": "二年二班",
+          "course": "國文",
+          "mark": ""
+         }
+        ],
+        "period": "第六節",
+        "time": "14:05 / ︴ / 14:55"
+       },
+       {
+        "entries": [],
+        "period": "第七節",
+        "time": "15:10 / ︴ / 16:00"
+       }
+      ]
+     }
+    ],
+    "title": "範例學年 示範國文乙 教師課表",
+    "valid": true,
+    "url": "",
+    "status": 200
+   }
+  },
+  {
+   "code": "003",
+   "label": "003｜示範英文甲",
+   "kind": "teacher",
+   "schedule": {
+    "days": [
+     {
+      "name": "一",
+      "periods": [
+       {
+        "entries": [],
+        "period": "第一節",
+        "time": "08:10 / ︴ / 09:00"
+       },
+       {
+        "entries": [],
+        "period": "第二節",
+        "time": "09:10 / ︴ / 10:00"
+       },
+       {
+        "entries": [],
+        "period": "第三節",
+        "time": "10:10 / ︴ / 11:00"
+       },
+       {
+        "entries": [],
+        "period": "第四節",
+        "time": "11:10 / ︴ / 12:00"
+       },
+       {
+        "entries": [
+         {
+          "class": "一年二班",
+          "course": "英文",
+          "mark": ""
+         }
+        ],
+        "period": "第五節",
+        "time": "13:05 / ︴ / 13:55"
+       },
+       {
+        "entries": [],
+        "period": "第六節",
+        "time": "14:05 / ︴ / 14:55"
+       },
+       {
+        "entries": [],
+        "period": "第七節",
+        "time": "15:10 / ︴ / 16:00"
+       }
+      ]
+     },
+     {
+      "name": "二",
+      "periods": [
+       {
+        "entries": [],
+        "period": "第一節",
+        "time": "08:10 / ︴ / 09:00"
+       },
+       {
+        "entries": [
+         {
+          "class": "一年二班",
+          "course": "英文",
+          "mark": ""
+         }
+        ],
+        "period": "第二節",
+        "time": "09:10 / ︴ / 10:00"
+       },
+       {
+        "entries": [],
+        "period": "第三節",
+        "time": "10:10 / ︴ / 11:00"
+       },
+       {
+        "entries": [],
+        "period": "第四節",
+        "time": "11:10 / ︴ / 12:00"
+       },
+       {
+        "entries": [
+         {
+          "class": "一年一班",
+          "course": "英文",
+          "mark": ""
+         }
+        ],
+        "period": "第五節",
+        "time": "13:05 / ︴ / 13:55"
+       },
+       {
+        "entries": [],
+        "period": "第六節",
+        "time": "14:05 / ︴ / 14:55"
+       },
+       {
+        "entries": [],
+        "period": "第七節",
+        "time": "15:10 / ︴ / 16:00"
+       }
+      ]
+     },
+     {
+      "name": "三",
+      "periods": [
+       {
+        "entries": [
+         {
+          "class": "一年二班",
+          "course": "英文",
+          "mark": ""
+         }
+        ],
+        "period": "第一節",
+        "time": "08:10 / ︴ / 09:00"
+       },
+       {
+        "entries": [],
+        "period": "第二節",
+        "time": "09:10 / ︴ / 10:00"
+       },
+       {
+        "entries": [
+         {
+          "class": "一年一班",
+          "course": "英文",
+          "mark": ""
+         }
+        ],
+        "period": "第三節",
+        "time": "10:10 / ︴ / 11:00"
+       },
+       {
+        "entries": [],
+        "period": "第四節",
+        "time": "11:10 / ︴ / 12:00"
+       },
+       {
+        "entries": [],
+        "period": "第五節",
+        "time": "13:05 / ︴ / 13:55"
+       },
+       {
+        "entries": [],
+        "period": "第六節",
+        "time": "14:05 / ︴ / 14:55"
+       },
+       {
+        "entries": [],
+        "period": "第七節",
+        "time": "15:10 / ︴ / 16:00"
+       }
+      ]
+     },
+     {
+      "name": "四",
+      "periods": [
+       {
+        "entries": [],
+        "period": "第一節",
+        "time": "08:10 / ︴ / 09:00"
+       },
+       {
+        "entries": [],
+        "period": "第二節",
+        "time": "09:10 / ︴ / 10:00"
+       },
+       {
+        "entries": [],
+        "period": "第三節",
+        "time": "10:10 / ︴ / 11:00"
+       },
+       {
+        "entries": [],
+        "period": "第四節",
+        "time": "11:10 / ︴ / 12:00"
+       },
+       {
+        "entries": [
+         {
+          "class": "一年二班",
+          "course": "英文",
+          "mark": ""
+         }
+        ],
+        "period": "第五節",
+        "time": "13:05 / ︴ / 13:55"
+       },
+       {
+        "entries": [],
+        "period": "第六節",
+        "time": "14:05 / ︴ / 14:55"
+       },
+       {
+        "entries": [],
+        "period": "第七節",
+        "time": "15:10 / ︴ / 16:00"
+       }
+      ]
+     },
+     {
+      "name": "五",
+      "periods": [
+       {
+        "entries": [],
+        "period": "第一節",
+        "time": "08:10 / ︴ / 09:00"
+       },
+       {
+        "entries": [],
+        "period": "第二節",
+        "time": "09:10 / ︴ / 10:00"
+       },
+       {
+        "entries": [],
+        "period": "第三節",
+        "time": "10:10 / ︴ / 11:00"
+       },
+       {
+        "entries": [
+         {
+          "class": "一年一班",
+          "course": "英文",
+          "mark": ""
+         }
+        ],
+        "period": "第四節",
+        "time": "11:10 / ︴ / 12:00"
+       },
+       {
+        "entries": [
+         {
+          "class": "一年一班",
+          "course": "英文",
+          "mark": ""
+         }
+        ],
+        "period": "第五節",
+        "time": "13:05 / ︴ / 13:55"
+       },
+       {
+        "entries": [],
+        "period": "第六節",
+        "time": "14:05 / ︴ / 14:55"
+       },
+       {
+        "entries": [],
+        "period": "第七節",
+        "time": "15:10 / ︴ / 16:00"
+       }
+      ]
+     }
+    ],
+    "title": "範例學年 示範英文甲 教師課表",
+    "valid": true,
+    "url": "",
+    "status": 200
+   }
+  },
+  {
+   "code": "004",
+   "label": "004｜示範英文乙",
+   "kind": "teacher",
+   "schedule": {
+    "days": [
+     {
+      "name": "一",
+      "periods": [
+       {
+        "entries": [],
+        "period": "第一節",
+        "time": "08:10 / ︴ / 09:00"
+       },
+       {
+        "entries": [],
+        "period": "第二節",
+        "time": "09:10 / ︴ / 10:00"
+       },
+       {
+        "entries": [],
+        "period": "第三節",
+        "time": "10:10 / ︴ / 11:00"
+       },
+       {
+        "entries": [],
+        "period": "第四節",
+        "time": "11:10 / ︴ / 12:00"
+       },
+       {
+        "entries": [],
+        "period": "第五節",
+        "time": "13:05 / ︴ / 13:55"
+       },
+       {
+        "entries": [],
+        "period": "第六節",
+        "time": "14:05 / ︴ / 14:55"
+       },
+       {
+        "entries": [
+         {
+          "class": "二年一班",
+          "course": "英文",
+          "mark": ""
+         }
+        ],
+        "period": "第七節",
+        "time": "15:10 / ︴ / 16:00"
+       }
+      ]
+     },
+     {
+      "name": "二",
+      "periods": [
+       {
+        "entries": [],
+        "period": "第一節",
+        "time": "08:10 / ︴ / 09:00"
+       },
+       {
+        "entries": [],
+        "period": "第二節",
+        "time": "09:10 / ︴ / 10:00"
+       },
+       {
+        "entries": [
+         {
+          "class": "二年二班",
+          "course": "英文",
+          "mark": ""
+         }
+        ],
+        "period": "第三節",
+        "time": "10:10 / ︴ / 11:00"
+       },
+       {
+        "entries": [],
+        "period": "第四節",
+        "time": "11:10 / ︴ / 12:00"
+       },
+       {
+        "entries": [],
+        "period": "第五節",
+        "time": "13:05 / ︴ / 13:55"
+       },
+       {
+        "entries": [],
+        "period": "第六節",
+        "time": "14:05 / ︴ / 14:55"
+       },
+       {
+        "entries": [],
+        "period": "第七節",
+        "time": "15:10 / ︴ / 16:00"
+       }
+      ]
+     },
+     {
+      "name": "三",
+      "periods": [
+       {
+        "entries": [],
+        "period": "第一節",
+        "time": "08:10 / ︴ / 09:00"
+       },
+       {
+        "entries": [],
+        "period": "第二節",
+        "time": "09:10 / ︴ / 10:00"
+       },
+       {
+        "entries": [],
+        "period": "第三節",
+        "time": "10:10 / ︴ / 11:00"
+       },
+       {
+        "entries": [],
+        "period": "第四節",
+        "time": "11:10 / ︴ / 12:00"
+       },
+       {
+        "entries": [],
+        "period": "第五節",
+        "time": "13:05 / ︴ / 13:55"
+       },
+       {
+        "entries": [],
+        "period": "第六節",
+        "time": "14:05 / ︴ / 14:55"
+       },
+       {
+        "entries": [],
+        "period": "第七節",
+        "time": "15:10 / ︴ / 16:00"
+       }
+      ]
+     },
+     {
+      "name": "四",
+      "periods": [
+       {
+        "entries": [],
+        "period": "第一節",
+        "time": "08:10 / ︴ / 09:00"
+       },
+       {
+        "entries": [
+         {
+          "class": "二年二班",
+          "course": "英文",
+          "mark": ""
+         }
+        ],
+        "period": "第二節",
+        "time": "09:10 / ︴ / 10:00"
+       },
+       {
+        "entries": [],
+        "period": "第三節",
+        "time": "10:10 / ︴ / 11:00"
+       },
+       {
+        "entries": [
+         {
+          "class": "二年二班",
+          "course": "英文",
+          "mark": ""
+         }
+        ],
+        "period": "第四節",
+        "time": "11:10 / ︴ / 12:00"
+       },
+       {
+        "entries": [
+         {
+          "class": "二年一班",
+          "course": "英文",
+          "mark": ""
+         }
+        ],
+        "period": "第五節",
+        "time": "13:05 / ︴ / 13:55"
+       },
+       {
+        "entries": [
+         {
+          "class": "二年一班",
+          "course": "英文",
+          "mark": ""
+         }
+        ],
+        "period": "第六節",
+        "time": "14:05 / ︴ / 14:55"
+       },
+       {
+        "entries": [],
+        "period": "第七節",
+        "time": "15:10 / ︴ / 16:00"
+       }
+      ]
+     },
+     {
+      "name": "五",
+      "periods": [
+       {
+        "entries": [
+         {
+          "class": "二年二班",
+          "course": "英文",
+          "mark": ""
+         }
+        ],
+        "period": "第一節",
+        "time": "08:10 / ︴ / 09:00"
+       },
+       {
+        "entries": [],
+        "period": "第二節",
+        "time": "09:10 / ︴ / 10:00"
+       },
+       {
+        "entries": [],
+        "period": "第三節",
+        "time": "10:10 / ︴ / 11:00"
+       },
+       {
+        "entries": [],
+        "period": "第四節",
+        "time": "11:10 / ︴ / 12:00"
+       },
+       {
+        "entries": [],
+        "period": "第五節",
+        "time": "13:05 / ︴ / 13:55"
+       },
+       {
+        "entries": [],
+        "period": "第六節",
+        "time": "14:05 / ︴ / 14:55"
+       },
+       {
+        "entries": [
+         {
+          "class": "二年一班",
+          "course": "英文",
+          "mark": ""
+         }
+        ],
+        "period": "第七節",
+        "time": "15:10 / ︴ / 16:00"
+       }
+      ]
+     }
+    ],
+    "title": "範例學年 示範英文乙 教師課表",
+    "valid": true,
+    "url": "",
+    "status": 200
+   }
+  },
+  {
+   "code": "005",
+   "label": "005｜示範數學甲",
+   "kind": "teacher",
+   "schedule": {
+    "days": [
+     {
+      "name": "一",
+      "periods": [
+       {
+        "entries": [],
+        "period": "第一節",
+        "time": "08:10 / ︴ / 09:00"
+       },
+       {
+        "entries": [
+         {
+          "class": "一年二班",
+          "course": "自習",
+          "mark": ""
+         }
+        ],
+        "period": "第二節",
+        "time": "09:10 / ︴ / 10:00"
+       },
+       {
+        "entries": [],
+        "period": "第三節",
+        "time": "10:10 / ︴ / 11:00"
+       },
+       {
+        "entries": [],
+        "period": "第四節",
+        "time": "11:10 / ︴ / 12:00"
+       },
+       {
+        "entries": [
+         {
+          "class": "一年一班",
+          "course": "數學",
+          "mark": ""
+         }
+        ],
+        "period": "第五節",
+        "time": "13:05 / ︴ / 13:55"
+       },
+       {
+        "entries": [
+         {
+          "class": "一年二班",
+          "course": "數學",
+          "mark": ""
+         }
+        ],
+        "period": "第六節",
+        "time": "14:05 / ︴ / 14:55"
+       },
+       {
+        "entries": [],
+        "period": "第七節",
+        "time": "15:10 / ︴ / 16:00"
+       }
+      ]
+     },
+     {
+      "name": "二",
+      "periods": [
+       {
+        "entries": [],
+        "period": "第一節",
+        "time": "08:10 / ︴ / 09:00"
+       },
+       {
+        "entries": [],
+        "period": "第二節",
+        "time": "09:10 / ︴ / 10:00"
+       },
+       {
+        "entries": [],
+        "period": "第三節",
+        "time": "10:10 / ︴ / 11:00"
+       },
+       {
+        "entries": [
+         {
+          "class": "一年二班",
+          "course": "數學",
+          "mark": ""
+         }
+        ],
+        "period": "第四節",
+        "time": "11:10 / ︴ / 12:00"
+       },
+       {
+        "entries": [],
+        "period": "第五節",
+        "time": "13:05 / ︴ / 13:55"
+       },
+       {
+        "entries": [
+         {
+          "class": "一年一班",
+          "course": "自習",
+          "mark": ""
+         }
+        ],
+        "period": "第六節",
+        "time": "14:05 / ︴ / 14:55"
+       },
+       {
+        "entries": [],
+        "period": "第七節",
+        "time": "15:10 / ︴ / 16:00"
+       }
+      ]
+     },
+     {
+      "name": "三",
+      "periods": [
+       {
+        "entries": [],
+        "period": "第一節",
+        "time": "08:10 / ︴ / 09:00"
+       },
+       {
+        "entries": [
+         {
+          "class": "一年一班",
+          "course": "自習",
+          "mark": ""
+         }
+        ],
+        "period": "第二節",
+        "time": "09:10 / ︴ / 10:00"
+       },
+       {
+        "entries": [],
+        "period": "第三節",
+        "time": "10:10 / ︴ / 11:00"
+       },
+       {
+        "entries": [],
+        "period": "第四節",
+        "time": "11:10 / ︴ / 12:00"
+       },
+       {
+        "entries": [],
+        "period": "第五節",
+        "time": "13:05 / ︴ / 13:55"
+       },
+       {
+        "entries": [
+         {
+          "class": "一年二班",
+          "course": "自習",
+          "mark": ""
+         }
+        ],
+        "period": "第六節",
+        "time": "14:05 / ︴ / 14:55"
+       },
+       {
+        "entries": [],
+        "period": "第七節",
+        "time": "15:10 / ︴ / 16:00"
+       }
+      ]
+     },
+     {
+      "name": "四",
+      "periods": [
+       {
+        "entries": [],
+        "period": "第一節",
+        "time": "08:10 / ︴ / 09:00"
+       },
+       {
+        "entries": [],
+        "period": "第二節",
+        "time": "09:10 / ︴ / 10:00"
+       },
+       {
+        "entries": [],
+        "period": "第三節",
+        "time": "10:10 / ︴ / 11:00"
+       },
+       {
+        "entries": [],
+        "period": "第四節",
+        "time": "11:10 / ︴ / 12:00"
+       },
+       {
+        "entries": [],
+        "period": "第五節",
+        "time": "13:05 / ︴ / 13:55"
+       },
+       {
+        "entries": [],
+        "period": "第六節",
+        "time": "14:05 / ︴ / 14:55"
+       },
+       {
+        "entries": [
+         {
+          "class": "一年一班",
+          "course": "數學",
+          "mark": ""
+         }
+        ],
+        "period": "第七節",
+        "time": "15:10 / ︴ / 16:00"
+       }
+      ]
+     },
+     {
+      "name": "五",
+      "periods": [
+       {
+        "entries": [],
+        "period": "第一節",
+        "time": "08:10 / ︴ / 09:00"
+       },
+       {
+        "entries": [],
+        "period": "第二節",
+        "time": "09:10 / ︴ / 10:00"
+       },
+       {
+        "entries": [
+         {
+          "class": "一年一班",
+          "course": "數學",
+          "mark": ""
+         }
+        ],
+        "period": "第三節",
+        "time": "10:10 / ︴ / 11:00"
+       },
+       {
+        "entries": [
+         {
+          "class": "一年二班",
+          "course": "數學",
+          "mark": ""
+         }
+        ],
+        "period": "第四節",
+        "time": "11:10 / ︴ / 12:00"
+       },
+       {
+        "entries": [],
+        "period": "第五節",
+        "time": "13:05 / ︴ / 13:55"
+       },
+       {
+        "entries": [
+         {
+          "class": "一年一班",
+          "course": "數學",
+          "mark": ""
+         }
+        ],
+        "period": "第六節",
+        "time": "14:05 / ︴ / 14:55"
+       },
+       {
+        "entries": [
+         {
+          "class": "一年二班",
+          "course": "數學",
+          "mark": ""
+         }
+        ],
+        "period": "第七節",
+        "time": "15:10 / ︴ / 16:00"
+       }
+      ]
+     }
+    ],
+    "title": "範例學年 示範數學甲 教師課表",
+    "valid": true,
+    "url": "",
+    "status": 200
+   }
+  },
+  {
+   "code": "006",
+   "label": "006｜示範數學乙",
+   "kind": "teacher",
+   "schedule": {
+    "days": [
+     {
+      "name": "一",
+      "periods": [
+       {
+        "entries": [],
+        "period": "第一節",
+        "time": "08:10 / ︴ / 09:00"
+       },
+       {
+        "entries": [],
+        "period": "第二節",
+        "time": "09:10 / ︴ / 10:00"
+       },
+       {
+        "entries": [],
+        "period": "第三節",
+        "time": "10:10 / ︴ / 11:00"
+       },
+       {
+        "entries": [],
+        "period": "第四節",
+        "time": "11:10 / ︴ / 12:00"
+       },
+       {
+        "entries": [
+         {
+          "class": "二年一班",
+          "course": "數學",
+          "mark": ""
+         }
+        ],
+        "period": "第五節",
+        "time": "13:05 / ︴ / 13:55"
+       },
+       {
+        "entries": [
+         {
+          "class": "二年一班",
+          "course": "自習",
+          "mark": ""
+         }
+        ],
+        "period": "第六節",
+        "time": "14:05 / ︴ / 14:55"
+       },
+       {
+        "entries": [
+         {
+          "class": "二年二班",
+          "course": "自習",
+          "mark": ""
+         }
+        ],
+        "period": "第七節",
+        "time": "15:10 / ︴ / 16:00"
+       }
+      ]
+     },
+     {
+      "name": "二",
+      "periods": [
+       {
+        "entries": [],
+        "period": "第一節",
+        "time": "08:10 / ︴ / 09:00"
+       },
+       {
+        "entries": [],
+        "period": "第二節",
+        "time": "09:10 / ︴ / 10:00"
+       },
+       {
+        "entries": [],
+        "period": "第三節",
+        "time": "10:10 / ︴ / 11:00"
+       },
+       {
+        "entries": [],
+        "period": "第四節",
+        "time": "11:10 / ︴ / 12:00"
+       },
+       {
+        "entries": [
+         {
+          "class": "二年二班",
+          "course": "數學",
+          "mark": ""
+         }
+        ],
+        "period": "第五節",
+        "time": "13:05 / ︴ / 13:55"
+       },
+       {
+        "entries": [],
+        "period": "第六節",
+        "time": "14:05 / ︴ / 14:55"
+       },
+       {
+        "entries": [
+         {
+          "class": "二年二班",
+          "course": "自習",
+          "mark": ""
+         }
+        ],
+        "period": "第七節",
+        "time": "15:10 / ︴ / 16:00"
+       }
+      ]
+     },
+     {
+      "name": "三",
+      "periods": [
+       {
+        "entries": [],
+        "period": "第一節",
+        "time": "08:10 / ︴ / 09:00"
+       },
+       {
+        "entries": [
+         {
+          "class": "二年一班",
+          "course": "數學",
+          "mark": ""
+         }
+        ],
+        "period": "第二節",
+        "time": "09:10 / ︴ / 10:00"
+       },
+       {
+        "entries": [],
+        "period": "第三節",
+        "time": "10:10 / ︴ / 11:00"
+       },
+       {
+        "entries": [
+         {
+          "class": "二年二班",
+          "course": "數學",
+          "mark": ""
+         }
+        ],
+        "period": "第四節",
+        "time": "11:10 / ︴ / 12:00"
+       },
+       {
+        "entries": [],
+        "period": "第五節",
+        "time": "13:05 / ︴ / 13:55"
+       },
+       {
+        "entries": [],
+        "period": "第六節",
+        "time": "14:05 / ︴ / 14:55"
+       },
+       {
+        "entries": [
+         {
+          "class": "二年一班",
+          "course": "數學",
+          "mark": ""
+         }
+        ],
+        "period": "第七節",
+        "time": "15:10 / ︴ / 16:00"
+       }
+      ]
+     },
+     {
+      "name": "四",
+      "periods": [
+       {
+        "entries": [
+         {
+          "class": "二年二班",
+          "course": "數學",
+          "mark": ""
+         }
+        ],
+        "period": "第一節",
+        "time": "08:10 / ︴ / 09:00"
+       },
+       {
+        "entries": [],
+        "period": "第二節",
+        "time": "09:10 / ︴ / 10:00"
+       },
+       {
+        "entries": [
+         {
+          "class": "二年二班",
+          "course": "數學",
+          "mark": ""
+         }
+        ],
+        "period": "第三節",
+        "time": "10:10 / ︴ / 11:00"
+       },
+       {
+        "entries": [],
+        "period": "第四節",
+        "time": "11:10 / ︴ / 12:00"
+       },
+       {
+        "entries": [],
+        "period": "第五節",
+        "time": "13:05 / ︴ / 13:55"
+       },
+       {
+        "entries": [],
+        "period": "第六節",
+        "time": "14:05 / ︴ / 14:55"
+       },
+       {
+        "entries": [
+         {
+          "class": "二年一班",
+          "course": "數學",
+          "mark": ""
+         }
+        ],
+        "period": "第七節",
+        "time": "15:10 / ︴ / 16:00"
+       }
+      ]
+     },
+     {
+      "name": "五",
+      "periods": [
+       {
+        "entries": [],
+        "period": "第一節",
+        "time": "08:10 / ︴ / 09:00"
+       },
+       {
+        "entries": [],
+        "period": "第二節",
+        "time": "09:10 / ︴ / 10:00"
+       },
+       {
+        "entries": [
+         {
+          "class": "二年一班",
+          "course": "自習",
+          "mark": ""
+         }
+        ],
+        "period": "第三節",
+        "time": "10:10 / ︴ / 11:00"
+       },
+       {
+        "entries": [],
+        "period": "第四節",
+        "time": "11:10 / ︴ / 12:00"
+       },
+       {
+        "entries": [],
+        "period": "第五節",
+        "time": "13:05 / ︴ / 13:55"
+       },
+       {
+        "entries": [],
+        "period": "第六節",
+        "time": "14:05 / ︴ / 14:55"
+       },
+       {
+        "entries": [],
+        "period": "第七節",
+        "time": "15:10 / ︴ / 16:00"
+       }
+      ]
+     }
+    ],
+    "title": "範例學年 示範數學乙 教師課表",
+    "valid": true,
+    "url": "",
+    "status": 200
+   }
+  },
+  {
+   "code": "007",
+   "label": "007｜示範物理甲",
+   "kind": "teacher",
+   "schedule": {
+    "days": [
+     {
+      "name": "一",
+      "periods": [
+       {
+        "entries": [],
+        "period": "第一節",
+        "time": "08:10 / ︴ / 09:00"
+       },
+       {
+        "entries": [],
+        "period": "第二節",
+        "time": "09:10 / ︴ / 10:00"
+       },
+       {
+        "entries": [],
+        "period": "第三節",
+        "time": "10:10 / ︴ / 11:00"
+       },
+       {
+        "entries": [],
+        "period": "第四節",
+        "time": "11:10 / ︴ / 12:00"
+       },
+       {
+        "entries": [],
+        "period": "第五節",
+        "time": "13:05 / ︴ / 13:55"
+       },
+       {
+        "entries": [],
+        "period": "第六節",
+        "time": "14:05 / ︴ / 14:55"
+       },
+       {
+        "entries": [],
+        "period": "第七節",
+        "time": "15:10 / ︴ / 16:00"
+       }
+      ]
+     },
+     {
+      "name": "二",
+      "periods": [
+       {
+        "entries": [
+         {
+          "class": "一年二班",
+          "course": "物理",
+          "mark": ""
+         }
+        ],
+        "period": "第一節",
+        "time": "08:10 / ︴ / 09:00"
+       },
+       {
+        "entries": [
+         {
+          "class": "二年一班",
+          "course": "物理",
+          "mark": ""
+         }
+        ],
+        "period": "第二節",
+        "time": "09:10 / ︴ / 10:00"
+       },
+       {
+        "entries": [],
+        "period": "第三節",
+        "time": "10:10 / ︴ / 11:00"
+       },
+       {
+        "entries": [],
+        "period": "第四節",
+        "time": "11:10 / ︴ / 12:00"
+       },
+       {
+        "entries": [],
+        "period": "第五節",
+        "time": "13:05 / ︴ / 13:55"
+       },
+       {
+        "entries": [],
+        "period": "第六節",
+        "time": "14:05 / ︴ / 14:55"
+       },
+       {
+        "entries": [
+         {
+          "class": "二年一班",
+          "course": "物理",
+          "mark": ""
+         }
+        ],
+        "period": "第七節",
+        "time": "15:10 / ︴ / 16:00"
+       }
+      ]
+     },
+     {
+      "name": "三",
+      "periods": [
+       {
+        "entries": [],
+        "period": "第一節",
+        "time": "08:10 / ︴ / 09:00"
+       },
+       {
+        "entries": [],
+        "period": "第二節",
+        "time": "09:10 / ︴ / 10:00"
+       },
+       {
+        "entries": [],
+        "period": "第三節",
+        "time": "10:10 / ︴ / 11:00"
+       },
+       {
+        "entries": [],
+        "period": "第四節",
+        "time": "11:10 / ︴ / 12:00"
+       },
+       {
+        "entries": [
+         {
+          "class": "二年二班",
+          "course": "物理",
+          "mark": ""
+         }
+        ],
+        "period": "第五節",
+        "time": "13:05 / ︴ / 13:55"
+       },
+       {
+        "entries": [
+         {
+          "class": "一年一班",
+          "course": "物理",
+          "mark": ""
+         }
+        ],
+        "period": "第六節",
+        "time": "14:05 / ︴ / 14:55"
+       },
+       {
+        "entries": [],
+        "period": "第七節",
+        "time": "15:10 / ︴ / 16:00"
+       }
+      ]
+     },
+     {
+      "name": "四",
+      "periods": [
+       {
+        "entries": [
+         {
+          "class": "一年二班",
+          "course": "物理",
+          "mark": ""
+         }
+        ],
+        "period": "第一節",
+        "time": "08:10 / ︴ / 09:00"
+       },
+       {
+        "entries": [],
+        "period": "第二節",
+        "time": "09:10 / ︴ / 10:00"
+       },
+       {
+        "entries": [],
+        "period": "第三節",
+        "time": "10:10 / ︴ / 11:00"
+       },
+       {
+        "entries": [],
+        "period": "第四節",
+        "time": "11:10 / ︴ / 12:00"
+       },
+       {
+        "entries": [],
+        "period": "第五節",
+        "time": "13:05 / ︴ / 13:55"
+       },
+       {
+        "entries": [],
+        "period": "第六節",
+        "time": "14:05 / ︴ / 14:55"
+       },
+       {
+        "entries": [
+         {
+          "class": "二年二班",
+          "course": "物理",
+          "mark": ""
+         }
+        ],
+        "period": "第七節",
+        "time": "15:10 / ︴ / 16:00"
+       }
+      ]
+     },
+     {
+      "name": "五",
+      "periods": [
+       {
+        "entries": [],
+        "period": "第一節",
+        "time": "08:10 / ︴ / 09:00"
+       },
+       {
+        "entries": [],
+        "period": "第二節",
+        "time": "09:10 / ︴ / 10:00"
+       },
+       {
+        "entries": [],
+        "period": "第三節",
+        "time": "10:10 / ︴ / 11:00"
+       },
+       {
+        "entries": [],
+        "period": "第四節",
+        "time": "11:10 / ︴ / 12:00"
+       },
+       {
+        "entries": [],
+        "period": "第五節",
+        "time": "13:05 / ︴ / 13:55"
+       },
+       {
+        "entries": [],
+        "period": "第六節",
+        "time": "14:05 / ︴ / 14:55"
+       },
+       {
+        "entries": [
+         {
+          "class": "一年一班",
+          "course": "物理",
+          "mark": ""
+         }
+        ],
+        "period": "第七節",
+        "time": "15:10 / ︴ / 16:00"
+       }
+      ]
+     }
+    ],
+    "title": "範例學年 示範物理甲 教師課表",
+    "valid": true,
+    "url": "",
+    "status": 200
+   }
+  },
+  {
+   "code": "008",
+   "label": "008｜示範化學甲",
+   "kind": "teacher",
+   "schedule": {
+    "days": [
+     {
+      "name": "一",
+      "periods": [
+       {
+        "entries": [
+         {
+          "class": "一年二班",
+          "course": "化學",
+          "mark": ""
+         }
+        ],
+        "period": "第一節",
+        "time": "08:10 / ︴ / 09:00"
+       },
+       {
+        "entries": [],
+        "period": "第二節",
+        "time": "09:10 / ︴ / 10:00"
+       },
+       {
+        "entries": [
+         {
+          "class": "二年一班",
+          "course": "化學",
+          "mark": ""
+         }
+        ],
+        "period": "第三節",
+        "time": "10:10 / ︴ / 11:00"
+       },
+       {
+        "entries": [
+         {
+          "class": "二年二班",
+          "course": "化學",
+          "mark": ""
+         }
+        ],
+        "period": "第四節",
+        "time": "11:10 / ︴ / 12:00"
+       },
+       {
+        "entries": [],
+        "period": "第五節",
+        "time": "13:05 / ︴ / 13:55"
+       },
+       {
+        "entries": [],
+        "period": "第六節",
+        "time": "14:05 / ︴ / 14:55"
+       },
+       {
+        "entries": [],
+        "period": "第七節",
+        "time": "15:10 / ︴ / 16:00"
+       }
+      ]
+     },
+     {
+      "name": "二",
+      "periods": [
+       {
+        "entries": [
+         {
+          "class": "二年一班",
+          "course": "化學",
+          "mark": ""
+         }
+        ],
+        "period": "第一節",
+        "time": "08:10 / ︴ / 09:00"
+       },
+       {
+        "entries": [
+         {
+          "class": "一年一班",
+          "course": "化學",
+          "mark": ""
+         }
+        ],
+        "period": "第二節",
+        "time": "09:10 / ︴ / 10:00"
+       },
+       {
+        "entries": [],
+        "period": "第三節",
+        "time": "10:10 / ︴ / 11:00"
+       },
+       {
+        "entries": [],
+        "period": "第四節",
+        "time": "11:10 / ︴ / 12:00"
+       },
+       {
+        "entries": [],
+        "period": "第五節",
+        "time": "13:05 / ︴ / 13:55"
+       },
+       {
+        "entries": [],
+        "period": "第六節",
+        "time": "14:05 / ︴ / 14:55"
+       },
+       {
+        "entries": [],
+        "period": "第七節",
+        "time": "15:10 / ︴ / 16:00"
+       }
+      ]
+     },
+     {
+      "name": "三",
+      "periods": [
+       {
+        "entries": [],
+        "period": "第一節",
+        "time": "08:10 / ︴ / 09:00"
+       },
+       {
+        "entries": [],
+        "period": "第二節",
+        "time": "09:10 / ︴ / 10:00"
+       },
+       {
+        "entries": [
+         {
+          "class": "二年二班",
+          "course": "化學",
+          "mark": ""
+         }
+        ],
+        "period": "第三節",
+        "time": "10:10 / ︴ / 11:00"
+       },
+       {
+        "entries": [],
+        "period": "第四節",
+        "time": "11:10 / ︴ / 12:00"
+       },
+       {
+        "entries": [],
+        "period": "第五節",
+        "time": "13:05 / ︴ / 13:55"
+       },
+       {
+        "entries": [],
+        "period": "第六節",
+        "time": "14:05 / ︴ / 14:55"
+       },
+       {
+        "entries": [],
+        "period": "第七節",
+        "time": "15:10 / ︴ / 16:00"
+       }
+      ]
+     },
+     {
+      "name": "四",
+      "periods": [
+       {
+        "entries": [],
+        "period": "第一節",
+        "time": "08:10 / ︴ / 09:00"
+       },
+       {
+        "entries": [],
+        "period": "第二節",
+        "time": "09:10 / ︴ / 10:00"
+       },
+       {
+        "entries": [
+         {
+          "class": "一年一班",
+          "course": "化學",
+          "mark": ""
+         }
+        ],
+        "period": "第三節",
+        "time": "10:10 / ︴ / 11:00"
+       },
+       {
+        "entries": [],
+        "period": "第四節",
+        "time": "11:10 / ︴ / 12:00"
+       },
+       {
+        "entries": [],
+        "period": "第五節",
+        "time": "13:05 / ︴ / 13:55"
+       },
+       {
+        "entries": [],
+        "period": "第六節",
+        "time": "14:05 / ︴ / 14:55"
+       },
+       {
+        "entries": [],
+        "period": "第七節",
+        "time": "15:10 / ︴ / 16:00"
+       }
+      ]
+     },
+     {
+      "name": "五",
+      "periods": [
+       {
+        "entries": [],
+        "period": "第一節",
+        "time": "08:10 / ︴ / 09:00"
+       },
+       {
+        "entries": [],
+        "period": "第二節",
+        "time": "09:10 / ︴ / 10:00"
+       },
+       {
+        "entries": [],
+        "period": "第三節",
+        "time": "10:10 / ︴ / 11:00"
+       },
+       {
+        "entries": [],
+        "period": "第四節",
+        "time": "11:10 / ︴ / 12:00"
+       },
+       {
+        "entries": [
+         {
+          "class": "一年二班",
+          "course": "化學",
+          "mark": ""
+         }
+        ],
+        "period": "第五節",
+        "time": "13:05 / ︴ / 13:55"
+       },
+       {
+        "entries": [],
+        "period": "第六節",
+        "time": "14:05 / ︴ / 14:55"
+       },
+       {
+        "entries": [],
+        "period": "第七節",
+        "time": "15:10 / ︴ / 16:00"
+       }
+      ]
+     }
+    ],
+    "title": "範例學年 示範化學甲 教師課表",
+    "valid": true,
+    "url": "",
+    "status": 200
+   }
+  },
+  {
+   "code": "009",
+   "label": "009｜示範生物甲",
+   "kind": "teacher",
+   "schedule": {
+    "days": [
+     {
+      "name": "一",
+      "periods": [
+       {
+        "entries": [],
+        "period": "第一節",
+        "time": "08:10 / ︴ / 09:00"
+       },
+       {
+        "entries": [],
+        "period": "第二節",
+        "time": "09:10 / ︴ / 10:00"
+       },
+       {
+        "entries": [],
+        "period": "第三節",
+        "time": "10:10 / ︴ / 11:00"
+       },
+       {
+        "entries": [],
+        "period": "第四節",
+        "time": "11:10 / ︴ / 12:00"
+       },
+       {
+        "entries": [],
+        "period": "第五節",
+        "time": "13:05 / ︴ / 13:55"
+       },
+       {
+        "entries": [],
+        "period": "第六節",
+        "time": "14:05 / ︴ / 14:55"
+       },
+       {
+        "entries": [],
+        "period": "第七節",
+        "time": "15:10 / ︴ / 16:00"
+       }
+      ]
+     },
+     {
+      "name": "二",
+      "periods": [
+       {
+        "entries": [],
+        "period": "第一節",
+        "time": "08:10 / ︴ / 09:00"
+       },
+       {
+        "entries": [],
+        "period": "第二節",
+        "time": "09:10 / ︴ / 10:00"
+       },
+       {
+        "entries": [],
+        "period": "第三節",
+        "time": "10:10 / ︴ / 11:00"
+       },
+       {
+        "entries": [],
+        "period": "第四節",
+        "time": "11:10 / ︴ / 12:00"
+       },
+       {
+        "entries": [],
+        "period": "第五節",
+        "time": "13:05 / ︴ / 13:55"
+       },
+       {
+        "entries": [
+         {
+          "class": "一年二班",
+          "course": "生物",
+          "mark": ""
+         }
+        ],
+        "period": "第六節",
+        "time": "14:05 / ︴ / 14:55"
+       },
+       {
+        "entries": [
+         {
+          "class": "一年一班",
+          "course": "生物",
+          "mark": ""
+         }
+        ],
+        "period": "第七節",
+        "time": "15:10 / ︴ / 16:00"
+       }
+      ]
+     },
+     {
+      "name": "三",
+      "periods": [
+       {
+        "entries": [],
+        "period": "第一節",
+        "time": "08:10 / ︴ / 09:00"
+       },
+       {
+        "entries": [
+         {
+          "class": "一年二班",
+          "course": "生物",
+          "mark": ""
+         }
+        ],
+        "period": "第二節",
+        "time": "09:10 / ︴ / 10:00"
+       },
+       {
+        "entries": [],
+        "period": "第三節",
+        "time": "10:10 / ︴ / 11:00"
+       },
+       {
+        "entries": [],
+        "period": "第四節",
+        "time": "11:10 / ︴ / 12:00"
+       },
+       {
+        "entries": [],
+        "period": "第五節",
+        "time": "13:05 / ︴ / 13:55"
+       },
+       {
+        "entries": [
+         {
+          "class": "二年一班",
+          "course": "生物",
+          "mark": ""
+         }
+        ],
+        "period": "第六節",
+        "time": "14:05 / ︴ / 14:55"
+       },
+       {
+        "entries": [],
+        "period": "第七節",
+        "time": "15:10 / ︴ / 16:00"
+       }
+      ]
+     },
+     {
+      "name": "四",
+      "periods": [
+       {
+        "entries": [],
+        "period": "第一節",
+        "time": "08:10 / ︴ / 09:00"
+       },
+       {
+        "entries": [],
+        "period": "第二節",
+        "time": "09:10 / ︴ / 10:00"
+       },
+       {
+        "entries": [
+         {
+          "class": "二年一班",
+          "course": "生物",
+          "mark": ""
+         }
+        ],
+        "period": "第三節",
+        "time": "10:10 / ︴ / 11:00"
+       },
+       {
+        "entries": [],
+        "period": "第四節",
+        "time": "11:10 / ︴ / 12:00"
+       },
+       {
+        "entries": [],
+        "period": "第五節",
+        "time": "13:05 / ︴ / 13:55"
+       },
+       {
+        "entries": [],
+        "period": "第六節",
+        "time": "14:05 / ︴ / 14:55"
+       },
+       {
+        "entries": [],
+        "period": "第七節",
+        "time": "15:10 / ︴ / 16:00"
+       }
+      ]
+     },
+     {
+      "name": "五",
+      "periods": [
+       {
+        "entries": [
+         {
+          "class": "一年一班",
+          "course": "生物",
+          "mark": ""
+         }
+        ],
+        "period": "第一節",
+        "time": "08:10 / ︴ / 09:00"
+       },
+       {
+        "entries": [],
+        "period": "第二節",
+        "time": "09:10 / ︴ / 10:00"
+       },
+       {
+        "entries": [
+         {
+          "class": "二年二班",
+          "course": "生物",
+          "mark": ""
+         }
+        ],
+        "period": "第三節",
+        "time": "10:10 / ︴ / 11:00"
+       },
+       {
+        "entries": [
+         {
+          "class": "二年二班",
+          "course": "生物",
+          "mark": ""
+         }
+        ],
+        "period": "第四節",
+        "time": "11:10 / ︴ / 12:00"
+       },
+       {
+        "entries": [],
+        "period": "第五節",
+        "time": "13:05 / ︴ / 13:55"
+       },
+       {
+        "entries": [],
+        "period": "第六節",
+        "time": "14:05 / ︴ / 14:55"
+       },
+       {
+        "entries": [],
+        "period": "第七節",
+        "time": "15:10 / ︴ / 16:00"
+       }
+      ]
+     }
+    ],
+    "title": "範例學年 示範生物甲 教師課表",
+    "valid": true,
+    "url": "",
+    "status": 200
+   }
+  },
+  {
+   "code": "010",
+   "label": "010｜示範歷史甲",
+   "kind": "teacher",
+   "schedule": {
+    "days": [
+     {
+      "name": "一",
+      "periods": [
+       {
+        "entries": [
+         {
+          "class": "二年二班",
+          "course": "歷史",
+          "mark": ""
+         }
+        ],
+        "period": "第一節",
+        "time": "08:10 / ︴ / 09:00"
+       },
+       {
+        "entries": [
+         {
+          "class": "二年一班",
+          "course": "歷史",
+          "mark": ""
+         }
+        ],
+        "period": "第二節",
+        "time": "09:10 / ︴ / 10:00"
+       },
+       {
+        "entries": [],
+        "period": "第三節",
+        "time": "10:10 / ︴ / 11:00"
+       },
+       {
+        "entries": [],
+        "period": "第四節",
+        "time": "11:10 / ︴ / 12:00"
+       },
+       {
+        "entries": [],
+        "period": "第五節",
+        "time": "13:05 / ︴ / 13:55"
+       },
+       {
+        "entries": [],
+        "period": "第六節",
+        "time": "14:05 / ︴ / 14:55"
+       },
+       {
+        "entries": [],
+        "period": "第七節",
+        "time": "15:10 / ︴ / 16:00"
+       }
+      ]
+     },
+     {
+      "name": "二",
+      "periods": [
+       {
+        "entries": [
+         {
+          "class": "一年一班",
+          "course": "歷史",
+          "mark": ""
+         }
+        ],
+        "period": "第一節",
+        "time": "08:10 / ︴ / 09:00"
+       },
+       {
+        "entries": [],
+        "period": "第二節",
+        "time": "09:10 / ︴ / 10:00"
+       },
+       {
+        "entries": [],
+        "period": "第三節",
+        "time": "10:10 / ︴ / 11:00"
+       },
+       {
+        "entries": [],
+        "period": "第四節",
+        "time": "11:10 / ︴ / 12:00"
+       },
+       {
+        "entries": [],
+        "period": "第五節",
+        "time": "13:05 / ︴ / 13:55"
+       },
+       {
+        "entries": [],
+        "period": "第六節",
+        "time": "14:05 / ︴ / 14:55"
+       },
+       {
+        "entries": [],
+        "period": "第七節",
+        "time": "15:10 / ︴ / 16:00"
+       }
+      ]
+     },
+     {
+      "name": "三",
+      "periods": [
+       {
+        "entries": [],
+        "period": "第一節",
+        "time": "08:10 / ︴ / 09:00"
+       },
+       {
+        "entries": [],
+        "period": "第二節",
+        "time": "09:10 / ︴ / 10:00"
+       },
+       {
+        "entries": [],
+        "period": "第三節",
+        "time": "10:10 / ︴ / 11:00"
+       },
+       {
+        "entries": [
+         {
+          "class": "一年一班",
+          "course": "歷史",
+          "mark": ""
+         }
+        ],
+        "period": "第四節",
+        "time": "11:10 / ︴ / 12:00"
+       },
+       {
+        "entries": [],
+        "period": "第五節",
+        "time": "13:05 / ︴ / 13:55"
+       },
+       {
+        "entries": [],
+        "period": "第六節",
+        "time": "14:05 / ︴ / 14:55"
+       },
+       {
+        "entries": [],
+        "period": "第七節",
+        "time": "15:10 / ︴ / 16:00"
+       }
+      ]
+     },
+     {
+      "name": "四",
+      "periods": [
+       {
+        "entries": [
+         {
+          "class": "二年一班",
+          "course": "歷史",
+          "mark": ""
+         }
+        ],
+        "period": "第一節",
+        "time": "08:10 / ︴ / 09:00"
+       },
+       {
+        "entries": [
+         {
+          "class": "一年二班",
+          "course": "歷史",
+          "mark": ""
+         }
+        ],
+        "period": "第二節",
+        "time": "09:10 / ︴ / 10:00"
+       },
+       {
+        "entries": [
+         {
+          "class": "一年二班",
+          "course": "歷史",
+          "mark": ""
+         }
+        ],
+        "period": "第三節",
+        "time": "10:10 / ︴ / 11:00"
+       },
+       {
+        "entries": [],
+        "period": "第四節",
+        "time": "11:10 / ︴ / 12:00"
+       },
+       {
+        "entries": [],
+        "period": "第五節",
+        "time": "13:05 / ︴ / 13:55"
+       },
+       {
+        "entries": [],
+        "period": "第六節",
+        "time": "14:05 / ︴ / 14:55"
+       },
+       {
+        "entries": [],
+        "period": "第七節",
+        "time": "15:10 / ︴ / 16:00"
+       }
+      ]
+     },
+     {
+      "name": "五",
+      "periods": [
+       {
+        "entries": [],
+        "period": "第一節",
+        "time": "08:10 / ︴ / 09:00"
+       },
+       {
+        "entries": [
+         {
+          "class": "二年二班",
+          "course": "歷史",
+          "mark": ""
+         }
+        ],
+        "period": "第二節",
+        "time": "09:10 / ︴ / 10:00"
+       },
+       {
+        "entries": [],
+        "period": "第三節",
+        "time": "10:10 / ︴ / 11:00"
+       },
+       {
+        "entries": [],
+        "period": "第四節",
+        "time": "11:10 / ︴ / 12:00"
+       },
+       {
+        "entries": [],
+        "period": "第五節",
+        "time": "13:05 / ︴ / 13:55"
+       },
+       {
+        "entries": [],
+        "period": "第六節",
+        "time": "14:05 / ︴ / 14:55"
+       },
+       {
+        "entries": [],
+        "period": "第七節",
+        "time": "15:10 / ︴ / 16:00"
+       }
+      ]
+     }
+    ],
+    "title": "範例學年 示範歷史甲 教師課表",
+    "valid": true,
+    "url": "",
+    "status": 200
+   }
+  },
+  {
+   "code": "011",
+   "label": "011｜示範地理甲",
+   "kind": "teacher",
+   "schedule": {
+    "days": [
+     {
+      "name": "一",
+      "periods": [
+       {
+        "entries": [],
+        "period": "第一節",
+        "time": "08:10 / ︴ / 09:00"
+       },
+       {
+        "entries": [],
+        "period": "第二節",
+        "time": "09:10 / ︴ / 10:00"
+       },
+       {
+        "entries": [],
+        "period": "第三節",
+        "time": "10:10 / ︴ / 11:00"
+       },
+       {
+        "entries": [],
+        "period": "第四節",
+        "time": "11:10 / ︴ / 12:00"
+       },
+       {
+        "entries": [
+         {
+          "class": "二年二班",
+          "course": "地理",
+          "mark": ""
+         }
+        ],
+        "period": "第五節",
+        "time": "13:05 / ︴ / 13:55"
+       },
+       {
+        "entries": [],
+        "period": "第六節",
+        "time": "14:05 / ︴ / 14:55"
+       },
+       {
+        "entries": [],
+        "period": "第七節",
+        "time": "15:10 / ︴ / 16:00"
+       }
+      ]
+     },
+     {
+      "name": "二",
+      "periods": [
+       {
+        "entries": [],
+        "period": "第一節",
+        "time": "08:10 / ︴ / 09:00"
+       },
+       {
+        "entries": [
+         {
+          "class": "二年二班",
+          "course": "地理",
+          "mark": ""
+         }
+        ],
+        "period": "第二節",
+        "time": "09:10 / ︴ / 10:00"
+       },
+       {
+        "entries": [],
+        "period": "第三節",
+        "time": "10:10 / ︴ / 11:00"
+       },
+       {
+        "entries": [],
+        "period": "第四節",
+        "time": "11:10 / ︴ / 12:00"
+       },
+       {
+        "entries": [],
+        "period": "第五節",
+        "time": "13:05 / ︴ / 13:55"
+       },
+       {
+        "entries": [],
+        "period": "第六節",
+        "time": "14:05 / ︴ / 14:55"
+       },
+       {
+        "entries": [],
+        "period": "第七節",
+        "time": "15:10 / ︴ / 16:00"
+       }
+      ]
+     },
+     {
+      "name": "三",
+      "periods": [
+       {
+        "entries": [],
+        "period": "第一節",
+        "time": "08:10 / ︴ / 09:00"
+       },
+       {
+        "entries": [],
+        "period": "第二節",
+        "time": "09:10 / ︴ / 10:00"
+       },
+       {
+        "entries": [],
+        "period": "第三節",
+        "time": "10:10 / ︴ / 11:00"
+       },
+       {
+        "entries": [
+         {
+          "class": "二年一班",
+          "course": "地理",
+          "mark": ""
+         }
+        ],
+        "period": "第四節",
+        "time": "11:10 / ︴ / 12:00"
+       },
+       {
+        "entries": [
+         {
+          "class": "一年一班",
+          "course": "地理",
+          "mark": ""
+         }
+        ],
+        "period": "第五節",
+        "time": "13:05 / ︴ / 13:55"
+       },
+       {
+        "entries": [],
+        "period": "第六節",
+        "time": "14:05 / ︴ / 14:55"
+       },
+       {
+        "entries": [
+         {
+          "class": "一年一班",
+          "course": "地理",
+          "mark": ""
+         }
+        ],
+        "period": "第七節",
+        "time": "15:10 / ︴ / 16:00"
+       }
+      ]
+     },
+     {
+      "name": "四",
+      "periods": [
+       {
+        "entries": [],
+        "period": "第一節",
+        "time": "08:10 / ︴ / 09:00"
+       },
+       {
+        "entries": [],
+        "period": "第二節",
+        "time": "09:10 / ︴ / 10:00"
+       },
+       {
+        "entries": [],
+        "period": "第三節",
+        "time": "10:10 / ︴ / 11:00"
+       },
+       {
+        "entries": [
+         {
+          "class": "一年二班",
+          "course": "地理",
+          "mark": ""
+         }
+        ],
+        "period": "第四節",
+        "time": "11:10 / ︴ / 12:00"
+       },
+       {
+        "entries": [],
+        "period": "第五節",
+        "time": "13:05 / ︴ / 13:55"
+       },
+       {
+        "entries": [],
+        "period": "第六節",
+        "time": "14:05 / ︴ / 14:55"
+       },
+       {
+        "entries": [],
+        "period": "第七節",
+        "time": "15:10 / ︴ / 16:00"
+       }
+      ]
+     },
+     {
+      "name": "五",
+      "periods": [
+       {
+        "entries": [],
+        "period": "第一節",
+        "time": "08:10 / ︴ / 09:00"
+       },
+       {
+        "entries": [
+         {
+          "class": "一年二班",
+          "course": "地理",
+          "mark": ""
+         }
+        ],
+        "period": "第二節",
+        "time": "09:10 / ︴ / 10:00"
+       },
+       {
+        "entries": [],
+        "period": "第三節",
+        "time": "10:10 / ︴ / 11:00"
+       },
+       {
+        "entries": [],
+        "period": "第四節",
+        "time": "11:10 / ︴ / 12:00"
+       },
+       {
+        "entries": [],
+        "period": "第五節",
+        "time": "13:05 / ︴ / 13:55"
+       },
+       {
+        "entries": [
+         {
+          "class": "二年一班",
+          "course": "地理",
+          "mark": ""
+         }
+        ],
+        "period": "第六節",
+        "time": "14:05 / ︴ / 14:55"
+       },
+       {
+        "entries": [],
+        "period": "第七節",
+        "time": "15:10 / ︴ / 16:00"
+       }
+      ]
+     }
+    ],
+    "title": "範例學年 示範地理甲 教師課表",
+    "valid": true,
+    "url": "",
+    "status": 200
+   }
+  },
+  {
+   "code": "012",
+   "label": "012｜示範公民甲",
+   "kind": "teacher",
+   "schedule": {
+    "days": [
+     {
+      "name": "一",
+      "periods": [
+       {
+        "entries": [],
+        "period": "第一節",
+        "time": "08:10 / ︴ / 09:00"
+       },
+       {
+        "entries": [
+         {
+          "class": "二年二班",
+          "course": "公民",
+          "mark": ""
+         }
+        ],
+        "period": "第二節",
+        "time": "09:10 / ︴ / 10:00"
+       },
+       {
+        "entries": [],
+        "period": "第三節",
+        "time": "10:10 / ︴ / 11:00"
+       },
+       {
+        "entries": [],
+        "period": "第四節",
+        "time": "11:10 / ︴ / 12:00"
+       },
+       {
+        "entries": [],
+        "period": "第五節",
+        "time": "13:05 / ︴ / 13:55"
+       },
+       {
+        "entries": [],
+        "period": "第六節",
+        "time": "14:05 / ︴ / 14:55"
+       },
+       {
+        "entries": [
+         {
+          "class": "一年二班",
+          "course": "公民",
+          "mark": ""
+         }
+        ],
+        "period": "第七節",
+        "time": "15:10 / ︴ / 16:00"
+       }
+      ]
+     },
+     {
+      "name": "二",
+      "periods": [
+       {
+        "entries": [],
+        "period": "第一節",
+        "time": "08:10 / ︴ / 09:00"
+       },
+       {
+        "entries": [],
+        "period": "第二節",
+        "time": "09:10 / ︴ / 10:00"
+       },
+       {
+        "entries": [],
+        "period": "第三節",
+        "time": "10:10 / ︴ / 11:00"
+       },
+       {
+        "entries": [
+         {
+          "class": "二年二班",
+          "course": "公民",
+          "mark": ""
+         }
+        ],
+        "period": "第四節",
+        "time": "11:10 / ︴ / 12:00"
+       },
+       {
+        "entries": [],
+        "period": "第五節",
+        "time": "13:05 / ︴ / 13:55"
+       },
+       {
+        "entries": [
+         {
+          "class": "二年一班",
+          "course": "公民",
+          "mark": ""
+         }
+        ],
+        "period": "第六節",
+        "time": "14:05 / ︴ / 14:55"
+       },
+       {
+        "entries": [],
+        "period": "第七節",
+        "time": "15:10 / ︴ / 16:00"
+       }
+      ]
+     },
+     {
+      "name": "三",
+      "periods": [
+       {
+        "entries": [],
+        "period": "第一節",
+        "time": "08:10 / ︴ / 09:00"
+       },
+       {
+        "entries": [],
+        "period": "第二節",
+        "time": "09:10 / ︴ / 10:00"
+       },
+       {
+        "entries": [],
+        "period": "第三節",
+        "time": "10:10 / ︴ / 11:00"
+       },
+       {
+        "entries": [],
+        "period": "第四節",
+        "time": "11:10 / ︴ / 12:00"
+       },
+       {
+        "entries": [],
+        "period": "第五節",
+        "time": "13:05 / ︴ / 13:55"
+       },
+       {
+        "entries": [],
+        "period": "第六節",
+        "time": "14:05 / ︴ / 14:55"
+       },
+       {
+        "entries": [],
+        "period": "第七節",
+        "time": "15:10 / ︴ / 16:00"
+       }
+      ]
+     },
+     {
+      "name": "四",
+      "periods": [
+       {
+        "entries": [
+         {
+          "class": "一年一班",
+          "course": "公民",
+          "mark": ""
+         }
+        ],
+        "period": "第一節",
+        "time": "08:10 / ︴ / 09:00"
+       },
+       {
+        "entries": [],
+        "period": "第二節",
+        "time": "09:10 / ︴ / 10:00"
+       },
+       {
+        "entries": [],
+        "period": "第三節",
+        "time": "10:10 / ︴ / 11:00"
+       },
+       {
+        "entries": [],
+        "period": "第四節",
+        "time": "11:10 / ︴ / 12:00"
+       },
+       {
+        "entries": [],
+        "period": "第五節",
+        "time": "13:05 / ︴ / 13:55"
+       },
+       {
+        "entries": [
+         {
+          "class": "一年一班",
+          "course": "公民",
+          "mark": ""
+         }
+        ],
+        "period": "第六節",
+        "time": "14:05 / ︴ / 14:55"
+       },
+       {
+        "entries": [],
+        "period": "第七節",
+        "time": "15:10 / ︴ / 16:00"
+       }
+      ]
+     },
+     {
+      "name": "五",
+      "periods": [
+       {
+        "entries": [
+         {
+          "class": "二年一班",
+          "course": "公民",
+          "mark": ""
+         }
+        ],
+        "period": "第一節",
+        "time": "08:10 / ︴ / 09:00"
+       },
+       {
+        "entries": [],
+        "period": "第二節",
+        "time": "09:10 / ︴ / 10:00"
+       },
+       {
+        "entries": [
+         {
+          "class": "一年二班",
+          "course": "公民",
+          "mark": ""
+         }
+        ],
+        "period": "第三節",
+        "time": "10:10 / ︴ / 11:00"
+       },
+       {
+        "entries": [],
+        "period": "第四節",
+        "time": "11:10 / ︴ / 12:00"
+       },
+       {
+        "entries": [],
+        "period": "第五節",
+        "time": "13:05 / ︴ / 13:55"
+       },
+       {
+        "entries": [],
+        "period": "第六節",
+        "time": "14:05 / ︴ / 14:55"
+       },
+       {
+        "entries": [],
+        "period": "第七節",
+        "time": "15:10 / ︴ / 16:00"
+       }
+      ]
+     }
+    ],
+    "title": "範例學年 示範公民甲 教師課表",
+    "valid": true,
+    "url": "",
+    "status": 200
+   }
+  },
+  {
+   "code": "013",
+   "label": "013｜示範體育甲",
+   "kind": "teacher",
+   "schedule": {
+    "days": [
+     {
+      "name": "一",
+      "periods": [
+       {
+        "entries": [
+         {
+          "class": "二年一班",
+          "course": "體育",
+          "mark": ""
+         }
+        ],
+        "period": "第一節",
+        "time": "08:10 / ︴ / 09:00"
+       },
+       {
+        "entries": [],
+        "period": "第二節",
+        "time": "09:10 / ︴ / 10:00"
+       },
+       {
+        "entries": [],
+        "period": "第三節",
+        "time": "10:10 / ︴ / 11:00"
+       },
+       {
+        "entries": [
+         {
+          "class": "一年一班",
+          "course": "體育",
+          "mark": ""
+         }
+        ],
+        "period": "第四節",
+        "time": "11:10 / ︴ / 12:00"
+       },
+       {
+        "entries": [],
+        "period": "第五節",
+        "time": "13:05 / ︴ / 13:55"
+       },
+       {
+        "entries": [],
+        "period": "第六節",
+        "time": "14:05 / ︴ / 14:55"
+       },
+       {
+        "entries": [],
+        "period": "第七節",
+        "time": "15:10 / ︴ / 16:00"
+       }
+      ]
+     },
+     {
+      "name": "二",
+      "periods": [
+       {
+        "entries": [
+         {
+          "class": "二年二班",
+          "course": "體育",
+          "mark": ""
+         }
+        ],
+        "period": "第一節",
+        "time": "08:10 / ︴ / 09:00"
+       },
+       {
+        "entries": [],
+        "period": "第二節",
+        "time": "09:10 / ︴ / 10:00"
+       },
+       {
+        "entries": [],
+        "period": "第三節",
+        "time": "10:10 / ︴ / 11:00"
+       },
+       {
+        "entries": [
+         {
+          "class": "一年一班",
+          "course": "體育",
+          "mark": ""
+         }
+        ],
+        "period": "第四節",
+        "time": "11:10 / ︴ / 12:00"
+       },
+       {
+        "entries": [
+         {
+          "class": "一年二班",
+          "course": "體育",
+          "mark": ""
+         }
+        ],
+        "period": "第五節",
+        "time": "13:05 / ︴ / 13:55"
+       },
+       {
+        "entries": [],
+        "period": "第六節",
+        "time": "14:05 / ︴ / 14:55"
+       },
+       {
+        "entries": [
+         {
+          "class": "一年二班",
+          "course": "體育",
+          "mark": ""
+         }
+        ],
+        "period": "第七節",
+        "time": "15:10 / ︴ / 16:00"
+       }
+      ]
+     },
+     {
+      "name": "三",
+      "periods": [
+       {
+        "entries": [
+         {
+          "class": "二年二班",
+          "course": "體育",
+          "mark": ""
+         }
+        ],
+        "period": "第一節",
+        "time": "08:10 / ︴ / 09:00"
+       },
+       {
+        "entries": [],
+        "period": "第二節",
+        "time": "09:10 / ︴ / 10:00"
+       },
+       {
+        "entries": [],
+        "period": "第三節",
+        "time": "10:10 / ︴ / 11:00"
+       },
+       {
+        "entries": [],
+        "period": "第四節",
+        "time": "11:10 / ︴ / 12:00"
+       },
+       {
+        "entries": [
+         {
+          "class": "二年一班",
+          "course": "體育",
+          "mark": ""
+         }
+        ],
+        "period": "第五節",
+        "time": "13:05 / ︴ / 13:55"
+       },
+       {
+        "entries": [],
+        "period": "第六節",
+        "time": "14:05 / ︴ / 14:55"
+       },
+       {
+        "entries": [],
+        "period": "第七節",
+        "time": "15:10 / ︴ / 16:00"
+       }
+      ]
+     },
+     {
+      "name": "四",
+      "periods": [
+       {
+        "entries": [],
+        "period": "第一節",
+        "time": "08:10 / ︴ / 09:00"
+       },
+       {
+        "entries": [],
+        "period": "第二節",
+        "time": "09:10 / ︴ / 10:00"
+       },
+       {
+        "entries": [],
+        "period": "第三節",
+        "time": "10:10 / ︴ / 11:00"
+       },
+       {
+        "entries": [],
+        "period": "第四節",
+        "time": "11:10 / ︴ / 12:00"
+       },
+       {
+        "entries": [],
+        "period": "第五節",
+        "time": "13:05 / ︴ / 13:55"
+       },
+       {
+        "entries": [],
+        "period": "第六節",
+        "time": "14:05 / ︴ / 14:55"
+       },
+       {
+        "entries": [],
+        "period": "第七節",
+        "time": "15:10 / ︴ / 16:00"
+       }
+      ]
+     },
+     {
+      "name": "五",
+      "periods": [
+       {
+        "entries": [],
+        "period": "第一節",
+        "time": "08:10 / ︴ / 09:00"
+       },
+       {
+        "entries": [],
+        "period": "第二節",
+        "time": "09:10 / ︴ / 10:00"
+       },
+       {
+        "entries": [],
+        "period": "第三節",
+        "time": "10:10 / ︴ / 11:00"
+       },
+       {
+        "entries": [],
+        "period": "第四節",
+        "time": "11:10 / ︴ / 12:00"
+       },
+       {
+        "entries": [],
+        "period": "第五節",
+        "time": "13:05 / ︴ / 13:55"
+       },
+       {
+        "entries": [],
+        "period": "第六節",
+        "time": "14:05 / ︴ / 14:55"
+       },
+       {
+        "entries": [],
+        "period": "第七節",
+        "time": "15:10 / ︴ / 16:00"
+       }
+      ]
+     }
+    ],
+    "title": "範例學年 示範體育甲 教師課表",
+    "valid": true,
+    "url": "",
+    "status": 200
+   }
+  },
+  {
+   "code": "014",
+   "label": "014｜示範音樂甲",
+   "kind": "teacher",
+   "schedule": {
+    "days": [
+     {
+      "name": "一",
+      "periods": [
+       {
+        "entries": [],
+        "period": "第一節",
+        "time": "08:10 / ︴ / 09:00"
+       },
+       {
+        "entries": [],
+        "period": "第二節",
+        "time": "09:10 / ︴ / 10:00"
+       },
+       {
+        "entries": [
+         {
+          "class": "一年二班",
+          "course": "音樂",
+          "mark": ""
+         }
+        ],
+        "period": "第三節",
+        "time": "10:10 / ︴ / 11:00"
+       },
+       {
+        "entries": [],
+        "period": "第四節",
+        "time": "11:10 / ︴ / 12:00"
+       },
+       {
+        "entries": [],
+        "period": "第五節",
+        "time": "13:05 / ︴ / 13:55"
+       },
+       {
+        "entries": [],
+        "period": "第六節",
+        "time": "14:05 / ︴ / 14:55"
+       },
+       {
+        "entries": [],
+        "period": "第七節",
+        "time": "15:10 / ︴ / 16:00"
+       }
+      ]
+     },
+     {
+      "name": "二",
+      "periods": [
+       {
+        "entries": [],
+        "period": "第一節",
+        "time": "08:10 / ︴ / 09:00"
+       },
+       {
+        "entries": [],
+        "period": "第二節",
+        "time": "09:10 / ︴ / 10:00"
+       },
+       {
+        "entries": [],
+        "period": "第三節",
+        "time": "10:10 / ︴ / 11:00"
+       },
+       {
+        "entries": [],
+        "period": "第四節",
+        "time": "11:10 / ︴ / 12:00"
+       },
+       {
+        "entries": [],
+        "period": "第五節",
+        "time": "13:05 / ︴ / 13:55"
+       },
+       {
+        "entries": [],
+        "period": "第六節",
+        "time": "14:05 / ︴ / 14:55"
+       },
+       {
+        "entries": [],
+        "period": "第七節",
+        "time": "15:10 / ︴ / 16:00"
+       }
+      ]
+     },
+     {
+      "name": "三",
+      "periods": [
+       {
+        "entries": [],
+        "period": "第一節",
+        "time": "08:10 / ︴ / 09:00"
+       },
+       {
+        "entries": [],
+        "period": "第二節",
+        "time": "09:10 / ︴ / 10:00"
+       },
+       {
+        "entries": [],
+        "period": "第三節",
+        "time": "10:10 / ︴ / 11:00"
+       },
+       {
+        "entries": [],
+        "period": "第四節",
+        "time": "11:10 / ︴ / 12:00"
+       },
+       {
+        "entries": [],
+        "period": "第五節",
+        "time": "13:05 / ︴ / 13:55"
+       },
+       {
+        "entries": [],
+        "period": "第六節",
+        "time": "14:05 / ︴ / 14:55"
+       },
+       {
+        "entries": [
+         {
+          "class": "二年二班",
+          "course": "音樂",
+          "mark": ""
+         }
+        ],
+        "period": "第七節",
+        "time": "15:10 / ︴ / 16:00"
+       }
+      ]
+     },
+     {
+      "name": "四",
+      "periods": [
+       {
+        "entries": [],
+        "period": "第一節",
+        "time": "08:10 / ︴ / 09:00"
+       },
+       {
+        "entries": [],
+        "period": "第二節",
+        "time": "09:10 / ︴ / 10:00"
+       },
+       {
+        "entries": [],
+        "period": "第三節",
+        "time": "10:10 / ︴ / 11:00"
+       },
+       {
+        "entries": [],
+        "period": "第四節",
+        "time": "11:10 / ︴ / 12:00"
+       },
+       {
+        "entries": [
+         {
+          "class": "一年一班",
+          "course": "音樂",
+          "mark": ""
+         }
+        ],
+        "period": "第五節",
+        "time": "13:05 / ︴ / 13:55"
+       },
+       {
+        "entries": [],
+        "period": "第六節",
+        "time": "14:05 / ︴ / 14:55"
+       },
+       {
+        "entries": [],
+        "period": "第七節",
+        "time": "15:10 / ︴ / 16:00"
+       }
+      ]
+     },
+     {
+      "name": "五",
+      "periods": [
+       {
+        "entries": [],
+        "period": "第一節",
+        "time": "08:10 / ︴ / 09:00"
+       },
+       {
+        "entries": [],
+        "period": "第二節",
+        "time": "09:10 / ︴ / 10:00"
+       },
+       {
+        "entries": [],
+        "period": "第三節",
+        "time": "10:10 / ︴ / 11:00"
+       },
+       {
+        "entries": [
+         {
+          "class": "二年一班",
+          "course": "音樂",
+          "mark": ""
+         }
+        ],
+        "period": "第四節",
+        "time": "11:10 / ︴ / 12:00"
+       },
+       {
+        "entries": [],
+        "period": "第五節",
+        "time": "13:05 / ︴ / 13:55"
+       },
+       {
+        "entries": [],
+        "period": "第六節",
+        "time": "14:05 / ︴ / 14:55"
+       },
+       {
+        "entries": [],
+        "period": "第七節",
+        "time": "15:10 / ︴ / 16:00"
+       }
+      ]
+     }
+    ],
+    "title": "範例學年 示範音樂甲 教師課表",
+    "valid": true,
+    "url": "",
+    "status": 200
+   }
+  },
+  {
+   "code": "015",
+   "label": "015｜示範美術甲",
+   "kind": "teacher",
+   "schedule": {
+    "days": [
+     {
+      "name": "一",
+      "periods": [
+       {
+        "entries": [],
+        "period": "第一節",
+        "time": "08:10 / ︴ / 09:00"
+       },
+       {
+        "entries": [],
+        "period": "第二節",
+        "time": "09:10 / ︴ / 10:00"
+       },
+       {
+        "entries": [
+         {
+          "class": "二年二班",
+          "course": "美術",
+          "mark": ""
+         }
+        ],
+        "period": "第三節",
+        "time": "10:10 / ︴ / 11:00"
+       },
+       {
+        "entries": [],
+        "period": "第四節",
+        "time": "11:10 / ︴ / 12:00"
+       },
+       {
+        "entries": [],
+        "period": "第五節",
+        "time": "13:05 / ︴ / 13:55"
+       },
+       {
+        "entries": [],
+        "period": "第六節",
+        "time": "14:05 / ︴ / 14:55"
+       },
+       {
+        "entries": [],
+        "period": "第七節",
+        "time": "15:10 / ︴ / 16:00"
+       }
+      ]
+     },
+     {
+      "name": "二",
+      "periods": [
+       {
+        "entries": [],
+        "period": "第一節",
+        "time": "08:10 / ︴ / 09:00"
+       },
+       {
+        "entries": [],
+        "period": "第二節",
+        "time": "09:10 / ︴ / 10:00"
+       },
+       {
+        "entries": [
+         {
+          "class": "二年一班",
+          "course": "美術",
+          "mark": ""
+         }
+        ],
+        "period": "第三節",
+        "time": "10:10 / ︴ / 11:00"
+       },
+       {
+        "entries": [],
+        "period": "第四節",
+        "time": "11:10 / ︴ / 12:00"
+       },
+       {
+        "entries": [],
+        "period": "第五節",
+        "time": "13:05 / ︴ / 13:55"
+       },
+       {
+        "entries": [],
+        "period": "第六節",
+        "time": "14:05 / ︴ / 14:55"
+       },
+       {
+        "entries": [],
+        "period": "第七節",
+        "time": "15:10 / ︴ / 16:00"
+       }
+      ]
+     },
+     {
+      "name": "三",
+      "periods": [
+       {
+        "entries": [],
+        "period": "第一節",
+        "time": "08:10 / ︴ / 09:00"
+       },
+       {
+        "entries": [],
+        "period": "第二節",
+        "time": "09:10 / ︴ / 10:00"
+       },
+       {
+        "entries": [],
+        "period": "第三節",
+        "time": "10:10 / ︴ / 11:00"
+       },
+       {
+        "entries": [
+         {
+          "class": "一年二班",
+          "course": "美術",
+          "mark": ""
+         }
+        ],
+        "period": "第四節",
+        "time": "11:10 / ︴ / 12:00"
+       },
+       {
+        "entries": [],
+        "period": "第五節",
+        "time": "13:05 / ︴ / 13:55"
+       },
+       {
+        "entries": [],
+        "period": "第六節",
+        "time": "14:05 / ︴ / 14:55"
+       },
+       {
+        "entries": [],
+        "period": "第七節",
+        "time": "15:10 / ︴ / 16:00"
+       }
+      ]
+     },
+     {
+      "name": "四",
+      "periods": [
+       {
+        "entries": [],
+        "period": "第一節",
+        "time": "08:10 / ︴ / 09:00"
+       },
+       {
+        "entries": [],
+        "period": "第二節",
+        "time": "09:10 / ︴ / 10:00"
+       },
+       {
+        "entries": [],
+        "period": "第三節",
+        "time": "10:10 / ︴ / 11:00"
+       },
+       {
+        "entries": [
+         {
+          "class": "一年一班",
+          "course": "美術",
+          "mark": ""
+         }
+        ],
+        "period": "第四節",
+        "time": "11:10 / ︴ / 12:00"
+       },
+       {
+        "entries": [],
+        "period": "第五節",
+        "time": "13:05 / ︴ / 13:55"
+       },
+       {
+        "entries": [],
+        "period": "第六節",
+        "time": "14:05 / ︴ / 14:55"
+       },
+       {
+        "entries": [],
+        "period": "第七節",
+        "time": "15:10 / ︴ / 16:00"
+       }
+      ]
+     },
+     {
+      "name": "五",
+      "periods": [
+       {
+        "entries": [],
+        "period": "第一節",
+        "time": "08:10 / ︴ / 09:00"
+       },
+       {
+        "entries": [],
+        "period": "第二節",
+        "time": "09:10 / ︴ / 10:00"
+       },
+       {
+        "entries": [],
+        "period": "第三節",
+        "time": "10:10 / ︴ / 11:00"
+       },
+       {
+        "entries": [],
+        "period": "第四節",
+        "time": "11:10 / ︴ / 12:00"
+       },
+       {
+        "entries": [],
+        "period": "第五節",
+        "time": "13:05 / ︴ / 13:55"
+       },
+       {
+        "entries": [],
+        "period": "第六節",
+        "time": "14:05 / ︴ / 14:55"
+       },
+       {
+        "entries": [],
+        "period": "第七節",
+        "time": "15:10 / ︴ / 16:00"
+       }
+      ]
+     }
+    ],
+    "title": "範例學年 示範美術甲 教師課表",
+    "valid": true,
+    "url": "",
+    "status": 200
+   }
+  },
+  {
+   "code": "016",
+   "label": "016｜示範資訊甲",
+   "kind": "teacher",
+   "schedule": {
+    "days": [
+     {
+      "name": "一",
+      "periods": [
+       {
+        "entries": [
+         {
+          "class": "一年一班",
+          "course": "資訊",
+          "mark": ""
+         }
+        ],
+        "period": "第一節",
+        "time": "08:10 / ︴ / 09:00"
+       },
+       {
+        "entries": [],
+        "period": "第二節",
+        "time": "09:10 / ︴ / 10:00"
+       },
+       {
+        "entries": [],
+        "period": "第三節",
+        "time": "10:10 / ︴ / 11:00"
+       },
+       {
+        "entries": [],
+        "period": "第四節",
+        "time": "11:10 / ︴ / 12:00"
+       },
+       {
+        "entries": [],
+        "period": "第五節",
+        "time": "13:05 / ︴ / 13:55"
+       },
+       {
+        "entries": [],
+        "period": "第六節",
+        "time": "14:05 / ︴ / 14:55"
+       },
+       {
+        "entries": [],
+        "period": "第七節",
+        "time": "15:10 / ︴ / 16:00"
+       }
+      ]
+     },
+     {
+      "name": "二",
+      "periods": [
+       {
+        "entries": [],
+        "period": "第一節",
+        "time": "08:10 / ︴ / 09:00"
+       },
+       {
+        "entries": [],
+        "period": "第二節",
+        "time": "09:10 / ︴ / 10:00"
+       },
+       {
+        "entries": [
+         {
+          "class": "一年二班",
+          "course": "資訊",
+          "mark": ""
+         }
+        ],
+        "period": "第三節",
+        "time": "10:10 / ︴ / 11:00"
+       },
+       {
+        "entries": [],
+        "period": "第四節",
+        "time": "11:10 / ︴ / 12:00"
+       },
+       {
+        "entries": [
+         {
+          "class": "二年一班",
+          "course": "資訊",
+          "mark": ""
+         }
+        ],
+        "period": "第五節",
+        "time": "13:05 / ︴ / 13:55"
+       },
+       {
+        "entries": [
+         {
+          "class": "二年二班",
+          "course": "資訊",
+          "mark": ""
+         }
+        ],
+        "period": "第六節",
+        "time": "14:05 / ︴ / 14:55"
+       },
+       {
+        "entries": [],
+        "period": "第七節",
+        "time": "15:10 / ︴ / 16:00"
+       }
+      ]
+     },
+     {
+      "name": "三",
+      "periods": [
+       {
+        "entries": [
+         {
+          "class": "一年一班",
+          "course": "資訊",
+          "mark": ""
+         }
+        ],
+        "period": "第一節",
+        "time": "08:10 / ︴ / 09:00"
+       },
+       {
+        "entries": [],
+        "period": "第二節",
+        "time": "09:10 / ︴ / 10:00"
+       },
+       {
+        "entries": [],
+        "period": "第三節",
+        "time": "10:10 / ︴ / 11:00"
+       },
+       {
+        "entries": [],
+        "period": "第四節",
+        "time": "11:10 / ︴ / 12:00"
+       },
+       {
+        "entries": [],
+        "period": "第五節",
+        "time": "13:05 / ︴ / 13:55"
+       },
+       {
+        "entries": [],
+        "period": "第六節",
+        "time": "14:05 / ︴ / 14:55"
+       },
+       {
+        "entries": [],
+        "period": "第七節",
+        "time": "15:10 / ︴ / 16:00"
+       }
+      ]
+     },
+     {
+      "name": "四",
+      "periods": [
+       {
+        "entries": [],
+        "period": "第一節",
+        "time": "08:10 / ︴ / 09:00"
+       },
+       {
+        "entries": [],
+        "period": "第二節",
+        "time": "09:10 / ︴ / 10:00"
+       },
+       {
+        "entries": [],
+        "period": "第三節",
+        "time": "10:10 / ︴ / 11:00"
+       },
+       {
+        "entries": [],
+        "period": "第四節",
+        "time": "11:10 / ︴ / 12:00"
+       },
+       {
+        "entries": [],
+        "period": "第五節",
+        "time": "13:05 / ︴ / 13:55"
+       },
+       {
+        "entries": [
+         {
+          "class": "一年二班",
+          "course": "資訊",
+          "mark": ""
+         }
+        ],
+        "period": "第六節",
+        "time": "14:05 / ︴ / 14:55"
+       },
+       {
+        "entries": [],
+        "period": "第七節",
+        "time": "15:10 / ︴ / 16:00"
+       }
+      ]
+     },
+     {
+      "name": "五",
+      "periods": [
+       {
+        "entries": [],
+        "period": "第一節",
+        "time": "08:10 / ︴ / 09:00"
+       },
+       {
+        "entries": [],
+        "period": "第二節",
+        "time": "09:10 / ︴ / 10:00"
+       },
+       {
+        "entries": [],
+        "period": "第三節",
+        "time": "10:10 / ︴ / 11:00"
+       },
+       {
+        "entries": [],
+        "period": "第四節",
+        "time": "11:10 / ︴ / 12:00"
+       },
+       {
+        "entries": [
+         {
+          "class": "二年一班",
+          "course": "資訊",
+          "mark": ""
+         }
+        ],
+        "period": "第五節",
+        "time": "13:05 / ︴ / 13:55"
+       },
+       {
+        "entries": [],
+        "period": "第六節",
+        "time": "14:05 / ︴ / 14:55"
+       },
+       {
+        "entries": [
+         {
+          "class": "二年二班",
+          "course": "資訊",
+          "mark": ""
+         }
+        ],
+        "period": "第七節",
+        "time": "15:10 / ︴ / 16:00"
+       }
+      ]
+     }
+    ],
+    "title": "範例學年 示範資訊甲 教師課表",
+    "valid": true,
+    "url": "",
+    "status": 200
+   }
+  }
+ ],
+ "extensions": {
+  "weekCalendar": {
+   "term": "115-1",
+   "anchorDate": "2026-08-31",
+   "anchorWeek": 1,
+   "rule": "以週一為週次起點；第1週為單週，依序交替單週／雙週。"
+  }
+ }
+}

@@ -1,0 +1,26 @@
+# 真實課表含教師姓名（個資）：只放本機，永遠不進 repo。
+site/public/schedules.local.json
+data/
+tmp/
+backup/
+*.pdf
+*.local.json
+
+# 秘密與憑證
+.env
+.env.*
+*.pem
+*.key
+
+# 本機與工具產物
+.wrangler/
+node_modules/
+*.log
+.DS_Store
+Thumbs.db
+
+# 登入閘門的實際設定（含學校網域），不提交
+auth/wrangler.toml
+wrangler.toml
+.dev.vars
+.dev.vars.*

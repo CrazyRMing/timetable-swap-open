@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow"><title>使用說明與關於本服務 · 調代課協作</title><link rel="stylesheet" href="./style.css"></head><body>
+<header class="site-header"><h1><img class="site-logo" src="./logo.png" alt="超狂阿明 LOGO" width="40" height="40">使用說明與關於本服務</h1><div class="header-actions"><a class="button button-secondary" href="./index.html">回到調代課</a></div></header>
+<main class="page-shell about-page">
+<section class="panel">
+<h2>這是什麼</h2>
+<p>調代課協作是給學校教師用的工具：選定教師與日期＋節次，在週課表上完成「選擇方案 → 詢問 → 確認」，支援代課、同班級互代與最多五角的連鎖多角調。</p>
+<p>它是純靜態網頁：沒有帳號、不需要登入，也沒有後端伺服器。調代課安排只存在你自己的瀏覽器，可以下載成檔案備份。</p>
+</section>
+
+<section class="panel">
+<h2>怎麼操作</h2>
+<p>五個區段，照順序走：</p>
+<ol class="flow-steps" aria-label="操作流程"><li>日期節次</li><li class="flow-red">紅</li><li class="flow-yellow">黃</li><li class="flow-green">綠</li><li>輸出</li></ol>
+<h3>一、日期節次</h3>
+<ol class="about-list">
+<li>選「目前教師」，再選起始日期與起始節次。</li>
+<li>結束日期與節次不選，會自動以起始日期為結束日期、節次預設到最後一節（第八節）。</li>
+<li>兩個日期都有值就自動載入週課表，範圍內的課變成紅色。</li>
+</ol>
+<h3>二、紅：需處理</h3>
+<ol class="about-list">
+<li>點一堂紅色課務，選處理方式：調課、代課、互代或多角調（一堂課選一種）。</li>
+<li>在週課表上勾選可行方案，可以勾多個；也可以用星期、教師篩選縮小範圍。</li>
+<li>點方案的課可選預計日期（可重複點選）。紅色階段選好一個日期，黃色階段就不用再選。</li>
+<li>按「確定」，變成黃色。多角調要逐層點選；對方不同意時先寫原因再按「記錄失敗」。</li>
+</ol>
+<h3>三、黃：待確認</h3>
+<ol class="about-list">
+<li>逐一詢問各位老師，每個選項各自處理。</li>
+<li><strong>同意</strong>：選課 → 選日期（還沒選才需要）→ 按「確認」，變成綠色。只有一個選項時不用點選，直接按。</li>
+<li><strong>不同意</strong>：選中該選項，寫原因，按「記錄失敗」。只移除這一位；還有其他選項維持黃色，沒有就退回紅色。</li>
+<li><strong>不想問了</strong>：選中該選項，按「放棄」，效果相同。兩者都會留下紀錄，被移除的選項之後還能重新選。</li>
+<li>整堂課都不要：按「退回需處理」。</li>
+</ol>
+<h3>四、綠：已處理</h3>
+<ol class="about-list">
+<li>已經確認的安排。可在「協商紀錄」查看每一步的結果與原因。</li>
+<li>反悔時按「撤回已確認方案」，退回紅色。</li>
+</ol>
+<h3>五、輸出</h3>
+<ol class="about-list">
+<li>「下載本週圖片」「下載全部週圖 ZIP」給課務組或自己留存。</li>
+<li>「全局視角」一覽所有調代課（藍框＝我的課、虛線框＝待確認）。</li>
+<li>「下載安排」備份，換裝置或清除瀏覽器資料後用「上傳復原」載入。</li>
+</ol>
+<p>完整流程圖見 <a href="https://github.com/CrazyRMing/timetable-swap-open/blob/main/docs/操作說明.md" target="_blank" rel="noopener">docs/操作說明.md</a>。</p>
+</section>
+
+<section class="panel">
+<h2>原始碼與來源</h2>
+<p>本網站是從公開 repo 架設的，原始碼、課表格式與導入方式都在這裡：</p>
+<p><a href="https://github.com/CrazyRMing/timetable-swap-open" target="_blank" rel="noopener">https://github.com/CrazyRMing/timetable-swap-open</a></p>
+<p>作者：超狂阿明。</p>
+</section>
+
+<section class="panel">
+<h2>使用規範</h2>
+<ul class="about-list">
+<li><strong>授權：</strong>PolyForm Noncommercial License 1.0.0。學校、教育機構、教師個人與非營利用途可免費使用、修改。</li>
+<li><strong>商業使用需授權：</strong>收費提供服務、販售、整合進付費產品或替人收費架設，需事先取得作者的明確書面授權。</li>
+<li><strong>保留標示：</strong>公開部署的網站必須保留頁尾的作者與來源連結（本頁所在的網站頁尾即是）；不得移除或隱藏。</li>
+<li><strong>保留授權檔：</strong>散布或修改時，請保留 LICENSE 與 NOTICE 的版權聲明。</li>
+<li><strong>學術與報導：</strong>以本專案為基礎的文章、簡報、教學，請註明來源 repo 網址。</li>
+</ul>
+</section>
+
+<section class="panel">
+<h2>免責聲明</h2>
+<ul class="about-list">
+<li>本網站只是協助規劃的工具，不是官方校務系統；顯示的課表與推薦方案僅供參考，正式調代課以學校教務處核定為準。</li>
+<li>使用者須自行核對課表資料與安排結果是否正確，並自行保管匯出的檔案與課表個資。</li>
+<li>本軟體依授權以「現狀」提供，不附任何明示或默示擔保；作者不對因使用本網站所生之錯誤、遺漏、資料遺失或其他損失負責。</li>
+</ul>
+</section>
+
+<section class="panel">
+<h2>個資與課表</h2>
+<ul class="about-list">
+<li>真實課表含教師姓名，屬於個資。請只放在部署者自己控制的網站或本機，不要提交到公開 repo、不要貼進 Issue 或 PR。</li>
+<li>本網站不會上傳你的安排或課表到任何伺服器；安排存在瀏覽器，清除瀏覽器資料前請先下載備份。</li>
+<li>本網站只是協助規劃的工具，不是官方校務系統。正式調代課仍以學校教務處的核定為準。</li>
+</ul>
+</section>
+
+<section class="panel">
+<h2>聯絡與回饋</h2>
+<ul class="about-list">
+<li>問題、規則建議與 bug 回報：到 <a href="https://github.com/CrazyRMing/timetable-swap-open/issues" target="_blank" rel="noopener">GitHub Issues</a>（請先去除個資）。</li>
+<li>商業授權申請、授權與標示相關問題：<a href="mailto:crazyrm05@gmail.com">crazyrm05@gmail.com</a>。</li>
+</ul>
+</section>
+</main>
+<footer class="site-footer"><span>調代課協作</span><span class="site-credit">© 2026 超狂阿明. All rights reserved. · <a href="https://github.com/CrazyRMing/timetable-swap-open" target="_blank" rel="noopener">超狂阿明 · timetable-swap-open</a>（PolyForm Noncommercial，僅限個人、教育與非營利使用）· <a href="mailto:crazyrm05@gmail.com">crazyrm05@gmail.com</a></span><a class="site-about" href="./about.html">使用說明與關於本服務</a></footer>
+</body></html>

@@ -1,0 +1,13 @@
+{
+  "name": "timetable-swap",
+  "version": "0.1.0",
+  "description": "調代課協作：給學校教師用的純靜態調課／代課／互代／多角調工具",
+  "private": true,
+  "license": "SEE LICENSE IN LICENSE",
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "test": "node site/tools/run-checks.mjs",
+    "serve": "node site/tools/serve.mjs"
+  }
+}

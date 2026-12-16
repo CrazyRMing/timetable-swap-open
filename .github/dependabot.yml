@@ -1,0 +1,9 @@
+# 本專案沒有 npm 依賴，只有 GitHub Actions 會有版本更新。
+version: 2
+updates:
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    commit-message:
+      prefix: "chore"
