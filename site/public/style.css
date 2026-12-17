@@ -65,8 +65,8 @@ button, input, select { font: inherit; }
 button { cursor: pointer; }
 .site-header, .page-shell, .site-footer { width: min(1180px, calc(100% - 32px)); margin: 0 auto; }
 .site-header { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 26px 0 18px; }
-.site-header h1 { margin: 4px 0 0; font-size: clamp(1.35rem, 3vw, 2rem); letter-spacing: .04em; display: flex; align-items: center; gap: 10px; }
-.site-logo { width: 40px; height: 40px; flex: none; object-fit: contain; }
+.site-header h1 { margin: 4px 0 0; font-size: clamp(1.35rem, 3vw, 2rem); letter-spacing: .04em; }
+.site-logo { width: 20px; height: 20px; flex: none; object-fit: contain; vertical-align: -4px; margin-right: 6px; }
 .header-actions, .dialog-actions { display: flex; gap: 8px; flex-wrap: wrap; }
 .eyebrow { margin: 0; color: var(--accent); font-size: .72rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
 .intro-card, .panel { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; box-shadow: var(--shadow); }

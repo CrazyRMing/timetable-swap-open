@@ -4072,7 +4072,7 @@ function configureProcessingModeControl() {
 async function start() {
   try {
     document.title = SCHOOL_CONFIG.siteTitle;
-    document.querySelector(".site-header h1").lastChild.textContent = SCHOOL_CONFIG.siteTitle; // 只改文字，保留 LOGO
+    document.querySelector(".site-header h1").textContent = SCHOOL_CONFIG.siteTitle;
     document.querySelector(".site-footer span:not(.site-credit)").textContent = SCHOOL_CONFIG.footerNote; // 學校名稱已在標題，頁尾只寫備註
     mountTaskView();
     // 真實課表放 schedules.local.json（已被 .gitignore 排除，不會進 repo）；沒有就用公開的範本 schedules.json。

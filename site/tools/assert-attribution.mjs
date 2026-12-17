@@ -12,6 +12,6 @@ assert.ok(html.includes(`href="${url}"`) && html.includes("超狂阿明"), "inde
 assert.ok(read("../public/app.js").includes(".site-footer span:not(.site-credit)"), "app.js 改寫頁尾時不可動到作者標示");
 const about = read("../public/about.html");
 assert.ok(about.includes(`href="${url}"`) && about.includes("PolyForm Noncommercial") && about.includes("使用規範"), "about.html 需有原始 repo 連結、授權與使用規範");
-for (const page of [html, about]) assert.ok(page.includes('src="./logo.png"') && page.includes('alt="超狂阿明 LOGO"') && page.includes("All rights reserved.") && page.includes('href="mailto:'), "頁首要有 LOGO，頁尾要有版權聲明與可點的聯絡信箱");
+for (const page of [html, about]) assert.ok(page.includes('src="./logo.png"') && page.includes('alt="超狂阿明 LOGO"') && page.includes("All rights reserved.") && page.includes('href="mailto:'), "頁尾要有作者 LOGO、版權聲明與可點的聯絡信箱");
 assert.ok(html.includes('href="./about.html"') && html.includes('class="site-about"'), "index.html 頁尾需連到關於本服務");
 console.log("attribution ok");
