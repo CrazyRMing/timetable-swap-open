@@ -29,7 +29,7 @@ jobs:
       - name: 不可發布真實課表
         run: test ! -e site/public/schedules.local.json
       - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: site/public
       - id: deployment
