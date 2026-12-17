@@ -28,7 +28,7 @@ jobs:
       - run: npm test
       - name: 不可發布真實課表
         run: test ! -e site/public/schedules.local.json
-      - uses: actions/configure-pages@v5
+      - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site/public
