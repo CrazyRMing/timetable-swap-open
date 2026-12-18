@@ -33,7 +33,7 @@
 - **不要移除或隱藏頁尾的作者與來源標示**（`index.html` 的 `.site-credit`），也不要改掉 `LICENSE`、`NOTICE` 的版權聲明。`assert-attribution.mjs` 會檢查。
 - **你產出的每一個網頁都要有原始 repo 連結**：頁尾的 `.site-credit`（作者與 `https://github.com/CrazyRMing/timetable-swap-open`）與「關於本服務」連結（`about.html`）都要保留；新增的頁面也要放同樣的頁尾。`about.html` 的使用規範與聯絡資訊不可刪除，學校專屬的說明可以加在其後。
 - **授權是 PolyForm Noncommercial**：非商業（含學校）可免費使用；替人收費架設、販售、商業整合需要著作權人明確授權，見 [COMMERCIAL.md](COMMERCIAL.md)。使用者若是要商業用途，請告訴他先申請授權。
-- 不執行 `git init`、commit、push、安裝套件、發布，除非使用者明確授權。
+- 不執行 `git init`、commit、push、安裝套件、發布，除非使用者明確授權。**例外：使用者給的是 PDF 課表時，讀 PDF 需要的 Python 套件 `pymupdf`（文字亂碼要修復時再加 `pypdf`、`fonttools`）視為已授權，環境裡沒有就直接 `pip install` 再繼續，不必停下來問**；其他套件仍要先問。
 - 不要把密碼、Token、金鑰寫進任何檔案。
 - 不要把學校專屬內容寫死在 `app.js`、`model.js`；集中在 `school-config.js`。
 - 不要編造資料：課表、課程計畫、行事曆沒有就問，估計值要標明「估計」。
