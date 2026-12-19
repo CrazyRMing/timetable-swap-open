@@ -1,6 +1,7 @@
 // 放棄／記錄失敗只針對選中的那一個選項：寫入原因、其他選項維持待確認、沒有其他選項才退回紅色、被移除的選項不會被藏起來。
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
+import { legSignature, multiChainLayers, multiChainProgress } from "../public/model.js";
 
 const app = readFileSync(new URL("../public/app.js", import.meta.url), "utf8");
 
@@ -13,7 +14,7 @@ assert.ok(app.includes("data-chain-fail-reason") && app.includes("data-restore-b
 // 行為：把 removeProposalOption 取出，用假的狀態執行
 const source = app.match(/function removeProposalOption[\s\S]*?\r?\n\}\r?\n/)?.[0];
 assert.ok(source, "找不到 removeProposalOption");
-const names = ["activeTask", "getTaskProposal", "proposalCandidates", "state", "candidateKey", "updateProposal", "proposalAssignments", "saveDraft", "renderAll", "proposalBoardTeacherCode", "isMultiProposal", "multiChainProgress", "multiChainLayers"];
+const names = ["activeTask", "getTaskProposal", "proposalCandidates", "state", "candidateKey", "updateProposal", "proposalAssignments", "saveDraft", "renderAll", "proposalBoardTeacherCode", "isMultiProposal", "chainProgressOf", "multiChainLayers"];
 function scenario(selectedKey, chain = null) {
   const proposal = { id: "p1", status: "confirming", assignments: [], events: [], candidates: ["a", "b", "c"].map((key) => ({ key, teacher: { name: `老師${key}` } })) };
   const state = { selectedCandidateKeys: new Set([selectedKey]), candidatePlanDates: new Map(), events: [], boardTeacherCode: "", currentTeacherCode: "me" };
@@ -63,26 +64,32 @@ const abandon = scenario("a", { layers, current: 1, total: 3, pickIndex: 0, fail
 abandon.run("放棄預計方案");
 assert.equal(abandon.reverted[0][1], "reverted", "放棄整條鏈是退回，不算失敗");
 assert.equal(abandon.proposal.failedLayer, undefined);
-const lastLayer = scenario("b", { layers, current: 3, total: 3, pickIndex: -1, failureDropsOption: true });
+const idle = scenario("a", { layers, current: 0, total: 3, pickIndex: -1, failureDropsOption: false });
+idle.run("放棄預計方案");
+assert.match(idle.reverted[0][4], /整條調課鏈/, "沒在問誰時放棄＝整條鏈");
+const lastLayer = scenario("b", { layers, current: 3, total: 3, pickIndex: 1, failureDropsOption: true });
 lastLayer.run("記錄失敗", "C 沒空");
 assert.deepEqual(lastLayer.proposal.candidates.map((c) => c.key), ["a", "c"], "最後一層還有其他選項：只刪這一個");
 assert.equal(lastLayer.reverted.length, 0);
-// 退回上一位：進度減一、紀錄保留；退回倒數第二位時，他沒勾的選項放回來。
-const undoSource = app.match(/function undoChainLayer[\s\S]*?\r?\n\}\r?\n/)?.[0];
-assert.ok(undoSource, "找不到 undoChainLayer");
-function undoScenario(confirmed, total) {
-  const proposal = { id: "p1", status: "confirming", confirmedLayers: confirmed, chainPick: 1, events: [], candidates: [{ key: "a" }], droppedFinals: [{ key: "b" }] };
-  const state = { events: [], selectedCandidateKeys: new Set(["a"]) };
-  const run = new Function("multiChainProgress", "proposalCandidates", "multiChainLayers", "chainAskedCandidate", "proposalAssignments", "activeTask", "state", "saveDraft", "renderAll", `${undoSource}; return undoChainLayer;`)(
-    (p) => ({ confirmed: p.confirmedLayers, total }), (p) => p.candidates, () => [{ toTeacherName: "甲" }, { toTeacherName: "乙" }, { toTeacherName: "丙" }], () => null, () => [], () => ({}), state, () => {}, () => {});
-  run(proposal);
-  return proposal;
+// 取消同意：只動那一位；取消倒數第二位時，他沒勾的選項放回來；沒有人同意的那堂清掉日期。
+const undoSource = ["undoChainLayer", "setChainAgreed", "chainLegDatable"].map((name) => app.match(new RegExp(`function ${name}[\\s\\S]*?\\r?\\n\\}\\r?\\n`))?.[0]).join("\n");
+function undoScenario(key) {
+  const leg = (from, to) => ({ fromTeacherCode: from, toTeacherCode: to, toTeacherName: to, fromLesson: { id: from }, toLesson: { id: to } });
+  const plan = (last) => ({ key: last, target: { id: "me" }, legs: [leg("me", "甲"), leg("甲", "乙"), leg("乙", last)] });
+  const proposal = { id: "p1", status: "confirming", agreedLegs: ["乙>丁:丁", "me>甲:甲", "甲>乙:乙"], events: [], candidates: [plan("丙")], droppedFinals: [plan("丁")] };
+  const state = { events: [], selectedCandidateKeys: new Set(["x"]) };
+  const dates = { "me>甲:甲": ["d1"], "甲>乙:乙": ["d2", "d3"], "乙>丙:丙": ["d4"], "乙>丁:丁": ["d5"] };
+  const chainLegs = (p) => [...new Map(p.candidates.flatMap((c) => multiChainLayers(c).map((item, index) => [legSignature(item), { key: legSignature(item), layer: index + 1, leg: item }]))).values()];
+  new Function("multiChainProgress", "multiChainLayers", "legSignature", "proposalCandidates", "chainLegs", "chainLegDates", "setChainLegDates", "state", "saveDraft", "renderAll", `${undoSource}; return undoChainLayer;`)(
+    multiChainProgress, multiChainLayers, legSignature, (p) => p.candidates, chainLegs, (p, item) => dates[item], (p, item, list) => { dates[item] = list; }, state, () => {}, () => {})(proposal, key);
+  return { proposal, dates };
 }
-const backToPenultimate = undoScenario(2, 3);
-assert.equal(backToPenultimate.confirmedLayers, 1);
-assert.deepEqual(backToPenultimate.candidates.map((c) => c.key), ["a", "b"], "退回倒數第二位：沒勾的選項放回來");
-assert.equal(backToPenultimate.events.at(-1).action, "退回：取消 乙 的同意", "退回要留紀錄");
-const fromAgreed = undoScenario(3, 3);
-assert.equal(fromAgreed.chainPick, undefined, "退回後要重選最後一層");
-assert.deepEqual(fromAgreed.candidates.map((c) => c.key), ["a"], "退回最後一位不動選項");
+const undoPenultimate = undoScenario("甲>乙:乙");
+assert.deepEqual(undoPenultimate.proposal.agreedLegs, ["乙>丁:丁", "me>甲:甲"], "放回來的選項，他先前的同意要保留");
+assert.deepEqual(undoPenultimate.proposal.candidates.map((c) => c.key), ["丙", "丁"], "取消倒數第二位：沒勾的選項放回來");
+assert.deepEqual(undoPenultimate.dates, { "me>甲:甲": ["d1"], "甲>乙:乙": ["d2", "d3"], "乙>丙:丙": [], "乙>丁:丁": ["d5"] }, "只清掉兩邊都沒同意的那一堂");
+assert.equal(undoPenultimate.proposal.events.at(-1).action, "退回：取消 乙 的同意", "取消要留紀錄");
+const undoFirst = undoScenario("me>甲:甲");
+assert.deepEqual(undoFirst.proposal.agreedLegs, ["乙>丁:丁", "甲>乙:乙"], "可以只取消較早的那一位，後面的同意保留");
+assert.deepEqual(undoFirst.proposal.candidates.map((c) => c.key), ["丙"]);
 console.log("failure flow ok");

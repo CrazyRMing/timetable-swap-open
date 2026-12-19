@@ -1,6 +1,6 @@
-// 多角調逐層確認：層的順序、進度夾範圍、失敗是刪選項還是整條退回。
+// 多角調詢問：層的順序、詢問順序自訂、舊存檔相容、失敗是刪選項還是整條退回。
 import assert from "node:assert/strict";
-import { multiChainLayers, multiChainMoves, multiChainProgress } from "../public/model.js";
+import { multiChainLayers, multiChainMoves, multiChainProgress, legSignature } from "../public/model.js";
 
 const lesson = (id, teacherCode) => ({ id, teacherCode });
 const target = lesson("me-1", "ME");
@@ -16,25 +16,31 @@ assert.deepEqual(multiChainLayers({ target, legs: [bC, aB, meA] }).map((leg) => 
 assert.deepEqual(multiChainLayers(null), [], "壞資料不丟錯");
 
 const twoFinals = { status: "confirming", candidates: [plan(bC), plan(bD)] };
+const [A, B, C, D] = [meA, aB, bC, bD].map(legSignature);
 let progress = multiChainProgress(twoFinals);
 assert.equal(progress.total, 3);
-assert.equal(progress.current, 1, "還沒確認從第 1 層開始");
-assert.equal(progress.pickIndex, 0, "前幾層共用，不必選");
-assert.equal(progress.failureDropsOption, false, "中間層失敗整條退回");
-assert.equal(progress.penultimate, false);
-assert.equal(multiChainProgress({ ...twoFinals, confirmedLayers: 1 }).penultimate, true, "問第 2 位（倒數第二位）時要勾選最後一層選項");
+assert.equal(progress.current, 0, "還沒點選老師：不預設先問誰");
+assert.equal(progress.allAgreed, false);
+progress = multiChainProgress(twoFinals, B);
+assert.deepEqual([progress.current, progress.penultimate, progress.failureDropsOption, progress.pickIndex], [2, true, false, 0], "可以先問第 2 位");
+progress = multiChainProgress(twoFinals, D);
+assert.deepEqual([progress.current, progress.lastLayer, progress.failureDropsOption, progress.pickIndex], [3, true, true, 1], "可以先問最後一層的某一個選項，失敗只刪那一個");
+assert.equal(multiChainProgress({ ...twoFinals, candidates: [plan(bC)] }, C).failureDropsOption, false, "最後一個選項失敗就整條退回");
+progress = multiChainProgress({ ...twoFinals, agreedLegs: [D, B] });
+assert.deepEqual([progress.confirmed, progress.allAgreed, progress.current], [2, false, 0], "不按順序同意也算進度");
+assert.equal(multiChainProgress({ ...twoFinals, candidates: [plan(bC)], agreedLegs: [C, B] }).focusKey, A, "只剩一位時自動帶到那一位");
+progress = multiChainProgress({ ...twoFinals, agreedLegs: [D, B, A] });
+assert.deepEqual([progress.allAgreed, progress.pickIndex, progress.current], [true, 1, 0], "全員同意的是第二個方案");
+progress = multiChainProgress({ ...twoFinals, agreedLegs: [A, B, C, D] });
+assert.equal(progress.pickIndex, -1, "兩個方案都全員同意：要使用者選一個");
+assert.equal(multiChainProgress({ ...twoFinals, agreedLegs: [A, B, C, D] }, A).pickIndex, -1, "點共用的老師不算選了方案");
+assert.equal(multiChainProgress({ ...twoFinals, agreedLegs: [A, B, C, D] }, D).pickIndex, 1);
 
-progress = multiChainProgress({ ...twoFinals, confirmedLayers: 2 });
-assert.equal(progress.lastLayer, true);
-assert.equal(progress.pickIndex, -1, "最後一層有兩個選項要先選一個");
-assert.equal(progress.failureDropsOption, true, "最後一層還有其他選項：只刪這一個");
-assert.equal(multiChainProgress({ ...twoFinals, confirmedLayers: 2, candidates: [plan(bC)] }).failureDropsOption, false, "最後一個選項失敗就整條退回");
-
+// 舊存檔（依序問到第幾位）與不可信的內容
+assert.deepEqual([...multiChainProgress({ ...twoFinals, confirmedLayers: 2 }).agreed], [A, B]);
 progress = multiChainProgress({ ...twoFinals, confirmedLayers: "99", chainPick: 7, failedLayer: -3 });
-assert.equal(progress.confirmed, 3, "安排檔的層數夾在範圍內");
-assert.equal(progress.allAgreed, true);
-assert.equal(progress.pickIndex, 1, "選項索引夾在範圍內");
-assert.equal(progress.failedLayer, 0);
+assert.deepEqual([progress.confirmed, progress.allAgreed, progress.pickIndex, progress.failedLayer], [3, true, 1, 0]);
+assert.equal(multiChainProgress({ ...twoFinals, agreedLegs: ["<img>", 3, null] }, "<img>").confirmed, 0, "不認得的識別一律忽略");
 assert.equal(multiChainProgress({ ...twoFinals, status: "confirmed" }).confirmed, 3, "已確認＝全部層都完成");
 
 // 課務組：每一層兩堂課都要有接手的人；存過的日期依 legs 的索引對回層，不可對錯層。

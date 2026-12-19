@@ -17,7 +17,7 @@ import {
   maskTeacherNames,
   materializeMultiPlan,
   multiChainLayers, multiChainMoves,
-  multiChainProgress,
+  multiChainProgress, legSignature,
   normalizeScheduleData,
   reservedSlotKey,
   sortDatedOverlays,
@@ -474,12 +474,10 @@ function statusForTask(taskId) {
   if (proposal.status === "confirmed") return { className: `confirmed-${prefix}`, label: confirmedTaskLabel(primary), cellLabel: confirmedCellLabel(primary), typeTag: candidateTypeTag(primary), statusWord: "已處理" };
   if (proposal.status === "failed") return { className: "failed", label: "協商失敗", cellLabel: "協商失敗", typeTag: "", statusWord: "協商失敗" };
   if (primary.type === "多角調") {
-    // 格子上只寫第一位老師和確認進度，整條鏈點開後才看得到。
-    const progress = multiChainProgress(proposal);
-    const asked = chainAskedCandidate(proposal, progress);
-    const who = asked ? `詢問 ${multiChainLayers(asked)[progress.current - 1]?.toTeacherName ?? ""}` : `最後一層 ${candidates.length} 位可問`;
-    const step = progress.allAgreed ? "全部同意，待選日期" : `已同意 ${progress.confirmed}/${progress.total} 位`;
-    return { className: `confirming-${prefix}`, label: `待確認：${primary.teacher?.name ?? ""}起的${candidateTypeTag(primary)}，${step}`, cellLabel: progress.allAgreed ? step : `${who}\n${step}`, typeTag: candidateTypeTag(primary), statusWord: "待確認" };
+    // 格子上只寫確認進度，整條鏈點開後才看得到。
+    const progress = chainProgressOf(proposal);
+    const step = progress.allAgreed ? "全部同意，待定案" : `已同意 ${progress.confirmed}/${progress.total} 位`;
+    return { className: `confirming-${prefix}`, label: `待確認：${primary.teacher?.name ?? ""}起的${candidateTypeTag(primary)}，${step}`, cellLabel: step, typeTag: candidateTypeTag(primary), statusWord: "待確認" };
   }
   // 待確認也寫出已選的日期（調課另加回補節次），例如「教師A 10/12(一)6」。
   const nameWithDates = (candidate) => {
@@ -885,9 +883,9 @@ function chainAskModel() {
   if (!task || state.chainAskTaskId !== task.id) return null;
   const proposal = getTaskProposal(task.id);
   if (proposal?.status !== "confirming" || !isMultiProposal(proposal)) return null;
-  const progress = multiChainProgress(proposal);
-  const pick = progress.allAgreed ? null : chainAskedCandidate(proposal, progress);
-  if (!pick) return null;
+  const progress = chainProgressOf(proposal);
+  if (!progress.current) return null;
+  const pick = proposalCandidates(proposal)[progress.pickIndex];
   const leg = multiChainLayers(pick)[progress.current - 1];
   // 倒數第二位：每個最後一層選項都是他可以換的「1」。
   const next = progress.lastLayer ? [] : [...new Map(proposalCandidates(proposal).map((candidate) => multiChainLayers(candidate)[progress.current]).filter(Boolean).map((item) => [legSignature(item), item])).values()];
@@ -928,13 +926,14 @@ function multiBuildOptionsHtml(build, day, period) {
   }).join("")}</div>`;
 }
 
-function legSignature(leg) {
-  return `${leg.fromTeacherCode}>${leg.toTeacherCode}:${leg.toLesson?.id ?? ""}`;
+// 這個方案的詢問進度，帶入畫面上正點選的那一位老師。
+function chainProgressOf(proposal) {
+  return multiChainProgress(proposal, state.chainFocus?.taskId === proposal?.targetTaskId ? state.chainFocus?.key : "");
 }
 
 // 黃色／已確認多角調：整條調課鏈畫在自己的週課表上。共用的前幾層只畫一格，最後一層每個選項各一格。
 function multiChainItems(proposal) {
-  const progress = multiChainProgress(proposal);
+  const progress = chainProgressOf(proposal);
   const items = new Map();
   displayProposalCandidates(proposal).forEach((candidate) => multiChainLayers(candidate).forEach((leg, index) => {
     const signature = `${index}|${legSignature(leg)}`;
@@ -948,67 +947,113 @@ function multiChainItemsHtml(proposal, chain, day, period) {
   const here = chain.items.filter(({ leg }) => leg.toLesson?.day === day && leg.toLesson?.period === period);
   if (!here.length) return "";
   const { progress } = chain;
-  const confirming = proposal.status === "confirming" && !progress.allAgreed;
-  // 問第 k 位老師時同時問兩堂：第 k+1 層（① 先把原節次空出來）與第 k 層（② 空出來後改上前一位的課）。
-  const step = progress.current;
-  const askMark = (layer) => !confirming ? "" : layer === step + 1 && !progress.lastLayer ? "①" : layer === step ? (progress.lastLayer ? "詢問中" : "②") : "";
+  const confirming = proposal.status === "confirming";
   return `<div class="cell-options">${here.map(({ layer, leg, candidateKeys }) => {
-    const done = layer <= progress.confirmed;
-    const mark = askMark(layer);
-    const stateClass = !confirming || done ? "chain-done" : mark ? "chain-current" : "chain-todo";
-    // 倒數第二位：勾出他願意換的最後一層選項（可複選）；最後一位：點一個要詢問的選項。
-    const choosable = confirming && (progress.lastLayer || progress.penultimate) && layer === progress.total && proposalCandidates(proposal).length > 1;
-    const picked = choosable && candidateKeys.some((key) => state.selectedCandidateKeys.has(key));
-    // 選日期的階段：已選好的日期還沒存進調課鏈，直接從選擇中讀。
-    const datePick = proposal.status === "confirming" && progress.allAgreed ? chainAskedCandidate(proposal, progress) : null;
-    const dateSegment = datePick && candidatePlanningSegments(datePick, activeTask()).find((segment) => legSignature(segment.leg) === legSignature(leg));
-    const date = (dateSegment && [...ensureCandidatePlanSegment(datePick, activeTask(), dateSegment)][0]) || leg.toDate || leg.adjustmentDate;
-    const tagName = choosable ? "button" : "div";
-    const foot = [date ? officeDateText(date) : "", choosable && progress.penultimate ? (picked ? "✓ 願意換" : "點選＝願意換") : ""].filter(Boolean).join(" · ");
-    return `<${tagName} ${choosable ? `type="button" data-chain-pick="${escapeHtml(candidateKeys[0])}" aria-pressed="${picked}"` : ""} class="board-option chain-item ${stateClass}${picked ? " selected" : ""}" data-chain-leg="${escapeHtml(legSignature(leg))}" data-chain-layer="${layer}">${chainLayerTag(`第${layer}層${done && confirming ? " ✓" : ""}`)}${mark ? `<span class="chain-ask-mark">${mark}</span>` : ""}<span class="chain-lines">${renderCellLines(leg.toLesson)}</span>${foot ? `<small>${escapeHtml(foot)}</small>` : ""}</${tagName}>`;
+    const key = legSignature(leg);
+    const done = progress.agreed.has(key);
+    // 問第 k 位老師時同時問兩堂：第 k+1 層（① 先把原節次空出來）與第 k 層（② 空出來後改上前一位的課）。
+    const mark = !progress.current ? "" : key === progress.focusKey ? (progress.lastLayer ? "詢問中" : "②") : layer === progress.current + 1 ? "①" : "";
+    const stateClass = mark ? "chain-current" : done ? "chain-done" : progress.current ? "chain-todo" : "chain-open";
+    // 問倒數第二位時，最後一層的格子是「勾出他願意換的」（可複選）；其他時候點格子＝問這位老師，已同意的則是設定日期。
+    const choosable = confirming && progress.penultimate && layer === progress.total && proposalCandidates(proposal).length > 1;
+    const picked = choosable && candidateKeys.some((item) => state.selectedCandidateKeys.has(item));
+    const dates = confirming ? chainLegDates(proposal, key) : [leg.toDate || leg.adjustmentDate].filter(Boolean);
+    const dateText = dates.length > 2 ? `${officeDateText(dates[0])} 等 ${dates.length} 天` : dates.map(officeDateText).join("、");
+    const foot = [dateText, choosable ? (picked ? "✓ 願意換" : "點選＝願意換") : ""].filter(Boolean).join(" · ");
+    const tagName = confirming ? "button" : "div";
+    const action = choosable ? `type="button" data-chain-pick="${escapeHtml(candidateKeys[0])}" aria-pressed="${picked}"`
+      : confirming ? `type="button" data-chain-cell="${escapeHtml(key)}"` : "";
+    return `<${tagName} ${action} class="board-option chain-item ${stateClass}${picked ? " selected" : ""}" data-chain-leg="${escapeHtml(key)}" data-chain-layer="${layer}">${chainLayerTag(`第${layer}層${done && confirming ? " ✓" : ""}`)}${mark ? `<span class="chain-ask-mark">${mark}</span>` : ""}<span class="chain-lines">${renderCellLines(leg.toLesson)}</span>${foot ? `<small>${escapeHtml(foot)}</small>` : ""}</${tagName}>`;
   }).join("")}</div>`;
 }
 
-// 精簡調課鏈：我 → 第1層 → 第2層…，每格標 ✓ 已同意、● 進行中、✕ 斷在這裡、○ 還沒問。
+// 鏈上每一堂調課（各方案共用的只列一次）：第幾層、在哪個方案、對應的日期段落。
+function chainLegs(proposal, candidates = proposalCandidates(proposal)) {
+  const task = taskFromProposal(proposal);
+  const legs = new Map();
+  for (const candidate of candidates) for (const segment of candidatePlanningSegments(candidate, task)) {
+    const key = legSignature(segment.leg);
+    if (!legs.has(key)) legs.set(key, { key, layer: segment.layer, leg: segment.leg, candidate, segment, task });
+  }
+  return [...legs.values()].sort((a, b) => a.layer - b.layer);
+}
+
+// 這堂調課目前可行的日期：可以是空的（等另一位老師）、也可以有好幾天；確認前要縮到唯一一天。
+function chainLegDates(proposal, key) {
+  const item = chainLegs(proposal).find((entry) => entry.key === key);
+  return item ? [...ensureCandidatePlanSegment(item.candidate, item.task, item.segment)].sort() : [];
+}
+
+// 這堂調課的兩位老師（除了我）有一位同意了，就可以先設定日期。
+function chainLegDatable(proposal, progress, key) {
+  return progress.agreed.has(key) || proposalCandidates(proposal).some((candidate) => {
+    const route = multiChainLayers(candidate).map(legSignature);
+    return progress.agreed.has(route[route.indexOf(key) - 1]);
+  });
+}
+
+// 寫進每一個共用這堂調課的方案。
+function setChainLegDates(proposal, key, dates) {
+  const task = taskFromProposal(proposal);
+  for (const candidate of proposalCandidates(proposal)) {
+    const saved = candidatePlanningSegments(candidate, task).map((segment) => {
+      if (legSignature(segment.leg) === key) state.candidatePlanDates.set(segment.key, new Set(dates));
+      return { index: segment.index, label: segment.label, dates: [...ensureCandidatePlanSegment(candidate, task, segment)] };
+    });
+    candidate.plannedSegmentDates = saved;
+    candidate.plannedDates = saved.flatMap((segment) => segment.dates);
+  }
+  proposal.assignments = proposalCandidates(proposal).flatMap((candidate) => proposalAssignments(candidate, task));
+}
+
+// 精簡調課鏈：我 → 第1層 → 第2層…，每格標 ✓ 已同意、● 進行中、✕ 斷在這裡、○ 還沒問。chip.focus＝可以點選這位老師；chip.alt＝同一層的另一個選項。
 function chainStripHtml(chips) {
   const marks = { done: "✓", current: "●", failed: "✕", todo: "○" };
   return `<ol class="chain-strip">${chips.map((chip) => {
     const inner = `${chip.layer ? `<b>${chip.layer}</b>` : ""}${escapeHtml(chip.name)}${chip.state ? `<i aria-hidden="true">${marks[chip.state]}</i>` : ""}`;
     const label = chip.state ? ` aria-label="${chip.layer ? `第 ${chip.layer} 層 ` : ""}${escapeHtml(chip.name)}：${{ done: "已同意", current: "進行中", failed: "失敗", todo: "尚未詢問" }[chip.state]}"` : "";
-    return `<li class="chain-chip ${chip.state ?? ""}${chip.here ? " here" : ""}"${label}>${chip.back != null ? `<button type="button" data-multi-back="${chip.back}">${inner}</button>` : inner}</li>`;
+    return `<li class="chain-chip ${chip.state ?? ""}${chip.here ? " here" : ""}${chip.alt ? " alt" : ""}"${label}>${chip.focus ? `<button type="button" data-chain-focus="${escapeHtml(chip.focus)}" aria-pressed="${Boolean(chip.here)}">${inner}</button>` : chip.back != null ? `<button type="button" data-multi-back="${chip.back}">${inner}</button>` : inner}</li>`;
   }).join("")}</ol>`;
 }
 
-function proposalChainChips(proposal) {
-  const candidates = displayProposalCandidates(proposal);
-  const progress = multiChainProgress(proposal);
-  // 最後一層還沒定案前，列出所有最後一層選項；定案（或只剩一個）後才只寫那一位。
-  const pick = progress.allAgreed || candidates.length === 1
-    ? candidates[progress.pickIndex] ?? candidates[0]
-    : candidates.find((candidate) => state.selectedCandidateKeys.has(candidateKey(candidate)));
-  const layers = multiChainLayers(pick ?? candidates[0]);
-  const finalNames = [...new Set(candidates.map((candidate) => multiChainLayers(candidate).at(-1)?.toTeacherName).filter(Boolean))];
-  return [{ name: "我" }, ...layers.map((leg, index) => {
-    const layer = index + 1;
-    const name = layer === layers.length && !pick ? finalNames.join("／") : leg.toTeacherName ?? "";
-    const chipState = layer <= progress.confirmed ? "done"
+function proposalChainChips(proposal, interactive = false) {
+  const progress = chainProgressOf(proposal);
+  const legs = chainLegs(proposal, displayProposalCandidates(proposal));
+  return [{ name: "我" }, ...legs.map(({ key, layer, leg }) => {
+    const siblings = legs.filter((item) => item.layer === layer);
+    // 同一層有多個選項時加上節次，同一位老師的不同堂課才分得出來。
+    const name = `${leg.toTeacherName ?? ""}${siblings.length > 1 ? ` ${DAY_LABELS[leg.toLesson?.day] ?? ""}${leg.toLesson?.period ?? ""}` : ""}`;
+    const chipState = progress.agreed.has(key) ? "done"
       : progress.failedLayer === layer && ["failed", "reverted"].includes(proposal.status) ? "failed"
-      : proposal.status === "confirming" && layer === progress.current ? "current" : "todo";
-    return { layer, name, state: chipState };
+      : progress.current && key === progress.focusKey ? "current" : "todo";
+    return { layer, name, state: chipState, alt: siblings[0].key !== key, here: interactive && key === progress.focusKey, focus: interactive ? key : "" };
   })];
 }
 
-// 目前要詢問的那條路線：倒數第二位之前各選項共用前段，取第一個；最後一位有多個選項時要先點一個。
-function chainAskedCandidate(proposal, progress) {
-  const candidates = proposalCandidates(proposal);
-  if (!progress.allAgreed && !progress.lastLayer) return candidates[0];
-  return candidates[progress.pickIndex] ?? candidates.find((candidate) => state.selectedCandidateKeys.has(candidateKey(candidate)));
+// 可以設定日期的每一堂調課：日期可多選、可留空；有兩天以上時點其中一天就定案。
+function chainDateRowsHtml(proposal, progress) {
+  const pick = progress.allAgreed && !progress.current ? proposalCandidates(proposal)[progress.pickIndex] : null;
+  const rows = chainLegs(proposal, pick ? [pick] : undefined).filter(({ key }) => chainLegDatable(proposal, progress, key)).map(({ key, layer, leg, segment, task }) => {
+    const dates = chainLegDates(proposal, key);
+    // 設定之後才被別的課務占用的日期：只標示，不能點，也不算定案。
+    const options = new Set(segmentDateOptions(segment, task));
+    const text = (date) => `${officeDateText(date)}(${dateToDay(date)})`;
+    const chosen = dates.length > 1
+      ? `${dates.map((date) => !options.has(date) ? `<small>${escapeHtml(text(date))} 已不可用</small>` : `<button type="button" class="chain-date" data-chain-date-only="${escapeHtml(key)}" data-date="${escapeHtml(date)}" aria-label="第 ${layer} 層只留 ${escapeHtml(text(date))}">${escapeHtml(text(date))}</button>`).join("")}<small>${dates.some((date) => options.has(date)) ? "點一天就定案" : "請改日期"}</small>`
+      : dates.length && !options.has(dates[0]) ? `<small>${escapeHtml(text(dates[0]))} 已不可用，請改日期</small>`
+      : dates.length ? `<strong>${escapeHtml(text(dates[0]))} ✓</strong>` : "<small>日期未定</small>";
+    return `<li><span class="chain-date-name"><b>${layer}</b>${escapeHtml(leg.toTeacherName ?? "")}｜${escapeHtml(lessonBrief(leg.toLesson))}</span>${chosen}<button type="button" class="button button-secondary" data-chain-date="${escapeHtml(key)}">${dates.length ? "改日期" : "設定日期"}</button></li>`;
+  });
+  return rows.length ? `<ul class="chain-dates" aria-label="各堂調課日期">${rows.join("")}</ul>` : "";
 }
 
 // 週課表上方的調課鏈列：建鏈時可以點前面的老師退回那一層；確認時寫出這一層要問誰、問什麼。
 function renderChainBar() {
   const bar = $("multiChainBar");
   if (!bar) return;
+  // 重畫（設定日期、切到給老師看的畫面）前先記住已輸入的失敗原因，問同一位時放回去。
+  const reasonInput = bar.querySelector("[data-chain-fail-reason]");
+  if (reasonInput) bar.dataset.failText = reasonInput.value;
   const task = activeTask();
   const build = multiBuild();
   const proposal = task ? getTaskProposal(task.id) : null;
@@ -1046,27 +1091,30 @@ function renderChainBar() {
     bar.innerHTML = "";
     return;
   }
-  const progress = multiChainProgress(proposal);
+  const progress = chainProgressOf(proposal);
   const candidates = proposalCandidates(proposal);
-  const pick = chainAskedCandidate(proposal, progress);
+  const pick = candidates[progress.pickIndex];
+  const focused = chainLegs(proposal).find(({ key }) => key === progress.focusKey);
+  const focusName = escapeHtml(focused?.leg.toTeacherName ?? "");
+  const confirming = proposal.status === "confirming";
   let hint;
   if (proposal.status === "confirmed") hint = `整條調課鏈已確認。全局視角會用同一個顏色標出 #${taskDisplayNumber(task.id)}-1、#${taskDisplayNumber(task.id)}-2…。`;
-  else if (progress.allAgreed) {
-    const next = pick && candidatePlanningSegments(pick, task).find((segment) => !segment.fixedDate && !ensureCandidatePlanSegment(pick, task, segment).size);
-    hint = next ? `全部老師都同意了。按「選日期」選${escapeHtml(next.label)} 的日期。` : "日期都選好了，按「確認」完成。";
-  } else if (!pick) hint = `最後一層還有 ${candidates.length} 位老師可以問：先在課表上點一個要問的格子。`;
-  else {
-    const name = escapeHtml(multiChainLayers(pick)[progress.current - 1]?.toTeacherName ?? "");
+  else if (progress.current) {
     const choose = progress.penultimate && candidates.length > 1;
-    hint = progress.lastLayer ? `現在詢問 ${name}，同意就按「確認」。` : `現在詢問 ${name}：課表上 1、2 兩堂都同意才按「確認」${choose ? "；先點選他願意換的 1（可複選）" : ""}。`;
-  }
-  // 還沒選最後一層選項時不能記錄失敗：按鈕先不出現。
-  const failControls = proposal.status === "confirming" && !progress.allAgreed && pick
+    hint = `現在詢問 ${focusName}${progress.lastLayer ? "，同意就按" : "：課表上 1、2 兩堂都同意才按"}「確認 ${focusName} 同意」${choose ? "；先點選他願意換的 1（可複選）" : ""}。`;
+  } else if (!progress.allAgreed) hint = "先問哪一位都可以：點上面的名字，或點課表上的格子。";
+  else if (!pick) hint = `有 ${progress.complete.length} 個最後一層選項都全員同意：點上面的名字選一個採用。`;
+  else hint = planDatesComplete(pick, task) ? "全部同意，日期也都定了，按「確認」完成。" : "全部老師都同意了。每一堂都選定唯一一天，才能按「確認」。";
+  const failControls = progress.current
     ? `<div class="chain-fail"><input class="report-school-input" data-chain-fail-reason type="text" maxlength="80" placeholder="失敗原因（例如：對方不同意）" aria-label="失敗原因"><button type="button" class="button button-secondary" data-chain-fail>記錄失敗</button><button type="button" class="button button-secondary" data-chain-ask-open>給老師看的畫面</button><small>${progress.failureDropsOption ? "只刪掉這個最後一層選項，其他選項保留。" : "整條調課鏈退回紅色，紀錄保留。"}</small></div>`
     : "";
-  const undoName = proposal.status === "confirming" && progress.confirmed ? multiChainLayers(pick ?? candidates[0])[progress.confirmed - 1]?.toTeacherName ?? "" : "";
-  const undoButton = undoName ? `<div class="chain-fail"><button type="button" class="button button-secondary" data-chain-undo>退回 ${escapeHtml(undoName)}</button><small>取消這位老師的同意，回到詢問他的步驟。</small></div>` : "";
-  bar.innerHTML = `${chainStripHtml(proposalChainChips(proposal))}<p class="chain-hint">${hint}</p>${failControls}${undoButton}`;
+  const undoButton = confirming && focused && !progress.current
+    ? `<div class="chain-fail"><button type="button" class="button button-secondary" data-chain-undo>取消 ${focusName} 的同意</button><small>回到還沒詢問這位老師的狀態。</small></div>` : "";
+  const askKey = `${proposal.id}|${progress.current ? progress.focusKey : ""}`;
+  if (bar.dataset.askKey !== askKey) bar.dataset.failText = "";
+  bar.dataset.askKey = askKey;
+  bar.innerHTML = `${chainStripHtml(proposalChainChips(proposal, confirming))}<p class="chain-hint">${hint}</p>${failControls}${undoButton}${confirming ? chainDateRowsHtml(proposal, progress) : ""}`;
+  if (failControls) bar.querySelector("[data-chain-fail-reason]").value = bar.dataset.failText;
   bar.hidden = false;
 }
 
@@ -1126,12 +1174,15 @@ function tasksAtSlot(day, period, date = "") {
   return state.tasks.filter((task) => task.lesson.day === day && task.lesson.period === period && (!date || task.date === date));
 }
 
-function planningDateOptionsForLesson(lesson, task, teacherCode = state.currentTeacherCode) {
+function planningDateOptionsForLesson(lesson, task, teacherCodes = [state.currentTeacherCode], receiverCodes = []) {
   if (!lesson || !task.date) return [task.date].filter(Boolean);
+  // 排除相關老師（預設是目前教師）與該班在其他課務已承諾的同日同節（本課務自己的保留不算）。
   const reserved = reservedSlots(task.id);
-  const available = (date) => !reservedSlotKey(state.model, reserved, { ...lesson, teacherCode, date });
+  // 接手的老師那一天自己也要沒課：搜尋方案時看的是原課務那一週，換到單雙週不同的日期要重新查原課表。
+  const open = (date) => !teacherCodes.some((teacherCode) => reservedSlotKey(state.model, reserved, { ...lesson, teacherCode, date }))
+    && !receiverCodes.some((code) => lessonsAt(state.model, code, dateToDay(date), lesson.period, date).length);
   // 指定日期的課（例如週六補課）只能在那一天上。
-  if (lesson.date) return available(lesson.date) ? [lesson.date] : [];
+  if (lesson.date) return [lesson.date].filter(open);
   const day = lesson.day;
   const anchor = state.startDate || task.date;
   const termStart = state.model?.weekCalendar?.anchorDate || addDays(anchor, -120);
@@ -1144,16 +1195,40 @@ function planningDateOptionsForLesson(lesson, task, teacherCode = state.currentT
     .filter((date) => dateToDay(date) === day)
     .filter((date) => !lessonWeekType || weekInfoForDate(state.model, date)?.weekType === lessonWeekType)
     .filter((date) => isEighthPeriodOpen(state.model, date, lesson.period))
-    .filter(available);
+    .filter(open);
+}
+
+// 多角調一層牽涉的所有老師（協同授課含兩堂課的整組）；可選日期與占用紀錄共用，兩邊才會一致。
+function legTeacherCodes(leg) {
+  const group = leg.coTeaching?.requiresAllTeachers ? [...(leg.coTeaching.targetTeacherCodes ?? []), ...(leg.coTeaching.reciprocalTeacherCodes ?? [])] : [];
+  return [...new Set([leg.fromTeacherCode, leg.toTeacherCode, ...group])];
+}
+
+// 發起人＝原課務的老師；不看畫面上的教師，重新載入時可能已換成別人。
+function initiatorCodeOf(task) {
+  return task?.lesson?.teacherCode || state.currentTeacherCode;
+}
+
+// 調課／互代換過來那堂牽涉的老師：我、原授課者，協同授課含整組。原授課者也要算，同一堂課才不會再被別的方案換出一次。
+function swapTeacherCodes(candidate, task) {
+  return legTeacherCodes({ fromTeacherCode: initiatorCodeOf(task), toTeacherCode: candidate.teacher?.code, coTeaching: candidate.coTeaching });
+}
+
+// 換過來那堂由誰去上：協同授課整堂調課時是原課務整組，其餘是一個人。
+function receiverCodesOf(coTeaching, teacherCode) {
+  return coTeaching?.requiresAllTeachers && coTeaching.targetTeacherCodes?.length ? coTeaching.targetTeacherCodes : [teacherCode];
 }
 
 function segmentDateOptions(segment, task) {
   if (segment?.fixedDate) return [segment.fixedDate];
-  return planningDateOptionsForLesson(segment?.lesson, task, segment?.leg?.fromTeacherCode);
+  // 要和確認時的衝堂檢查看同一組老師（多角調第 2 層以後是前一位老師和對方，不是我）。
+  return planningDateOptionsForLesson(segment?.lesson, task, segment?.teachers, segment?.receivers);
 }
 
 function candidatePlanningSegments(candidate, task) {
   if (!candidate || candidate.type === "代課") return [];
+  // 鍵要含課務：同一門課在不同週的方案內容相同，只用方案當鍵會互相覆寫日期。
+  const keyBase = `${task?.id ?? ""}|${candidateKey(candidate)}`;
   if (candidate.type === "多角調") {
     // 建鏈中的第一層還沒成為完整方案，不選日期（日期等整條鏈都同意後才選）。
     if (!Array.isArray(candidate.legs) || !candidate.legs.length) return [];
@@ -1162,22 +1237,25 @@ function candidatePlanningSegments(candidate, task) {
     return candidate.legs.map((leg, index) => ({
       index,
       layer: layerOf(leg),
-      key: `${candidateKey(candidate)}::leg:${index}`,
+      key: `${keyBase}::leg:${index}`,
       label: `第 ${layerOf(leg)} 層：${leg.fromTeacherName ?? leg.fromTeacherCode ?? ""} ↔ ${leg.toTeacherName ?? leg.toTeacherCode ?? ""}`,
       lesson: leg.toLesson ?? leg.fromLesson,
       leg,
+      teachers: legTeacherCodes(leg),
+      receivers: receiverCodesOf(leg.coTeaching, leg.fromTeacherCode),
     })).sort((a, b) => a.layer - b.layer);
   }
   if (candidate.type === "互代") {
     return [
-      { index: 0, key: `${candidateKey(candidate)}::mutual:reciprocal`, label: "對方回補課", lesson: candidate.reciprocal },
-      { index: 1, key: `${candidateKey(candidate)}::mutual:target`, label: "我的原課務", lesson: task?.lesson, fixedDate: task?.date },
+      { index: 0, key: `${keyBase}::mutual:reciprocal`, label: "對方回補課", lesson: candidate.reciprocal, teachers: swapTeacherCodes(candidate, task), receivers: receiverCodesOf(candidate.coTeaching, initiatorCodeOf(task)) },
+      { index: 1, key: `${keyBase}::mutual:target`, label: "我的原課務", lesson: task?.lesson, fixedDate: task?.date },
     ];
   }
-  return [{ index: 0, key: candidateKey(candidate), label: "調課對應課程", lesson: candidate.reciprocal ?? task?.lesson }];
+  return [{ index: 0, key: keyBase, label: "調課對應課程", lesson: candidate.reciprocal ?? task?.lesson, teachers: swapTeacherCodes(candidate, task), receivers: receiverCodesOf(candidate.coTeaching, initiatorCodeOf(task)) }];
 }
 
 function planningDateOptions(candidate, task) {
+  if (candidate?.reciprocal && candidate.type !== "多角調") return segmentDateOptions(candidatePlanningSegments(candidate, task)[0], task);
   return planningDateOptionsForLesson(candidate?.reciprocal ?? task?.lesson, task);
 }
 
@@ -1313,8 +1391,8 @@ function renderWeeklyBoard(board = $("weeklyBoard"), tabs = $("weekTabs")) {
   const chain = !ask && savedProposal && isMultiProposal(savedProposal) ? multiChainItems(savedProposal) : null;
   // 詢問某位老師時，起點格要寫出他在這一節「要改上的課」（第 2 位起是上一位老師的課，不是我的課）
   // 與「原本的課」（箭頭 1 要換出去的那堂；最後一位這節沒課），被問的人才看得懂是跟誰換。
-  const askedLayers = chain && savedProposal.status === "confirming" && !chain.progress.allAgreed
-    ? multiChainLayers(proposalCandidates(savedProposal)[0]) : null;
+  const askedLayers = chain?.progress.current
+    ? multiChainLayers(proposalCandidates(savedProposal)[chain.progress.pickIndex]) : null;
   const askedLeg = askedLayers?.[chain.progress.current - 1];
   const askedOwn = askedLeg
     ? { name: askedLeg.toTeacherName ?? "", first: chain.progress.current === 1, last: chain.progress.lastLayer, incoming: askedLeg.fromLesson, own: askedLayers[chain.progress.current]?.fromLesson } : null;
@@ -1340,7 +1418,7 @@ function renderWeeklyBoard(board = $("weeklyBoard"), tabs = $("weekTabs")) {
 function proposalChosenDates(proposal) {
   const dates = new Set();
   const add = (value) => { if (typeof value === "string" && /^\d{4}-\d{2}-\d{2}$/.test(value)) dates.add(value); };
-  for (const candidate of proposalCandidates(proposal)) {
+  for (const candidate of displayProposalCandidates(proposal)) {
     add(candidate.targetDate);
     add(candidate.reciprocal?.date);
     for (const leg of candidate.legs ?? []) { add(leg.adjustmentDate); add(leg.toDate); }
@@ -1355,7 +1433,7 @@ function proposalChosenDates(proposal) {
   }
   // 已確認／已存的方案所選的日期也要顯示（確認後會清空預計選擇，因此從方案本身取得）。
   for (const proposal of state.proposals) {
-    if (["reverted", "failed"].includes(proposal.status)) continue;
+    if (["reverted", "failed"].includes(proposal.status) || taskFromProposal(proposal)?.lesson.teacherCode !== state.currentTeacherCode) continue;
     for (const date of proposalChosenDates(proposal)) selectedPlanDates.add(date);
   }
   let html = '<div class="board-head">節次</div>';
@@ -1530,7 +1608,7 @@ function renderCandidates() {
         const rightLesson = step.rightLesson ?? step.toLesson;
         return `<li>${escapeHtml(left)} ↔ ${escapeHtml(right)}：${displayLines(leftLesson).join("／")}${rightLesson ? ` ↔ ${displayLines(rightLesson).join("／")}` : ""}</li>`;
       }
-      return `<li>${escapeHtml(step.teacherName ?? step.teacher?.name ?? "")}：${escapeHtml(step.type === "release" ? "先釋放空堂" : "回補")} ${displayLines(step.covers).join("／")}（${DAY_LABELS[step.day] ?? `週${step.day}`}第 ${step.period} 節）</li>`;
+      return `<li>${escapeHtml(step.teacherName ?? step.teacher?.name ?? "")}：${escapeHtml(step.type === "release" ? "先釋放空堂" : "回補")} ${displayLines(step.covers).join("／")}（${escapeHtml(DAY_LABELS[step.day] ?? `週${step.day}`)}第 ${escapeHtml(step.period)} 節）</li>`;
     }).join("")}</ol>` : "";
     const finalButton = proposal?.status === "confirming" ? `<button class="button button-secondary" data-revert-proposal="${escapeHtml(proposal.id)}">退回需處理</button>` : "";
     const withdrawButton = proposal?.status === "confirmed" && proposal.finalCandidateIndex === candidateIndex ? `<button class="button button-secondary" data-revert-proposal="${escapeHtml(proposal.id)}">撤回已確認方案，退回待處理</button>` : "";
@@ -1539,7 +1617,7 @@ function renderCandidates() {
     const failControls = proposal?.status === "confirming" ? `<input class="report-school-input" data-fail-reason type="text" maxlength="80" placeholder="失敗原因（例如：對方不同意）" aria-label="失敗原因"><button class="button button-secondary" data-fail-option>記錄失敗</button>` : "";
     const removeButton = !proposal ? `<button class="button button-secondary" data-remove-candidate="${escapeHtml(candidateKey(candidate))}">取消勾選</button>` : "";
     return `<article class="candidate-card ${style}">
-      <div class="candidate-top"><div class="candidate-title">${escapeHtml(candidate.type)} · ${escapeHtml(candidateName)}${candidate.angle ? `<span class="candidate-angle">${candidate.angle}角調</span>` : ""}</div><span class="status-pill">${proposal?.status === "confirmed" && proposal.finalCandidateIndex === candidateIndex ? "已確認" : proposal ? "待確認" : "已選"}</span></div>
+      <div class="candidate-top"><div class="candidate-title">${escapeHtml(candidate.type)} · ${escapeHtml(candidateName)}${candidate.angle ? `<span class="candidate-angle">${escapeHtml(candidate.angle)}角調</span>` : ""}</div><span class="status-pill">${proposal?.status === "confirmed" && proposal.finalCandidateIndex === candidateIndex ? "已確認" : proposal ? "待確認" : "已選"}</span></div>
       <div class="candidate-label">${escapeHtml(candidate.label)}</div>
       ${coTeaching}
       ${reciprocal}${chain}
@@ -1690,14 +1768,18 @@ function exportStatusForTask(task) {
 
 function exportOverlayMap(weekStart) {
   const overlays = new Map();
-  const colors = ["#f6d58a", "#c9e8f2", "#d9c9f0", "#f2c4c4", "#cce7c7", "#e7d8b8", "#c9d5f0", "#e5c6df"];
+  // 紫色只留給多角調，其他方案不用（與 style.css 的 office-* 一致）。
+  const colors = ["#f6d58a", "#c9e8f2", "#f2c4c4", "#cce7c7", "#e7d8b8", "#b5e0d8"];
+  const multiColors = ["#d3bdf5", "#b79be8", "#e6c3f2", "#c98fe0"];
+  let multiCount = 0;
+  let otherCount = 0;
   const add = (day, period, item) => {
     if (!day || !period) return;
     const key = `${day}|${period}`;
     overlays.set(key, [...(overlays.get(key) ?? []), item]);
   };
-  officeRecords().forEach(({ task, candidate }, index) => {
-    const color = colors[index % colors.length];
+  officeRecords().forEach(({ task, candidate }) => {
+    const color = candidate.type === "多角調" ? multiColors[multiCount++ % multiColors.length] : colors[otherCount++ % colors.length];
     if (candidate.type === "多角調") {
       const number = taskDisplayNumber(task.id);
       multiChainMoves(candidate, task.date).forEach(({ layer, out, back }) => [out, back].forEach((move) => {
@@ -1715,7 +1797,8 @@ function exportOverlayMap(weekStart) {
       });
     }
     if (candidate.reciprocal) {
-      for (const date of officePlanDates(candidate, task)) {
+      // 互代的 plannedDates 也含原課務日期，回補那堂只認它自己的日期。
+      for (const date of candidate.reciprocal.date ? [candidate.reciprocal.date] : officePlanDates(candidate, task)) {
         if (weekStartForDate(date) !== weekStart) continue;
         add(candidate.reciprocal.day, candidate.reciprocal.period, {
           color,
@@ -2118,7 +2201,8 @@ function reciprocalPlanDates(candidate, task) {
   const saved = candidate.plannedSegmentDates?.find((segment) => segment?.index === index)?.dates ?? [];
   const liveSegment = candidatePlanningSegments(candidate, task).find((segment) => segment.index === index);
   const live = liveSegment ? [...(state.candidatePlanDates.get(liveSegment.key) ?? [])] : [];
-  return (live.length ? live : saved.length ? saved : (candidate.plannedDates ?? [])).filter(Boolean);
+  // 多角調的 plannedDates 混有別層的日期，第 1 層還沒定時不可拿來頂替。
+  return (live.length ? live : saved.length || candidate.type === "多角調" ? saved : (candidate.plannedDates ?? [])).filter(Boolean);
 }
 
 // 這個方案是否牽涉到某位老師（調課／互代的對象、代課老師、多角調鏈上的任何一位）。
@@ -2349,22 +2433,22 @@ function drawChainArrows(board) {
     const task = activeTask();
     const proposal = task ? getTaskProposal(task.id) : null;
     if (!proposal || !["confirming", "confirmed"].includes(proposal.status) || !isMultiProposal(proposal)) return;
-    const progress = multiChainProgress(proposal);
-    const asking = proposal.status === "confirming" && !progress.allAgreed;
+    const progress = chainProgressOf(proposal);
+    const asking = progress.current > 0;
     const start = board.querySelector(`[data-task-id="${CSS.escape(task.id)}"]`);
     const accent = getComputedStyle(board).getPropertyValue("--accent").trim() || "#003153";
     // 選日期時：正在選（或下一個要選）的那一層深藍，其餘弱化。
-    const datePick = proposal.status === "confirming" && progress.allAgreed ? chainAskedCandidate(proposal, progress) : null;
-    const dateSegment = datePick && candidatePlanningSegments(datePick, task).find((segment) => !segment.fixedDate && !ensureCandidatePlanSegment(datePick, task, segment).size);
+    const datePick = proposal.status === "confirming" && !asking && progress.allAgreed ? proposalCandidates(proposal)[progress.pickIndex] : null;
+    const dateSegment = datePick && candidatePlanningSegments(datePick, task).find((segment) => !segmentSettled(datePick, task, segment));
     const dateFocus = state.chainDateLeg || (dateSegment ? legSignature(dateSegment.leg) : "");
     // 每一層固定畫箭頭：正在問的深藍（問中間的老師時標 1、2），其餘灰色；已同意實線、還沒問虛線。
     const layerArrows = [...board.querySelectorAll("[data-chain-layer]")].flatMap((item) => {
       const ends = linkEnds(board, start, item);
       if (!ends) return [];
       const layer = Number(item.dataset.chainLayer);
-      const current = dateFocus ? item.dataset.chainLeg === dateFocus : asking && (layer === progress.current || (layer === progress.current + 1 && !progress.lastLayer));
-      const label = asking && current && !progress.lastLayer ? (layer === progress.current ? "2" : "1") : "";
-      return [{ ...ends, label, current, color: current ? accent : dateFocus ? "#d3dae0" : "#8a96a3", dashed: !current && layer > progress.confirmed }];
+      const current = dateFocus ? item.dataset.chainLeg === dateFocus : asking && (item.dataset.chainLeg === progress.focusKey || (layer === progress.current + 1 && !progress.lastLayer));
+      const label = asking && !dateFocus && current && !progress.lastLayer ? (layer === progress.current ? "2" : "1") : "";
+      return [{ ...ends, label, current, color: current ? accent : dateFocus ? "#d3dae0" : "#8a96a3", dashed: !current && !progress.agreed.has(item.dataset.chainLeg) }];
     });
     arrows.push(...layerArrows.sort((x, y) => x.current - y.current)); // 正在問的畫在最上面
   }
@@ -2606,23 +2690,24 @@ function renderAll() {
     const proposal = task ? getTaskProposal(task.id) : null;
     saveButton.hidden = !task;
     delete saveButton.dataset.step;
-    const chainProgress = proposal?.status === "confirming" && isMultiProposal(proposal) ? multiChainProgress(proposal) : null;
+    const chainProgress = proposal?.status === "confirming" && isMultiProposal(proposal) ? chainProgressOf(proposal) : null;
     if (discardButton) {
       discardButton.hidden = !proposal || proposal.status === "confirmed";
-      // 多角調只有在「最後一層有多個選項」時放棄才針對單一選項，要先選；其他時候放棄整條鏈。
-      discardButton.disabled = Boolean(proposal?.status === "confirming" && proposalCandidates(proposal).length > 1 && !state.selectedCandidateKeys.size && (!chainProgress || chainProgress.failureDropsOption));
+      // 多角調：正在問最後一層的某個選項時只放棄那一個，其他時候放棄整條鏈，都不必先選。
+      discardButton.disabled = Boolean(!chainProgress && proposal?.status === "confirming" && proposalCandidates(proposal).length > 1 && !state.selectedCandidateKeys.size);
     }
     if (chainProgress) {
-      // 黃色多角調逐層確認：第 1 層 → … → 最後一層（多選項要先選一個）→ 選日期 → 確認。
+      // 黃色多角調：選一位老師詢問 → 確認同意（順序自訂）→ 全部同意後每堂選定唯一日期 → 確認。
       const candidates = proposalCandidates(proposal);
+      const pick = candidates[chainProgress.pickIndex];
+      const askedName = chainProgress.current ? multiChainLayers(pick)[chainProgress.current - 1]?.toTeacherName ?? "" : "";
       // 倒數第二位有多個最後一層選項時，要先勾出他願意換的。
       const mustChoose = chainProgress.penultimate && candidates.length > 1 && !candidates.some((candidate) => state.selectedCandidateKeys.has(candidateKey(candidate)));
-      const pick = mustChoose ? null : chainAskedCandidate(proposal, chainProgress);
-      const needDate = chainProgress.allAgreed && !planDatesComplete(pick, task);
-      const askedName = pick && !chainProgress.allAgreed ? multiChainLayers(pick)[chainProgress.current - 1]?.toTeacherName ?? "" : "";
-      saveButton.dataset.step = !pick ? "pick" : chainProgress.allAgreed ? (needDate ? "date" : "confirm") : "layer";
-      saveButton.disabled = !pick;
-      saveButton.textContent = mustChoose ? "點選願意換的" : !pick ? "選最後一層" : !chainProgress.allAgreed ? `確認 ${askedName} 同意` : needDate ? "選日期" : "確認";
+      const ready = chainProgress.current ? !mustChoose : Boolean(pick);
+      const needDate = ready && !chainProgress.current && !planDatesComplete(pick, task);
+      saveButton.dataset.step = !ready ? "pick" : chainProgress.current ? "layer" : needDate ? "date" : "confirm";
+      saveButton.disabled = !ready;
+      saveButton.textContent = mustChoose ? "點選願意換的" : chainProgress.current ? `確認 ${askedName} 同意` : !chainProgress.allAgreed ? "選要問的老師" : !pick ? "選最後一層" : needDate ? "選日期" : "確認";
     } else if (!proposal) {
       saveButton.disabled = !state.selectedCandidateKeys.size || hasIncompleteMultiSelection();
       saveButton.textContent = hasIncompleteMultiSelection() ? "請完成多角調鍊" : "確定";
@@ -2684,10 +2769,14 @@ function removeProposalOption(label, reason = "") {
   }
   const candidates = proposalCandidates(proposal);
   const note = reason.trim();
-  const chainProgress = isMultiProposal(proposal) ? multiChainProgress(proposal) : null;
+  const chainProgress = isMultiProposal(proposal) ? chainProgressOf(proposal) : null;
   if (chainProgress && !chainProgress.failureDropsOption) {
-    // 多角調問到最後一位之前（或只剩一個最後選項）失敗：整條鏈退回紅色，紀錄寫出問的是誰、斷在哪兩層。
-    const layer = Math.min(chainProgress.current, chainProgress.total);
+    // 多角調（除了最後一層還有其他選項）失敗：整條鏈退回紅色，紀錄寫出問的是誰、斷在哪兩層；沒在問誰時就是放棄整條鏈。
+    const layer = chainProgress.current;
+    if (!layer) {
+      updateProposal(proposal.id, "reverted", note, 0, `${label}：整條調課鏈`);
+      return;
+    }
     const leg = multiChainLayers(candidates[Math.max(chainProgress.pickIndex, 0)])[layer - 1];
     const parts = [`第 ${layer} 層 ${leg?.fromTeacherName ?? ""}↔${leg?.toTeacherName ?? ""}`];
     if (layer < chainProgress.total) parts.push(`第 ${layer + 1} 層 ${leg?.toTeacherName ?? ""}↔${[...new Set(candidates.map((candidate) => multiChainLayers(candidate)[layer]?.toTeacherName ?? ""))].join("／")}`);
@@ -2696,7 +2785,7 @@ function removeProposalOption(label, reason = "") {
     updateProposal(proposal.id, failed ? "failed" : "reverted", note, 0, `${label}：${leg?.toTeacherName ?? ""}（${parts.join("、")}）`);
     return;
   }
-  const selectedIndex = candidates.length === 1 ? 0 : candidates.findIndex((candidate) => state.selectedCandidateKeys.has(candidateKey(candidate)));
+  const selectedIndex = chainProgress ? chainProgress.pickIndex : candidates.length === 1 ? 0 : candidates.findIndex((candidate) => state.selectedCandidateKeys.has(candidateKey(candidate)));
   if (selectedIndex < 0) return;
   // 多角調的選項只差最後一層，寫最後一層的老師才分得出是哪一個。
   const name = (chainProgress ? multiChainLayers(candidates[selectedIndex]).at(-1)?.toTeacherName : candidates[selectedIndex].teacher?.name) ?? "未指定教師";
@@ -2723,21 +2812,21 @@ function removeProposalOption(label, reason = "") {
   renderAll();
 }
 
-// 退回上一位：取消最近一位老師的同意，紀錄保留。退回倒數第二位時，他當初沒勾的選項放回來讓他重選。
-function undoChainLayer(proposal) {
-  const progress = multiChainProgress(proposal);
-  if (proposal.status !== "confirming" || !progress.confirmed) return;
-  const candidates = proposalCandidates(proposal);
-  const layer = progress.confirmed;
-  const name = multiChainLayers(chainAskedCandidate(proposal, progress) ?? candidates[0])[layer - 1]?.toTeacherName ?? "";
-  proposal.confirmedLayers = layer - 1;
-  delete proposal.chainPick;
-  if (layer === progress.total - 1 && Array.isArray(proposal.droppedFinals)) {
-    proposal.candidates = [...candidates, ...proposal.droppedFinals];
-    proposal.assignments = proposal.candidates.flatMap((candidate) => proposalAssignments(candidate, activeTask()));
+// 取消某一位老師的同意，紀錄保留。取消倒數第二位時，他當初沒勾的選項放回來讓他重選；因他同意才定的日期一併清掉。
+function undoChainLayer(proposal, key) {
+  const before = multiChainProgress(proposal);
+  const item = chainLegs(proposal).find((entry) => entry.key === key);
+  if (proposal.status !== "confirming" || !item || !before.agreed.has(key)) return;
+  setChainAgreed(proposal, key, false);
+  if (item.layer === before.total - 1 && Array.isArray(proposal.droppedFinals)) {
+    proposal.candidates = [...proposalCandidates(proposal), ...proposal.droppedFinals];
     delete proposal.droppedFinals;
   }
-  const event = { proposalId: proposal.id, action: `退回：取消 ${name} 的同意`, fromStatus: proposal.status, toStatus: proposal.status, at: new Date().toISOString() };
+  // 放回來的選項也要帶著共用那幾堂目前的日期；他自己那一堂的同意與日期照舊。
+  const after = multiChainProgress(proposal);
+  const dates = chainLegs(proposal).map((entry) => [entry.key, chainLegDates(proposal, entry.key)]);
+  dates.forEach(([legKey, list]) => setChainLegDates(proposal, legKey, chainLegDatable(proposal, after, legKey) ? list : []));
+  const event = { proposalId: proposal.id, action: `退回：取消 ${item.leg.toTeacherName ?? ""} 的同意`, fromStatus: proposal.status, toStatus: proposal.status, at: new Date().toISOString() };
   proposal.events.push(event);
   state.events.unshift(event);
   state.selectedCandidateKeys.clear();
@@ -2745,41 +2834,50 @@ function undoChainLayer(proposal) {
   renderAll();
 }
 
-// 多角調逐位確認：第 k 位老師同時答應第 k 層與第 k+1 層才往下問；倒數第二位沒勾的最後一層選項記一筆後移除；
-// 最後一位同意後記下選了哪個選項，接著才選日期。
-function confirmChainLayer(proposal, pickIndex) {
-  const progress = multiChainProgress(proposal);
-  if (progress.allAgreed || pickIndex < 0) return;
+// 舊存檔的「問到第幾位」第一次更動時就換成「哪幾位同意」。
+// 以存檔內容為準增減：暫時移到 droppedFinals 的選項，他的同意也要留著，放回來時才不會遺失。
+function setChainAgreed(proposal, key, agreed) {
+  const keys = new Set(Array.isArray(proposal.agreedLegs) ? proposal.agreedLegs : multiChainProgress(proposal).agreed);
+  if (agreed) keys.add(key); else keys.delete(key);
+  proposal.agreedLegs = [...keys];
+  delete proposal.confirmedLayers;
+  delete proposal.chainPick;
+}
+
+// 多角調一位一位確認，順序由使用者決定：第 k 位老師要同時答應第 k 層與第 k+1 層；倒數第二位沒勾的最後一層選項記一筆後移除。
+function confirmChainLayer(proposal) {
+  const progress = chainProgressOf(proposal);
+  if (!progress.current) return;
   const log = (action) => {
     const event = { proposalId: proposal.id, action, fromStatus: proposal.status, toStatus: proposal.status, at: new Date().toISOString() };
     proposal.events.push(event);
     state.events.unshift(event);
   };
   let candidates = proposalCandidates(proposal);
-  const askedName = multiChainLayers(candidates[pickIndex])[progress.current - 1]?.toTeacherName ?? "";
-  if (progress.penultimate && candidates.length > 1) {
-    const keep = candidates.filter((candidate) => state.selectedCandidateKeys.has(candidateKey(candidate)));
-    if (!keep.length) return;
-    candidates.filter((candidate) => !keep.includes(candidate)).forEach((candidate) => {
-      const leg = multiChainLayers(candidate).at(-1);
-      log(`${askedName} 不願意換：${leg?.toTeacherName ?? ""}的「${lessonBrief(leg?.toLesson)}」`);
-    });
+  const leg = multiChainLayers(candidates[progress.pickIndex])[progress.current - 1];
+  const askedName = leg?.toTeacherName ?? "";
+  const chosen = candidates.filter((candidate) => state.selectedCandidateKeys.has(candidateKey(candidate)));
+  const choosing = progress.penultimate && candidates.length > 1;
+  if (choosing && !chosen.length) return;
+  setChainAgreed(proposal, progress.focusKey, true); // 要在移除選項之前：舊存檔靠候選順序換算
+  if (choosing) {
+    const keep = chosen;
     proposal.droppedFinals = candidates.filter((candidate) => !keep.includes(candidate));
+    proposal.droppedFinals.forEach((candidate) => {
+      const dropped = multiChainLayers(candidate).at(-1);
+      log(`${askedName} 不願意換：${dropped?.toTeacherName ?? ""}的「${lessonBrief(dropped?.toLesson)}」`);
+    });
     proposal.candidates = candidates = keep;
+    state.candidatePlanDates.clear(); // 已存檔；不清掉的話，被移除選項的日期還會留在欄頭
     proposal.assignments = keep.flatMap((candidate) => proposalAssignments(candidate, activeTask()));
-    pickIndex = 0;
   }
-  const candidate = candidates[pickIndex];
-  const layers = multiChainLayers(candidate);
-  const leg = layers[progress.current - 1];
-  proposal.confirmedLayers = progress.current;
-  if (progress.lastLayer) proposal.chainPick = pickIndex;
   const next = progress.lastLayer ? "" : `、第 ${progress.current + 1} 層 ${askedName}↔${[...new Set(candidates.map((item) => multiChainLayers(item)[progress.current]?.toTeacherName ?? ""))].join("／")}`;
-  log(`${askedName} 同意：第 ${progress.current} 層 ${leg?.fromTeacherName ?? ""}↔${leg?.toTeacherName ?? ""}${next}`);
+  log(`${askedName} 同意：第 ${progress.current} 層 ${leg?.fromTeacherName ?? ""}↔${askedName}${next}`);
+  state.chainFocus = null;
   state.selectedCandidateKeys.clear();
-  if (progress.lastLayer) state.selectedCandidateKeys.add(candidateKey(candidate));
   saveDraft();
   renderAll();
+  $("dataStatus").textContent = `${askedName} 同意了，可先設日期或再問下一位。`;
 }
 
 // 多角調的失敗分支只標記「已復原」，不刪除紀錄。
@@ -2852,6 +2950,7 @@ function proposalAssignments(candidate, task) {
   const assignments = [];
   if (!task) return assignments;
   if (isSchoolAssignment(candidate)) return assignments;
+  const initiatorCode = initiatorCodeOf(task);
   const addAssignment = (assignment) => {
     const key = [assignment.teacherCode, assignment.day, assignment.date ?? "", assignment.period, assignment.lessonId ?? ""].join("|");
     if (!assignments.some((item) => [item.teacherCode, item.day, item.date ?? "", item.period, item.lessonId ?? ""].join("|") === key)) {
@@ -2860,8 +2959,10 @@ function proposalAssignments(candidate, task) {
   };
   // plainCandidate 會把未設定的 targetDate 存成空字串，因此不能用 ??。
   const targetDate = candidate.targetDate || task.date;
-  addAssignment({ teacherCode: candidate.teacher.code, day: task.lesson.day, date: targetDate, period: task.lesson.period, lessonId: task.lesson.id });
-  addAssignment({ teacherCode: state.currentTeacherCode, day: task.lesson.day, date: targetDate, period: task.lesson.period, lessonId: task.lesson.id });
+  // 調課是整堂課換走，協同授課整組都算；代課與互代是一個人替一個人，協同的另一位仍在原班上課。
+  for (const teacherCode of candidate.type === "調課" ? swapTeacherCodes(candidate, task) : [candidate.teacher.code, initiatorCode]) {
+    addAssignment({ teacherCode, day: task.lesson.day, date: targetDate, period: task.lesson.period, lessonId: task.lesson.id });
+  }
   if (candidate.reciprocal) {
     const reciprocalSegmentIndex = candidate.type === "多角調" ? multiReciprocalLegIndex(candidate) : 0;
     const savedReciprocalDates = candidate.plannedSegmentDates?.find((segment) => segment?.index === reciprocalSegmentIndex)?.dates ?? [];
@@ -2869,31 +2970,18 @@ function proposalAssignments(candidate, task) {
     const liveDates = liveSegment ? [...(state.candidatePlanDates.get(liveSegment.key) ?? [])] : [];
     const plannedReciprocalDates = liveDates.length ? liveDates : savedReciprocalDates;
     const reciprocalDates = candidate.reciprocal.date ? [candidate.reciprocal.date] : plannedReciprocalDates.length ? plannedReciprocalDates : [""];
+    const teacherCodes = candidate.type === "多角調" ? [initiatorCode] : swapTeacherCodes(candidate, task); // 多角調各層的老師在下面逐層記
     for (const date of reciprocalDates) {
-      addAssignment({ teacherCode: state.currentTeacherCode, day: candidate.reciprocal.day, date, period: candidate.reciprocal.period, lessonId: candidate.reciprocal.id });
-    }
-  }
-  if (candidate.reciprocal && ["調課", "多角調"].includes(candidate.type) && candidate.coTeaching?.requiresAllTeachers) {
-    const targetCodes = candidate.coTeaching.targetTeacherCodes ?? [state.currentTeacherCode];
-    const reciprocalCodes = candidate.coTeaching.reciprocalTeacherCodes ?? [candidate.teacher.code];
-    for (const teacherCode of targetCodes) {
-      addAssignment({ teacherCode, day: candidate.reciprocal.day, date: candidate.reciprocal.date, period: candidate.reciprocal.period, lessonId: task.lesson.id });
-    }
-    for (const teacherCode of reciprocalCodes) {
-      addAssignment({ teacherCode, day: task.lesson.day, date: task.date, period: task.lesson.period, lessonId: candidate.reciprocal.id });
+      for (const teacherCode of teacherCodes) addAssignment({ teacherCode, day: candidate.reciprocal.day, date, period: candidate.reciprocal.period, lessonId: candidate.reciprocal.id });
     }
   }
   for (const step of candidate.legs ?? candidate.chain ?? []) {
     if (step.fromTeacherCode && step.fromLesson) {
-      addAssignment({ teacherCode: step.fromTeacherCode, day: step.fromLesson.day, date: step.fromDate ?? step.fromLesson.date, period: step.fromLesson.period, lessonId: step.fromLesson.id });
-      addAssignment({ teacherCode: step.toTeacherCode, day: step.toLesson?.day, date: step.toDate ?? step.toLesson?.date, period: step.toLesson?.period, lessonId: step.toLesson?.id ?? "" });
-      if (step.coTeaching?.requiresAllTeachers) {
-        for (const teacherCode of step.coTeaching.targetTeacherCodes ?? []) {
-          addAssignment({ teacherCode, day: step.toLesson?.day, date: step.toDate ?? step.toLesson?.date, period: step.toLesson?.period, lessonId: step.fromLesson.id });
-        }
-        for (const teacherCode of step.coTeaching.reciprocalTeacherCodes ?? []) {
-          addAssignment({ teacherCode, day: step.fromLesson.day, date: step.fromDate ?? step.fromLesson.date, period: step.fromLesson.period, lessonId: step.toLesson?.id ?? "" });
-        }
+      // 每一層原節次那堂都在原課務當天；換過來那堂才在調課日期。牽涉的老師在這兩個時段都算占用。
+      const fromDate = step.fromLesson.date || task.date;
+      for (const teacherCode of legTeacherCodes(step)) {
+        addAssignment({ teacherCode, day: step.fromLesson.day, date: fromDate, period: step.fromLesson.period, lessonId: step.fromLesson.id });
+        addAssignment({ teacherCode, day: step.toLesson?.day, date: step.toDate ?? step.toLesson?.date, period: step.toLesson?.period, lessonId: step.toLesson?.id ?? "" });
       }
     } else {
       addAssignment({ teacherCode: step.teacherCode, day: step.day, date: step.date, period: step.period, lessonId: step.covers?.id ?? "" });
@@ -2968,11 +3056,15 @@ function stashSelection() {
 // 最終確認所需：每個要選日期的段落都已選到一個合法日期（代課／學校排代免）。
 function planDatesComplete(candidate, task) {
   if (!candidate || !task || candidate.type === "代課" || candidate.schoolAssignment) return true;
-  return candidatePlanningSegments(candidate, task).every((segment) => {
-    const options = segmentDateOptions(segment, task);
-    const selected = [...ensureCandidatePlanSegment(candidate, task, segment)];
-    return !options.length || (selected.length === 1 && options.includes(selected[0]));
-  });
+  const segments = candidatePlanningSegments(candidate, task);
+  if (candidate.type === "多角調" && !segments.length) return false;
+  return segments.every((segment) => segmentSettled(candidate, task, segment));
+}
+// 這一段已選定唯一、而且仍然合法的日期。沒有合法日期就不能算完成。
+function segmentSettled(candidate, task, segment) {
+  const options = segmentDateOptions(segment, task);
+  const selected = [...ensureCandidatePlanSegment(candidate, task, segment)];
+  return selected.length === 1 && options.includes(selected[0]);
 }
 function hasUnsavedChanges(task, proposal) {
   if (!proposal) return state.selectedCandidateKeys.size > 0;
@@ -3064,7 +3156,7 @@ function applyPlannedDates(candidate, task) {
         leg.toLesson?.id === step.toLesson?.id,
       );
       const date = dateByLeg.get(index < 0 ? fallbackIndex : index) ?? "";
-      const fromDate = step.fromLesson.date || (index === candidate.legs.length - 1 ? task.date : date);
+      const fromDate = step.fromLesson.date || task.date; // 每一層的原節次那堂都在原課務當天
       return { ...step, adjustmentDate: date, date, fromDate, toDate: date };
     };
     candidate.legs = candidate.legs.map((leg, index) => decorate(leg, index));
@@ -3078,12 +3170,13 @@ function applyPlannedDates(candidate, task) {
 
 // 需要日期的方案（調課／互代／多角調）尚未選好合法日期。
 function candidateNeedsDate(candidate, task) {
-  if (!candidate || !task || candidate.type === "代課" || candidate.schoolAssignment) return false;
-  return candidatePlanningSegments(candidate, task).some((segment) => {
-    const options = segmentDateOptions(segment, task);
-    const selectedDates = [...ensureCandidatePlanSegment(candidate, task, segment)];
-    return options.length && (selectedDates.length !== 1 || !options.includes(selectedDates[0]));
-  });
+  return !planDatesComplete(candidate, task);
+}
+
+// 同一條多角調裡，每位老師在原節次只能接手一堂（協同授課整組都算）；新方案搜尋時已排除，這裡擋舊存檔。
+function chainDoubleBooked(candidate) {
+  const takers = (candidate.type === "多角調" ? candidate.legs ?? [] : []).flatMap((leg) => leg.coTeaching?.requiresAllTeachers ? [...new Set([leg.toTeacherCode, ...(leg.coTeaching.reciprocalTeacherCodes ?? [])])] : [leg.toTeacherCode]);
+  return new Set(takers).size !== takers.length;
 }
 
 function updateProposal(id, status, reason = "", candidateIndex = 0, actionText = "") {
@@ -3091,22 +3184,34 @@ function updateProposal(id, status, reason = "", candidateIndex = 0, actionText 
   if (!proposal) return;
   const previousStatus = proposal.status;
   const candidates = proposalCandidates(proposal);
-  const primaryCandidate = candidates[proposal.finalCandidateIndex ?? candidateIndex] ?? candidates[0];
+  const primaryCandidate = candidates[status === "confirmed" ? candidateIndex : proposal.finalCandidateIndex ?? candidateIndex] ?? candidates[0];
+  let dated = primaryCandidate;
   const task = taskFromProposal(proposal);
   if (status === "confirmed" && primaryCandidate && task && primaryCandidate.type !== "代課" && !primaryCandidate.schoolAssignment) {
     if (candidateNeedsDate(primaryCandidate, task)) {
       $("dataStatus").textContent = "請先選調課日期。";
       return;
     }
-    applyPlannedDates(primaryCandidate, task);
+    if (primaryCandidate.type === "多角調" && !multiChainProgress(proposal).complete.includes(candidateIndex)) {
+      $("dataStatus").textContent = "還有老師沒有同意。";
+      return;
+    }
+    if (chainDoubleBooked(primaryCandidate)) {
+      $("dataStatus").textContent = "有老師在原節次被排了兩堂課：請改選其他方案。";
+      return;
+    }
+    // 先在副本上套日期，衝堂被擋下時原方案才不會留下舊日期。
+    dated = { ...primaryCandidate };
+    applyPlannedDates(dated, task);
   }
-  if (status === "confirmed" && primaryCandidate && task && candidateConflict(primaryCandidate, task)) {
+  if (status === "confirmed" && primaryCandidate && task && candidateConflict(dated, task)) {
     $("dataStatus").textContent = "與其他課務衝堂：請改日期或改選其他方案。";
     return;
   }
   proposal.status = status;
   proposal.reason = reason;
   if (status === "confirmed") {
+    Object.assign(primaryCandidate, dated);
     proposal.finalCandidateIndex = candidateIndex;
     proposal.assignments = proposalAssignments(primaryCandidate, task);
   }
@@ -3237,6 +3342,21 @@ function applySavedState(saved) {
     ? saved.proposals.filter(isValidSavedProposal).map((proposal) => ({ ...proposal, events: Array.isArray(proposal?.events) ? proposal.events : [] }))
     : [];
   state.events = Array.isArray(saved.events) ? saved.events : [];
+  // 舊存檔只把日期記在選定的那個方案：移到最前面，並把共用那幾堂的日期同步給其他方案。
+  state.candidatePlanDates.clear();
+  for (const proposal of state.proposals) {
+    // 舊版已確認的調課少記了對方與中間老師的占用時段，依同一個方案重算。
+    const finalCandidate = proposal.status === "confirmed" ? proposalCandidates(proposal)[proposal.finalCandidateIndex ?? 0] : null;
+    const complete = finalCandidate?.type === "多角調" ? Array.isArray(finalCandidate.legs) && finalCandidate.legs.length : finalCandidate?.reciprocal;
+    if (finalCandidate?.teacher && complete && taskFromProposal(proposal)) {
+      proposal.assignments = proposalAssignments(finalCandidate, taskFromProposal(proposal));
+    }
+    const index = Number(proposal.chainPick) || 0;
+    if (proposal.status !== "confirming" || Array.isArray(proposal.agreedLegs) || !proposal.candidates?.[index] || !isMultiProposal(proposal) || !taskFromProposal(proposal)) continue;
+    proposal.candidates.unshift(...proposal.candidates.splice(index, 1));
+    proposal.chainPick = 0;
+    chainLegs(proposal).map(({ key }) => [key, chainLegDates(proposal, key)]).forEach(([key, dates]) => setChainLegDates(proposal, key, dates));
+  }
   populateControls();
   refreshTasks();
   updateScheduleSummary();
@@ -3380,7 +3500,8 @@ function closeDateCalendar() {
   }
 }
 
-function openDateCalendar(input, allowed = null, anchor = input, onPick = null, onCancel = null, title = "") {
+// multi（Set）＝可複選：點一天切換一次、日曆不關，onPick 收到整組日期。
+function openDateCalendar(input, allowed = null, anchor = input, onPick = null, onCancel = null, title = "", multi = null) {
   closeDateCalendar();
   const today = todayValue();
   const initial = /^\d{4}-\d{2}-\d{2}$/.test(input.value) ? input.value : allowed?.length ? (allowed.find((d) => d >= today) ?? allowed[0]) : today;
@@ -3400,10 +3521,10 @@ function openDateCalendar(input, allowed = null, anchor = input, onPick = null, 
     for (let day = 1; day <= days; day += 1) {
       const value = `${year}-${pad(month)}-${pad(day)}`;
       const disabled = allowed ? !allowed.includes(value) : input.min && value < input.min;
-      cells += `<button type="button" class="date-calendar-day${value === input.value ? " selected" : ""}${value === today ? " today" : ""}" data-calendar-date="${value}"${disabled ? " disabled" : ""}>${day}</button>`;
+      cells += `<button type="button" class="date-calendar-day${(multi ? multi.has(value) : value === input.value) ? " selected" : ""}${value === today ? " today" : ""}" data-calendar-date="${value}"${multi ? ` aria-pressed="${multi.has(value)}"` : ""}${disabled ? " disabled" : ""}>${day}</button>`;
     }
     for (let filled = lead + days; filled < 42; filled += 1) cells += "<span></span>"; // 固定 7 欄 × 6 列
-    box.innerHTML = `${title ? `<p class="date-calendar-title">${escapeHtml(title)}</p>` : ""}<div class="date-calendar-head"><button type="button" data-calendar-move="-1" aria-label="上個月">‹</button><strong>${year} 年 ${month} 月</strong><button type="button" data-calendar-move="1" aria-label="下個月">›</button></div><div class="date-calendar-week">${["日", "一", "二", "三", "四", "五", "六"].map((d) => `<span>${d}</span>`).join("")}</div><div class="date-calendar-grid">${cells}</div>${onCancel ? '<button type="button" class="button button-secondary date-calendar-cancel" data-calendar-cancel>取消選取</button>' : ""}`;
+    box.innerHTML = `${title ? `<p class="date-calendar-title">${escapeHtml(title)}</p>` : ""}<div class="date-calendar-head"><button type="button" data-calendar-move="-1" aria-label="上個月">‹</button><strong>${year} 年 ${month} 月</strong><button type="button" data-calendar-move="1" aria-label="下個月">›</button></div><div class="date-calendar-week">${["日", "一", "二", "三", "四", "五", "六"].map((d) => `<span>${d}</span>`).join("")}</div><div class="date-calendar-grid">${cells}</div>${onCancel ? `<button type="button" class="button button-secondary date-calendar-cancel" data-calendar-cancel>${multi ? "清除日期" : "取消選取"}</button>` : ""}${multi ? '<button type="button" class="button button-primary date-calendar-cancel" data-calendar-done>完成</button>' : ""}`;
   };
   box.addEventListener("click", (event) => {
     event.stopPropagation();
@@ -3420,8 +3541,20 @@ function openDateCalendar(input, allowed = null, anchor = input, onPick = null, 
       onCancel?.();
       return;
     }
+    if (event.target.closest("[data-calendar-done]")) {
+      closeDateCalendar();
+      return;
+    }
     const pick = event.target.closest("[data-calendar-date]");
     if (!pick || pick.disabled) return;
+    if (multi) {
+      const value = pick.dataset.calendarDate;
+      if (!multi.delete(value)) multi.add(value);
+      draw();
+      box.querySelector(`[data-calendar-date="${value}"]`)?.focus({ preventScroll: true });
+      onPick([...multi].sort());
+      return;
+    }
     closeDateCalendar();
     if (onPick) {
       onPick(pick.dataset.calendarDate);
@@ -3470,41 +3603,75 @@ function promptPlanDate(candidate, task) {
   if (!segments.length) return;
   const key = candidateKey(candidate);
   // 先補還沒選的段落；都選好了就輪流重選各段，所以可以重複更改。
-  let segment = segments.find((item) => !ensureCandidatePlanSegment(candidate, task, item).size);
+  let segment = segments.find((item) => !segmentSettled(candidate, task, item));
   if (!segment) {
     const cursor = ((state.planDateCursor.get(key) ?? -1) + 1) % segments.length;
     state.planDateCursor.set(key, cursor);
     segment = segments[cursor];
   }
-  const allowed = segmentDateOptions(segment, task);
+  const proposal = segment.leg ? getTaskProposal(task.id) : null;
+  const chosen = ensureCandidatePlanSegment(candidate, task, segment);
+  const options = segmentDateOptions(segment, task);
+  // 多角調先前談好好幾天時，只從那幾天挑一天定案。
+  const agreedDays = options.filter((date) => chosen.has(date));
+  const allowed = agreedDays.length > 1 ? agreedDays : options;
   if (!allowed.length) {
     $("dataStatus").textContent = "沒有可選日期。";
     return;
   }
   // 多角調：日曆開在這一段（層）的格子下方。
-  const anchor = (segment.leg && [...document.querySelectorAll("#weeklyBoard [data-chain-leg]")].find((el) => el.dataset.chainLeg === legSignature(segment.leg)))
+  const anchor = (segment.leg && chainLegElement(legSignature(segment.leg)))
     || ([...document.querySelectorAll("#weeklyBoard [data-candidate-key], #taskWeeklyBoard [data-candidate-key]")]
       .find((el) => el.dataset.candidateKey === key)?.closest(".board-option") ?? $("weeklyBoard"));
   anchor.scrollIntoView({ block: "nearest" });
-  const current = [...ensureCandidatePlanSegment(candidate, task, segment)][0] ?? "";
+  const current = chosen.size === 1 ? [...chosen][0] : "";
   const virtualInput = { value: current, min: "", getBoundingClientRect: () => anchor.getBoundingClientRect() };
   openDateCalendar(virtualInput, allowed, anchor, (value) => {
     if (!allowed.includes(value)) {
       $("dataStatus").textContent = "此日期不可選。";
       return;
     }
-    state.candidatePlanDates.set(segment.key, new Set([value]));
+    if (proposal) {
+      setChainLegDates(proposal, legSignature(segment.leg), [value]);
+      saveDraft();
+    } else state.candidatePlanDates.set(segment.key, new Set([value]));
     renderAll();
     // 還有沒選日期的段落（互代、多角調）就接著跳下一段。
     const nextCandidate = candidate;
-    if (nextCandidate && candidatePlanningSegments(nextCandidate, task).some((item) => !item.fixedDate && !ensureCandidatePlanSegment(nextCandidate, task, item).size)) promptPlanDate(nextCandidate, task);
-  }, () => cancelCandidateSelection(candidate, task), segment.leg ? `${segment.leg.fromTeacherName ?? ""} ↔ ${segment.leg.toTeacherName ?? ""}` : "");
+    if (nextCandidate && candidatePlanningSegments(nextCandidate, task).some((item) => !item.fixedDate && !segmentSettled(nextCandidate, task, item))) promptPlanDate(nextCandidate, task);
+  }, segment.leg ? null : () => cancelCandidateSelection(candidate, task), segment.leg ? `${segment.leg.fromTeacherName ?? ""} ↔ ${segment.leg.toTeacherName ?? ""}` : "");
   if (segment.leg) {
     state.chainDateLeg = legSignature(segment.leg);
     drawChainArrows($("weeklyBoard"));
   }
   const calendar = $("dateCalendar");
   if (calendar) calendar.dataset.candidateKey = key;
+}
+
+function chainLegElement(key) {
+  return [...document.querySelectorAll("#weeklyBoard [data-chain-leg]")].find((element) => element.dataset.chainLeg === key);
+}
+
+// 老師同意後先記下可行的日期：可以點好幾天，也可以都不點。每點一下就存檔。
+function promptChainLegDates(proposal, key) {
+  const item = chainLegs(proposal).find((entry) => entry.key === key);
+  if (!item) return;
+  const allowed = segmentDateOptions(item.segment, item.task);
+  if (!allowed.length) {
+    $("dataStatus").textContent = "沒有可選日期。";
+    return;
+  }
+  const save = (dates) => {
+    setChainLegDates(proposal, key, dates);
+    saveDraft();
+    renderAll();
+  };
+  const anchor = chainLegElement(key) ?? $("weeklyBoard");
+  anchor.scrollIntoView({ block: "nearest" });
+  const dates = chainLegDates(proposal, key).filter((date) => allowed.includes(date)); // 後來被別的課務占用的日期不帶進來
+  openDateCalendar({ value: dates[0] ?? "", min: "" }, allowed, anchor, save, () => save([]), `${item.leg.fromTeacherName ?? ""} ↔ ${item.leg.toTeacherName ?? ""}：可選多天`, new Set(dates));
+  state.chainDateLeg = key;
+  drawChainArrows($("weeklyBoard"));
 }
 
 // 取消選取一個方案（不動已保存的課務狀態）。
@@ -3865,20 +4032,38 @@ function bindEvents() {
     const pick = event.target.closest("[data-chain-pick]");
     if (pick) {
       const proposal = activeTask() ? getTaskProposal(activeTask().id) : null;
+      // 倒數第二位：可複選他願意換的最後一層選項
       const key = pick.dataset.chainPick;
-      if (proposal && multiChainProgress(proposal).penultimate) {
-        // 倒數第二位：可複選他願意換的最後一層選項
-        if (state.selectedCandidateKeys.has(key)) state.selectedCandidateKeys.delete(key); else state.selectedCandidateKeys.add(key);
-      } else {
-        state.selectedCandidateKeys.clear();
-        state.selectedCandidateKeys.add(key);
-      }
+      if (state.selectedCandidateKeys.has(key)) state.selectedCandidateKeys.delete(key); else state.selectedCandidateKeys.add(key);
+      renderAll();
+      return;
+    }
+    const chainProposal = activeTask() ? getTaskProposal(activeTask().id) : null;
+    const focus = event.target.closest("[data-chain-focus], [data-chain-cell]");
+    if (focus && chainProposal) {
+      const key = focus.dataset.chainFocus ?? focus.dataset.chainCell;
+      state.chainFocus = { taskId: chainProposal.targetTaskId, key };
+      state.selectedCandidateKeys.clear();
+      renderAll();
+      // 已同意的老師：點他的格子就是設定日期。
+      if (focus.dataset.chainCell && multiChainProgress(chainProposal).agreed.has(key)) promptChainLegDates(chainProposal, key);
+      else if (focus.dataset.chainFocus) [...document.querySelectorAll("[data-chain-focus]")].find((item) => item.dataset.chainFocus === key)?.focus({ preventScroll: true });
+      return;
+    }
+    const dateButton = event.target.closest("[data-chain-date]");
+    if (dateButton && chainProposal) {
+      promptChainLegDates(chainProposal, dateButton.dataset.chainDate);
+      return;
+    }
+    const onlyDate = event.target.closest("[data-chain-date-only]");
+    if (onlyDate && chainProposal) {
+      setChainLegDates(chainProposal, onlyDate.dataset.chainDateOnly, [onlyDate.dataset.date]);
+      saveDraft();
       renderAll();
       return;
     }
     if (event.target.closest("[data-chain-undo]")) {
-      const proposal = activeTask() ? getTaskProposal(activeTask().id) : null;
-      if (proposal) undoChainLayer(proposal);
+      if (chainProposal) undoChainLayer(chainProposal, chainProgressOf(chainProposal).focusKey);
       return;
     }
     if (event.target.closest("[data-chain-ask-open]")) {
@@ -3961,11 +4146,11 @@ function bindEvents() {
     if (!proposal) return saveSelection();
     if (proposal.status === "confirmed") return updateProposal(proposal.id, "reverted");
     const candidates = proposalCandidates(proposal);
-    const chainProgress = isMultiProposal(proposal) ? multiChainProgress(proposal) : null;
+    const chainProgress = isMultiProposal(proposal) ? chainProgressOf(proposal) : null;
+    if (chainProgress?.current) return confirmChainLayer(proposal);
     const chosenIndex = candidates.findIndex((candidate) => state.selectedCandidateKeys.has(candidateKey(candidate)));
-    const selectedIndex = chainProgress && chainProgress.pickIndex >= 0 ? chainProgress.pickIndex : candidates.length === 1 ? 0 : chosenIndex;
+    const selectedIndex = chainProgress ? chainProgress.pickIndex : candidates.length === 1 ? 0 : chosenIndex;
     if (selectedIndex < 0) return;
-    if (chainProgress && !chainProgress.allAgreed) return confirmChainLayer(proposal, selectedIndex);
     const pick = candidates[selectedIndex];
     if (!planDatesComplete(pick, task)) return promptPlanDate(pick, task);
     updateProposal(proposal.id, "confirmed", "", selectedIndex);

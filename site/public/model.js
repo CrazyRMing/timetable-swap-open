@@ -802,6 +802,16 @@ function lessonKey(lesson) {
   return lesson?.id ?? [lesson?.teacherCode, lesson?.classCode, lesson?.day, lesson?.period, lesson?.date].join("|");
 }
 
+function cachedByGroup(build) {
+  const cache = new Map();
+  return (lesson) => {
+    const group = teachingGroupCodes(lesson);
+    const key = group.length > 1 ? [...group].sort().join("|") : "";
+    if (!cache.has(key)) cache.set(key, build(key ? group : []));
+    return cache.get(key);
+  };
+}
+
 function releaseTree(model, blockedTeacherCode, day, period, initiatorCode, visited, depth, reserved, maxDepth, exchangeDays, date = "", weekType = "", usedLessonIds = new Set()) {
   if (reservedSlotKey(model, reserved, { teacherCode: blockedTeacherCode, day, period, date, weekType })) return null;
   const busy = lessonsAt(model, blockedTeacherCode, day, period, date, weekType);
@@ -830,17 +840,19 @@ function releaseTree(model, blockedTeacherCode, day, period, initiatorCode, visi
         !(lesson.day === day && lesson.period === period && lesson.date === date) &&
         isTeacherFree(model, blockedTeacherCode, lesson.day, lesson.period, reserved, lesson.date, weekType) &&
         canDirectExchange(blockedLesson, lesson) &&
-        canExchangeTeachingGroups(model, blockedLesson, lesson, reserved, new Set([helper.code]))
+        canExchangeTeachingGroups(model, blockedLesson, lesson, reserved, new Set([helper.code])) &&
+        !teachingGroupCodes(lesson).some((code) => visited.includes(code))
       );
     if (!helperLessons.length) continue;
 
-    const helperTree = releaseTree(
+    // 協同授課整組都要接手原節次，往下找的人不可再用到他們；同一組協同只算一次。
+    const helperTreeOf = cachedByGroup((group) => releaseTree(
       model,
       helper.code,
       day,
       period,
       initiatorCode,
-      [...visited, helper.code],
+      [...new Set([...visited, helper.code, ...group])],
       depth + 1,
       reserved,
       maxDepth,
@@ -848,10 +860,11 @@ function releaseTree(model, blockedTeacherCode, day, period, initiatorCode, visi
       date,
       weekType,
       usedLessonIds,
-    );
-    if (!helperTree) continue;
+    ));
 
     for (const helperLesson of helperLessons) {
+      const helperTree = helperTreeOf(helperLesson);
+      if (!helperTree) continue;
       const leg = {
         type: "調課",
         fromTeacherCode: blockedTeacherCode,
@@ -1019,30 +1032,52 @@ export function multiChainMoves(candidate, targetDate = "") {
   });
 }
 
-// 黃色多角調的確認進度。數字可能來自上傳的安排檔（不可信），一律夾在合法範圍內。
-export function multiChainProgress(proposal) {
+// 一堂調課的識別：同時代表「這一層的老師（toTeacher）拿這堂課來換」。
+export function legSignature(leg) {
+  return `${leg.fromTeacherCode}>${leg.toTeacherCode}:${leg.toLesson?.id ?? ""}`;
+}
+
+// 黃色多角調的詢問進度。詢問順序由使用者決定，所以記的是「哪幾位同意了」（proposal.agreedLegs），不是問到第幾位。
+// focus＝目前點選的那一位。資料可能來自上傳的安排檔（不可信）：只認得鏈上真的有的識別。
+export function multiChainProgress(proposal, focus = "") {
   const candidates = Array.isArray(proposal?.candidates) ? proposal.candidates : [];
-  const total = multiChainLayers(candidates[0]).length;
+  const routes = candidates.map((candidate) => multiChainLayers(candidate).map(legSignature));
+  const total = routes[0]?.length ?? 0;
   const clamp = (value, max) => {
     const number = Math.floor(Number(value));
     return Number.isFinite(number) ? Math.min(Math.max(number, 0), max) : 0;
   };
-  const confirmed = proposal?.status === "confirmed" ? total : clamp(proposal?.confirmedLayers, total);
-  const current = confirmed + 1; // 大於 total：整條鏈都同意了，只剩選日期
-  const lastLayer = current === total;
+  const route = (index) => routes[clamp(index, Math.max(routes.length - 1, 0))] ?? [];
+  const known = new Set(routes.flat());
+  const saved = proposal?.status === "confirmed" ? route(proposal.finalCandidateIndex)
+    : Array.isArray(proposal?.agreedLegs) ? proposal.agreedLegs
+    : route(proposal?.chainPick).slice(0, clamp(proposal?.confirmedLayers, total)); // 舊存檔：依序問到第幾位
+  const agreed = new Set(saved.filter((key) => known.has(key)));
+  const complete = routes.flatMap((keys, index) => keys.length && keys.every((key) => agreed.has(key)) ? [index] : []);
+  const allAgreed = complete.length > 0;
+  const pending = [...known].filter((key) => !agreed.has(key));
+  // 只剩一位還沒問時不必再點一次。
+  const focusKey = known.has(focus) ? focus : !allAgreed && pending.length === 1 ? pending[0] : "";
+  const focusRoute = routes.findIndex((keys) => keys.includes(focusKey));
+  const asking = proposal?.status === "confirming" && Boolean(focusKey) && !agreed.has(focusKey);
+  const current = asking ? routes[focusRoute].indexOf(focusKey) + 1 : 0; // 0＝沒有正在問誰
+  const lastLayer = asking && current === total;
   return {
     total,
-    confirmed,
+    agreed,
+    confirmed: Math.max(0, ...routes.map((keys) => keys.filter((key) => agreed.has(key)).length)),
+    complete,
+    allAgreed,
+    focusKey,
     current,
     lastLayer,
-    // 確認是一位一位老師問：問第 k 位要同時答應第 k 層與第 k+1 層。倒數第二位要從最後一層選項中勾出他願意換的。
-    penultimate: current === total - 1,
-    allAgreed: current > total,
+    // 問第 k 位要同時答應第 k 層與第 k+1 層；倒數第二位要從最後一層選項中勾出他願意換的。
+    penultimate: asking && current === total - 1,
     failedLayer: clamp(proposal?.failedLayer, total),
     // 最後一層還有其他選項時，失敗只拿掉那一個選項；其他情況整條鏈退回紅色。
     failureDropsOption: lastLayer && candidates.length > 1,
-    // -1＝要使用者先選一個最後一層選項；前幾層各選項共用，任取第一個即可。
-    pickIndex: current > total ? clamp(proposal?.chainPick, Math.max(candidates.length - 1, 0)) : lastLayer && candidates.length > 1 ? -1 : 0,
+    // 正在問的那條路線；都問完後是要採用的方案。-1＝有好幾個方案都全員同意，要使用者點一個。
+    pickIndex: asking ? focusRoute : complete.length === 1 ? complete[0] : complete.find((index) => routes[index].at(-1) === focusKey) ?? -1,
   };
 }
 
@@ -1088,39 +1123,44 @@ export function enumerateMultiPlans(model, options) {
       .filter((lesson) => canDirectExchange(target, lesson));
     if (!classReciprocal.length) continue;
 
-    const tree = releaseTree(
-      model,
-      candidateTeacher.code,
-      target.day,
-      target.period,
-      currentTeacherCode,
-      [currentTeacherCode, candidateTeacher.code],
-      0,
-      reserved,
-      maxHelpers,
-      exchangeDays,
-      target.date ?? "",
-      targetWeekType,
-      new Set([lessonKey(target)]),
-    );
-    if (!tree) continue;
+    const releaseOf = cachedByGroup((group) => {
+      const tree = releaseTree(
+        model,
+        candidateTeacher.code,
+        target.day,
+        target.period,
+        currentTeacherCode,
+        [...new Set([currentTeacherCode, candidateTeacher.code, ...group])],
+        0,
+        reserved,
+        maxHelpers,
+        exchangeDays,
+        target.date ?? "",
+        targetWeekType,
+        new Set([lessonKey(target)]),
+      );
+      if (!tree) return null;
 
-    const releaseMemo = new WeakMap();
-    const releaseByHelperCount = new Map();
-    for (let helperCount = 1; helperCount <= maxHelpers; helperCount += 1) {
-      const angle = helperCount + 2;
-      if (!requestedAngles.has(angle)) continue;
-      const totalCount = countReleasePaths(tree, helperCount, releaseMemo);
-      if (totalCount) {
-        releaseByHelperCount.set(helperCount, {
-          totalCount,
-          paths: materializePlans ? releasePaths(tree, helperCount) : [],
-        });
+      const releaseMemo = new WeakMap();
+      const releaseByHelperCount = new Map();
+      for (let helperCount = 1; helperCount <= maxHelpers; helperCount += 1) {
+        const angle = helperCount + 2;
+        if (!requestedAngles.has(angle)) continue;
+        const totalCount = countReleasePaths(tree, helperCount, releaseMemo);
+        if (totalCount) {
+          releaseByHelperCount.set(helperCount, {
+            totalCount,
+            paths: materializePlans ? releasePaths(tree, helperCount) : [],
+          });
+        }
       }
-    }
-    if (!releaseByHelperCount.size) continue;
+      return releaseByHelperCount.size ? { tree, releaseMemo, releaseByHelperCount } : null;
+    });
 
     for (const reciprocal of classReciprocal) {
+      const release = releaseOf(reciprocal);
+      if (!release) continue;
+      const { tree, releaseMemo, releaseByHelperCount } = release;
       const firstKey = `${candidateTeacher.code}|${lessonKey(reciprocal)}`;
       const finalLeg = {
         type: "調課",
