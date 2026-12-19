@@ -34,7 +34,7 @@ npm test             # 跑全部自我檢查（site/tools/assert-*）
 agent 會自己：
 
 1. 把課表轉成網站用的 `schedules.local.json`（有現成的網頁式線上課表與 PDF 教師大表轉換器，其他來源會自己寫）。
-2. 到[高級中等學校課程計畫平臺](https://course.k12ea.gov.tw/courseinformation/indexStu01.asp)查你學校的**課程計畫書**，評估選修、跑班、分組、協同與技職專業科目，填好 `school-config.js`。
+2. 到[高級中等學校課程計畫平臺](https://course.k12ea.gov.tw/courseinformation/indexStu01.asp)查你學校的**課程計畫書**（國中小改看[學校課程計畫](docs/改造成你的學校.md#國中小的課程計畫)），評估選修、跑班、分組、協同與技職專業科目，填好 `school-config.js`。
 3. 排查資料（總數對照、班級／教師雙視角交叉比對、衝突檢查）。
 4. 依你學校的規定**擴充調課規則**（`candidateFilters`，見 [擴充調課規則](docs/擴充調課規則.md)）。
 5. 跑檢查、實際操作，並回報「用了什麼資料、驗證了什麼、哪些是估計、需要你確認什麼」。
