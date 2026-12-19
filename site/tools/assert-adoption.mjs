@@ -15,11 +15,11 @@ export const REQUIRED_ANSWERS = {
   tutoring: "輔導課／第八節／早自習是哪幾節、有沒有另一份課表",
   saturday: "週六有沒有課、有沒有另一份課表",
   mixedSwap: "輔導課能不能和一般課混調",
-  schoolRules: "學校自己的調課規定",
+  schoolRules: "有沒有特殊課務或調代課要求（學校自己的規定）",
   calendar: "行事曆：第 1 週週一日期（拿不到就寫「估計：日期」）",
   sitePassword: "要不要網站進入密碼（只寫要不要，不寫密碼）",
-  domainLogin: "要不要 Google 網域登入限制",
-  bugReport: "要不要讓老師回報問題給本站管理者",
+  domainLogin: "要不要 Google 帳號登入（學校網域或指定帳號）",
+  bugReport: "要不要提供校內回報信箱，讓同仁回報校內調課問題（只寫要不要）",
   deploy: "部署到哪裡",
 };
 const GRADE = ["", "高一", "高二", "高三"];

@@ -54,6 +54,16 @@ assert.equal(await as("t@school.edu.tw"), 200, "學校帳號照舊");
 assert.ok((await (await run("/")).text()).includes("hd:"), "沒有指定帳號時提示只選學校帳號");
 const friendPage = await (await run("/", {}, withFriend)).text();
 assert.ok(!friendPage.includes("hd:") && !friendPage.includes("gmail"), "有指定帳號時不限帳號選擇，也不洩漏名單");
+// 只用指定帳號、不填網域：名單外的人一律擋下，包括沒有 hd、網域是空字串的帳號
+const onlyList = { GOOGLE_CLIENT_ID: "client-1", ALLOWED_EMAILS: "a@gmail.com,t@school.edu.tw" };
+const listed = async (claims, environment = onlyList) => (await run("/schedules.json", { headers: { cookie: `__Host-tt_id=${await sign({ ...good, ...claims })}` } }, environment)).status;
+assert.equal(await listed({ email: "a@gmail.com", hd: undefined }), 200, "名單內的帳號放行");
+assert.equal(await listed({ email: "t@school.edu.tw" }), 200);
+assert.equal(await listed({ email: "other@school.edu.tw" }), 401, "同校但不在名單也擋下");
+for (const email of ["b@gmail.com", "x@", "@", ""]) assert.equal(await listed({ email, hd: undefined }), 401, `「${email}」不在名單要擋下`);
+for (const ALLOWED_DOMAIN of ["", "  ", "@"]) assert.equal(await listed({ email: "x@", hd: "" }, { GOOGLE_CLIENT_ID: "client-1", ALLOWED_DOMAIN }), 503, "網域與名單都空：一律擋下");
+const listPage = await (await run("/", {}, onlyList)).text();
+assert.ok(listPage.includes("管理者指定的 Google 帳號") && !listPage.includes("<strong>@") && !listPage.includes("hd:") && !listPage.includes("a@gmail"), "只用名單時的登入頁說明，不洩漏名單");
 // 網域內排除的帳號（例如純數字的學生帳號）
 const noStudents = { ...options, blocked: "^[0-9]+$" };
 const who = async (email, extra = {}) => verifyIdToken(await sign({ ...good, email }), { ...noStudents, ...extra });

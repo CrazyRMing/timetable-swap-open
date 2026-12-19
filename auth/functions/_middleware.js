@@ -1,10 +1,10 @@
-// Cloudflare Pages 登入閘門（選用）：只有指定網域的 Google 帳號能拿到網站的任何檔案（含課表檔）。
+// Cloudflare Pages 登入閘門（選用）：只有指定網域或指定的 Google 帳號能拿到網站的任何檔案（含課表檔）。
 // 做法見 docs/Google登入限定網域.md。不需要任何密鑰：cookie 裡放的就是 Google 簽發的 ID token，
 // 每一次請求都在伺服器端重新驗簽章、發行者、用戶端 ID、有效期限（Google 給 1 小時）、信箱網域。
-// 環境變數（都不是秘密）：GOOGLE_CLIENT_ID、ALLOWED_DOMAIN（例如 school.edu.tw）。沒設定＝一律擋下。
+// 環境變數（都不是秘密）：GOOGLE_CLIENT_ID，加上 ALLOWED_DOMAIN（例如 school.edu.tw）或 ALLOWED_EMAILS 至少一項。沒設定＝一律擋下。
 // 選用 BLOCKED_ACCOUNT_PATTERN：網域內要擋掉的帳號（比對 @ 前面那段的正規表達式，例如 ^(1[0-9]{2}|200)＝以入學年 100～200 開頭的學生帳號）；
 //   ALLOWED_EMAILS 指名的帳號不受它限制。寫錯的正規表達式＝一律擋下。
-// 選用 ALLOWED_EMAILS：另外放行的個人帳號，逗號分隔、整個信箱完全相同才算（例如 someone@gmail.com）。
+// ALLOWED_EMAILS：指定放行的帳號（可單獨使用，不填網域＝只有名單上的人能用），逗號分隔、整個信箱完全相同才算（例如 someone@gmail.com）。
 
 const COOKIE = "__Host-tt_id";
 const CERTS_URL = "https://www.googleapis.com/oauth2/v3/certs";
@@ -23,10 +23,10 @@ const decode = (part) => Uint8Array.from(atob(part.replace(/-/g, "+").replace(/_
 const parseJson = (part) => JSON.parse(new TextDecoder().decode(decode(part)));
 
 // 通過回傳 { email, exp }，任何一項不符回傳 null。
-export async function verifyIdToken(token, { clientId, domain, emails = [], blocked = "", keys, now = Date.now() }) {
+export async function verifyIdToken(token, { clientId, domain = "", emails = [], blocked = "", keys, now = Date.now() }) {
   try {
     const [head, body, signature, extra] = String(token ?? "").split(".");
-    if (!signature || extra !== undefined || !clientId || !domain) return null;
+    if (!signature || extra !== undefined || !clientId || !(domain || emails.length)) return null;
     const header = parseJson(head);
     if (header.alg !== "RS256") return null;
     const jwk = keys.find((key) => key.kid === header.kid);
@@ -42,7 +42,7 @@ export async function verifyIdToken(token, { clientId, domain, emails = [], bloc
     if (claims.email_verified !== true || email.split("@").length !== 2) return null;
     const [local, host] = email.split("@");
     // hd＝Google Workspace 帳號所屬網域；只比對信箱後綴的話，用學校信箱註冊的一般 Google 帳號也會通過。
-    if (!emails.includes(email) && (host !== allowed || String(claims.hd ?? "").toLowerCase() !== allowed || (blocked && new RegExp(blocked).test(local)))) return null;
+    if (!emails.includes(email) && (!allowed || host !== allowed || String(claims.hd ?? "").toLowerCase() !== allowed || (blocked && new RegExp(blocked).test(local)))) return null;
     return { email, exp: Number(claims.exp) };
   } catch {
     return null;
@@ -60,15 +60,16 @@ function page(body, status) {
 }
 
 function loginPage(clientId, domain, hasExtraAccounts) {
-  return page(`<h1>請用學校帳號登入</h1>
-<p>只有 <strong>@${escapeHtml(domain)}</strong> 的 Google 帳號${hasExtraAccounts ? "與管理者指定的帳號" : ""}能使用。</p>
+  const who = domain ? `<strong>@${escapeHtml(domain)}</strong> 的 Google 帳號${hasExtraAccounts ? "與管理者指定的帳號" : ""}` : "管理者指定的 Google 帳號";
+  return page(`<h1>請用${domain ? "學校" : "指定的 Google "}帳號登入</h1>
+<p>只有 ${who}能使用。</p>
 <div id="button"></div><p id="message" role="alert"></p>
 <script src="https://accounts.google.com/gsi/client" async onload="start()"></script>
 <script>
 function start(){
   google.accounts.id.initialize({client_id:${JSON.stringify(clientId)},${hasExtraAccounts ? "" : `hd:${JSON.stringify(domain)},`}callback:async({credential})=>{
     const response=await fetch("/__auth/login",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({credential})});
-    if(response.ok) location.reload(); else document.getElementById("message").textContent="這個帳號不能使用，請改用學校帳號。";
+    if(response.ok) location.reload(); else document.getElementById("message").textContent="這個帳號不能使用，請改用${domain ? "學校" : "管理者指定的"}帳號。";
   }});
   google.accounts.id.renderButton(document.getElementById("button"),{theme:"outline",size:"large",text:"signin_with",locale:"zh-TW"});
 }
@@ -79,9 +80,9 @@ const sessionCookie = (value, maxAge) => `${COOKIE}=${value}; Path=/; Secure; Ht
 
 export async function handle({ request, env, next }, keysProvider = googleKeys) {
   const clientId = env.GOOGLE_CLIENT_ID;
-  const domain = env.ALLOWED_DOMAIN;
-  if (!clientId || !domain) return page("<h1>尚未設定登入</h1><p>網站管理者還沒填 GOOGLE_CLIENT_ID 與 ALLOWED_DOMAIN。</p>", 503);
+  const domain = String(env.ALLOWED_DOMAIN ?? "").trim().replace(/^@/, "");
   const emails = String(env.ALLOWED_EMAILS ?? "").split(",").map((item) => item.trim().toLowerCase()).filter(Boolean);
+  if (!clientId || !(domain || emails.length)) return page("<h1>尚未設定登入</h1><p>網站管理者還沒填 GOOGLE_CLIENT_ID，以及 ALLOWED_DOMAIN 或 ALLOWED_EMAILS。</p>", 503);
   const url = new URL(request.url);
   const check = async (token) => verifyIdToken(token, { clientId, domain, emails, blocked: env.BLOCKED_ACCOUNT_PATTERN, keys: await keysProvider() });
 

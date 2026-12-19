@@ -5,8 +5,9 @@ compatibility_date = "2026-11-01"
 
 [vars]
 GOOGLE_CLIENT_ID = "xxxxxxxx.apps.googleusercontent.com"
+# 下面兩項至少填一項：整個學校網域，或只放行指定帳號（只用名單時刪掉 ALLOWED_DOMAIN 這行）
 ALLOWED_DOMAIN = "your-school.edu.tw"
 # 選用：網域內要擋掉的帳號（比對 @ 前面那段）。下例擋掉以入學年 100～200 開頭的學生帳號
 # BLOCKED_ACCOUNT_PATTERN = '^(1[0-9]{2}|200)'
-# 選用：另外放行的個人帳號（逗號分隔的完整信箱）
+# 指定放行的帳號（逗號分隔的完整信箱）；可以和網域並用，也可以單獨使用
 # ALLOWED_EMAILS = "someone@gmail.com"
