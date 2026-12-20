@@ -12,6 +12,10 @@
 
 - <https://timetable-swap.pages.dev/>
 
+## 粉絲專頁
+
+更新消息與使用分享：[粉絲專頁](https://www.facebook.com/profile.php?id=61597837557350)
+
 ## 教學影片
 
 點一下即可下載觀看（中文旁白與字幕，虛構示範資料）：
