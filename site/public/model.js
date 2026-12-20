@@ -49,6 +49,16 @@ export function parsePeriodNumber(value) {
   return match ? CHINESE_NUMBERS[match[1]] ?? null : null;
 }
 
+// 找老師可打多位（頓號、逗號或空白分隔，任一符合即列出）；沒打字＝全部符合。
+export function teacherSearchTerms(search) {
+  return String(search ?? "").split(/[、，,\s]+/).filter(Boolean);
+}
+
+export function matchesTeacherSearch(teacher, search) {
+  const terms = teacherSearchTerms(search);
+  return !terms.length || terms.some((term) => String(teacher?.name ?? "").includes(term) || String(teacher?.code ?? "").includes(term));
+}
+
 export function splitLabel(value) {
   const [code = "", ...rest] = clean(value).split("｜");
   return { code: clean(code), label: clean(rest.join("｜")) || clean(code) };
@@ -798,7 +808,7 @@ function teacherName(model, teacherCode) {
   return model.teachers.find((teacher) => teacher.code === teacherCode)?.name ?? teacherCode;
 }
 
-function lessonKey(lesson) {
+export function lessonKey(lesson) {
   return lesson?.id ?? [lesson?.teacherCode, lesson?.classCode, lesson?.day, lesson?.period, lesson?.date].join("|");
 }
 

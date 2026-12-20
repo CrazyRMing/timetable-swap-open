@@ -12,6 +12,7 @@ import {
   findCandidates,
   homeroomTeacherCodes as getHomeroomTeacherCodes,
   isRunningCourse,
+  lessonKey,
   lessonDisplay,
   lessonsAt,
   maskTeacherNames,
@@ -24,7 +25,7 @@ import {
   slotKey,
   validateScheduleData,
   weekInfoForDate,
-  isIrregularClassCode,
+  isIrregularClassCode, matchesTeacherSearch, teacherSearchTerms
 } from "./model.js";
 import { SCHOOL_CONFIG } from "./school-config.js";
 
@@ -48,10 +49,8 @@ const state = {
   tasks: [],
   activeTaskId: "",
   selectedTaskIds: new Set(),
-  teacherFilter: new Set(),
   teacherFilterSearch: "",
   exchangeDays: new Set(DEFAULT_EXCHANGE_DAYS),
-  exchangeDayOverrides: new Set(),
   showMulti: false,
   showSubstitute: false,
   showSwap: true,
@@ -170,17 +169,9 @@ function boardDays() {
   return VISIBLE_DAYS.filter((day) => state.exchangeDays.has(day));
 }
 
-function syncExchangeDayFilter() {
-  document.querySelectorAll("#exchangeDayFilter [data-exchange-day]").forEach((input) => {
-    input.checked = state.exchangeDays.has(input.dataset.exchangeDay);
-  });
-}
-
 function candidateExchangeDays(task) {
-  const selectedDays = new Set(state.exchangeDays);
-  if (task?.lesson?.day !== "六") return selectedDays;
-  const optedInOtherDays = [...state.exchangeDayOverrides].some((day) => day !== "六" && selectedDays.has(day));
-  return optedInOtherDays ? selectedDays : new Set(["六"]);
+  // 週六的課預設只找週六；開了「開放與其他課程調課」才連平日一起找。
+  return task?.lesson?.day === "六" && !SCHOOL_CONFIG.allowMixedSwap ? new Set(["六"]) : new Set(state.exchangeDays);
 }
 
 function formatTime(value) {
@@ -258,27 +249,18 @@ function exactSubjectTeacherCodes(task) {
   return new Set(state.model.lessons.filter((lesson) => lesson.teacherCode && wanted.has(subjectKey(lesson.course))).map((lesson) => lesson.teacherCode));
 }
 
-function matchesTeacherSearch(teacher, search) {
-  return teacher.name.includes(search) || teacher.code.includes(search);
-}
-
-// 搜尋到的老師直接勾選，不必再到「＋教師」清單勾一次。
+// 搜尋到的老師即使不在目前的代課教師池，也一併列入。
 function setTeacherSearch(value) {
   state.teacherFilterSearch = value;
   state.candidateSearchCache.clear();
-  const search = value.trim();
-  if (state.showSubstitute && search) {
-    state.model.teachers.filter((teacher) => matchesTeacherSearch(teacher, search)).forEach((teacher) => state.teacherFilter.add(teacher.code));
-  }
   renderAll();
 }
 
 function substituteTeacherCodes(task) {
   const codes = substituteTeacherPoolCodes(task);
-  const search = state.showSubstitute ? state.teacherFilterSearch.trim() : "";
-  if (search) {
+  if (state.showSubstitute && teacherSearchTerms(state.teacherFilterSearch).length) {
     state.model.teachers
-      .filter((teacher) => matchesTeacherSearch(teacher, search))
+      .filter((teacher) => matchesTeacherSearch(teacher, state.teacherFilterSearch))
       .forEach((teacher) => codes.add(teacher.code));
   }
   return codes;
@@ -589,62 +571,12 @@ function populateControls() {
   $("endDate").value = state.endDate;
 }
 
-function renderTeacherFilter() {
-  const container = $("teacherFilter");
-  const count = $("teacherFilterCount");
-  const task = activeTask();
-  if (!task) {
-    if (count) count.textContent = "";
-    container.innerHTML = '<span class="filter-empty">選擇課務後顯示符合前兩項篩選的教師。</span>';
-    return;
-  }
-  const search = state.teacherFilterSearch.trim();
-  const selectedAngle = activeMultiAngle(task);
-  const eligible = new Set(candidatesIgnoringTeacherFilter()
-    .filter((candidate) => modeEnabled(candidate.type))
-    .filter((candidate) => candidate.type !== "多角調" || Number(candidate.angle) === selectedAngle)
-    .map((candidate) => candidate.teacher.code));
-  const candidatesByTeacher = new Map();
-  candidatesIgnoringTeacherFilter().forEach((candidate) => {
-    if (!candidatesByTeacher.has(candidate.teacher.code)) candidatesByTeacher.set(candidate.teacher.code, []);
-    candidatesByTeacher.get(candidate.teacher.code).push(candidate);
-  });
-  if (count) count.textContent = `已選 ${[...eligible].filter((code) => state.teacherFilter.has(code)).length}/${eligible.size}`;
-  const teacherPool = state.showSubstitute ? substituteTeacherCodes(task) : candidateTeacherCodes();
-  let teachers = state.model.teachers.filter((teacher) => {
-    const inPool = teacherPool.has(teacher.code);
-    return inPool && (!search || matchesTeacherSearch(teacher, search));
-  });
-  if (state.showSubstitute) {
-    const order = new Map(orderedSubstituteTeacherCodes(task).map((code, index) => [code, index]));
-    teachers = teachers.sort((left, right) => (order.get(left.code) ?? Number.MAX_SAFE_INTEGER) - (order.get(right.code) ?? Number.MAX_SAFE_INTEGER));
-  }
-  if (!teachers.length) {
-    container.innerHTML = '<span class="filter-empty">目前沒有符合處理方式與星期篩選的教師。</span>';
-    return;
-  }
-  container.innerHTML = teachers.map((teacher) => {
-    const teacherCandidates = candidatesByTeacher.get(teacher.code) ?? [];
-    const noLegalDate = !state.showSubstitute && teacherCandidates.length > 0 && teacherCandidates.every((candidate) => planningDateOptions(candidate, task).length === 0);
-    const disabled = !eligible.has(teacher.code) || noLegalDate;
-    const disabledReason = noLegalDate
-      ? "本學期沒有符合日期"
-      : state.showSubstitute ? "目前沒有符合空堂或日期條件" : "目前沒有符合日期、節次或調課條件";
-    return `
-    <label class="teacher-chip ${disabled ? "disabled" : ""}" title="${disabled ? disabledReason : ""}">
-      <input type="checkbox" data-teacher-filter="${escapeHtml(teacher.code)}" ${state.teacherFilter.has(teacher.code) && !disabled ? "checked" : ""} ${disabled ? "disabled" : ""}>
-      ${escapeHtml(teacher.name)}${disabled ? `（${escapeHtml(disabledReason)}）` : ""}
-    </label>
-  `;
-  }).join("");
-}
-
 function renderSubstitutePoolControls() {
   const modes = $("filterModes");
   if (!modes) return;
   let controls = $("substitutePoolControls");
   if (!controls) {
-    modes.insertAdjacentHTML("afterend", '<div id="substitutePoolControls" class="substitute-pool-controls"><span>代課教師池</span><label><input type="radio" name="substitutePool" value="class" checked>該班級授課教師</label><label><input type="radio" name="substitutePool" value="subject">同科目／同領域教師</label><input id="substituteTeacherSearch" class="substitute-teacher-search" type="search" aria-label="搜尋全體教師" placeholder="搜尋全體教師（姓名或代碼）" autocomplete="off"><span id="substitutePoolNote" class="field-hint"></span></div>');
+    modes.insertAdjacentHTML("afterend", '<div id="substitutePoolControls" class="substitute-pool-controls"><span>代課教師池</span><label><input type="radio" name="substitutePool" value="class" checked>該班級授課教師</label><label><input type="radio" name="substitutePool" value="subject">同科目／同領域教師</label><input id="substituteTeacherSearch" class="substitute-teacher-search" type="search" aria-label="找老師，可打多位" placeholder="找老師，可打多位：洪、陳" autocomplete="off"><span id="substitutePoolNote" class="field-hint"></span></div>');
     controls = $("substitutePoolControls");
     controls.addEventListener("input", (event) => {
       if (!event.target.matches("#substituteTeacherSearch")) return;
@@ -663,15 +595,12 @@ function renderSubstitutePoolControls() {
       state.substitutePoolSource = event.target.value;
       state.candidateSearchCache.clear();
       state.selectedCandidateKeys.clear();
-    state.teacherFilter = substituteTeacherCodes(activeTask());
       renderAll();
     });
   }
   controls.hidden = !state.showSubstitute;
   const searchBox = $("substituteTeacherSearch");
   if (searchBox && searchBox.value !== state.teacherFilterSearch) searchBox.value = state.teacherFilterSearch;
-  const groupSearch = $("teacherFilterSearch");
-  if (groupSearch && groupSearch.value !== state.teacherFilterSearch) groupSearch.value = state.teacherFilterSearch;
   controls.querySelectorAll("[name=substitutePool]").forEach((input) => { input.checked = input.value === state.substitutePoolSource; });
   const task = activeTask();
   const count = orderedSubstituteTeacherCodes(task).length;
@@ -831,11 +760,12 @@ function visibleCandidates() {
   const task = activeTask();
   if (!task) return [];
   const angle = activeMultiAngle(task);
-  const search = state.teacherFilterSearch.trim();
+  // 搜尋框只在代課模式顯示，其他模式不可用看不到的條件篩掉方案。
+  const search = state.showSubstitute ? state.teacherFilterSearch : "";
   return candidatesIgnoringTeacherFilter().filter((candidate) => {
-    // 搜尋姓名時只列符合的老師（學校排代照留；多角調是整串鏈，不套用）。
-    if (search && !isSchoolAssignment(candidate) && candidate.type !== "多角調" && !matchesTeacherSearch(candidate.teacher, search)) return false;
-    if (!modeEnabled(candidate.type) || (!isSchoolAssignment(candidate) && !state.teacherFilter.has(candidate.teacher.code))) return false;
+    // 搜尋姓名時只列符合的老師（學校排代照留）。
+    if (!isSchoolAssignment(candidate) && !matchesTeacherSearch(candidate.teacher, search)) return false;
+    if (!modeEnabled(candidate.type)) return false;
     if (candidate.type === "多角調" && Number(candidate.angle) !== angle) return false;
     return true;
   });
@@ -889,7 +819,7 @@ function chainAskModel() {
   const leg = multiChainLayers(pick)[progress.current - 1];
   // 倒數第二位：每個最後一層選項都是他可以換的「1」。
   const next = progress.lastLayer ? [] : [...new Map(proposalCandidates(proposal).map((candidate) => multiChainLayers(candidate)[progress.current]).filter(Boolean).map((item) => [legSignature(item), item])).values()];
-  return { task, leg, next, last: progress.lastLayer, teacherCode: leg.toTeacherCode };
+  return { task, leg, next, last: progress.lastLayer, teacherCode: leg.toTeacherCode, step: progress.total - progress.current + 1 };
 }
 
 // 這一格在被問老師的課表上要怎麼寫；不相關的格子回傳空字串，照一般課表畫。
@@ -899,11 +829,11 @@ function chainAskCellHtml(ask, day, period, lesson) {
   const parts = [];
   if (at(ask.leg.fromLesson)) {
     parts.push(`<strong class="related-date">${escapeHtml(officeDateText(ask.task.date))}</strong>`);
-    if (ask.next[0]?.fromLesson) parts.push(block("start", "原本這節（換出去 1）", ask.next[0].fromLesson));
-    parts.push(block("start", ask.last ? "改上" : "改上（2）", ask.leg.fromLesson));
+    if (ask.next[0]?.fromLesson) parts.push(block("out", `（${ask.step - 1}）移出`, ask.next[0].fromLesson));
+    parts.push(block("in", `（${ask.step}）移入`, ask.leg.toLesson));
   }
-  if (at(ask.leg.toLesson)) parts.push(block("2", ask.last ? "換出去" : "換出去（2）", lesson ?? ask.leg.toLesson));
-  ask.next.filter((item) => at(item.toLesson)).forEach((item) => parts.push(block("1", "改上（1）", item.toLesson)));
+  if (at(ask.leg.toLesson)) parts.push(block("2", `（${ask.step}）移出`, lesson ?? ask.leg.toLesson));
+  ask.next.filter((item) => at(item.toLesson)).forEach((item) => parts.push(block("1", `（${ask.step - 1}）移入`, item.fromLesson)));
   return parts.join("");
 }
 
@@ -943,6 +873,25 @@ function multiChainItems(proposal) {
   return { progress, items: [...items.values()] };
 }
 
+// 調課鏈的起點格：每一層在這一節要對調的課各成一塊，箭頭各接自己那一塊。
+// 依對方格子的節次、星期由上而下排，箭頭才不會交叉。
+function chainStartHtml(chain) {
+  const { current, lastLayer } = chain.progress;
+  const blocks = new Map();
+  chain.items.forEach(({ layer, leg }) => {
+    if (!leg.fromLesson) return;
+    const key = `${layer}|${lessonKey(leg.fromLesson)}`;
+    if (!blocks.has(key)) blocks.set(key, { key, layer, leg });
+  });
+  const rank = ({ toLesson }) => Number(toLesson?.period ?? 0) * 10 + VISIBLE_DAYS.indexOf(toLesson?.day);
+  return [...blocks.values()].sort((x, y) => rank(x.leg) - rank(y.leg) || y.layer - x.layer).map(({ key, layer, leg }) => {
+    const vacate = current && !lastLayer && layer === current + 1;
+    const takes = layer === current;
+    const label = `（${chain.progress.total - layer + 1}）移出`;
+    return `<div class="chain-part${current && !vacate && !takes ? " chain-cell-dim" : ""}" data-chain-block="${escapeHtml(key)}"><span class="chain-free-label">${escapeHtml(label)}</span>${renderCellLines(leg.fromLesson)}</div>`;
+  }).join("");
+}
+
 function multiChainItemsHtml(proposal, chain, day, period) {
   const here = chain.items.filter(({ leg }) => leg.toLesson?.day === day && leg.toLesson?.period === period);
   if (!here.length) return "";
@@ -951,9 +900,10 @@ function multiChainItemsHtml(proposal, chain, day, period) {
   return `<div class="cell-options">${here.map(({ layer, leg, candidateKeys }) => {
     const key = legSignature(leg);
     const done = progress.agreed.has(key);
-    // 問第 k 位老師時同時問兩堂：第 k+1 層（① 先把原節次空出來）與第 k 層（② 空出來後改上前一位的課）。
-    const mark = !progress.current ? "" : key === progress.focusKey ? (progress.lastLayer ? "詢問中" : "②") : layer === progress.current + 1 ? "①" : "";
-    const stateClass = mark ? "chain-current" : done ? "chain-done" : progress.current ? "chain-todo" : "chain-open";
+    // 只有被問的老師那張卡片標「詢問中」；下一位老師的卡片畫灰色。
+    const mark = progress.current && key === progress.focusKey ? "詢問中" : "";
+    const other = progress.current && !progress.lastLayer && layer === progress.current + 1;
+    const stateClass = other ? "chain-other" : mark ? "chain-current" : done ? "chain-done" : progress.current ? "chain-todo" : "chain-open";
     // 問倒數第二位時，最後一層的格子是「勾出他願意換的」（可複選）；其他時候點格子＝問這位老師，已同意的則是設定日期。
     const choosable = confirming && progress.penultimate && layer === progress.total && proposalCandidates(proposal).length > 1;
     const picked = choosable && candidateKeys.some((item) => state.selectedCandidateKeys.has(item));
@@ -963,7 +913,7 @@ function multiChainItemsHtml(proposal, chain, day, period) {
     const tagName = confirming ? "button" : "div";
     const action = choosable ? `type="button" data-chain-pick="${escapeHtml(candidateKeys[0])}" aria-pressed="${picked}"`
       : confirming ? `type="button" data-chain-cell="${escapeHtml(key)}"` : "";
-    return `<${tagName} ${action} class="board-option chain-item ${stateClass}${picked ? " selected" : ""}" data-chain-leg="${escapeHtml(key)}" data-chain-layer="${layer}">${chainLayerTag(`第${layer}層${done && confirming ? " ✓" : ""}`)}${mark ? `<span class="chain-ask-mark">${mark}</span>` : ""}<span class="chain-lines">${renderCellLines(leg.toLesson)}</span>${foot ? `<small>${escapeHtml(foot)}</small>` : ""}</${tagName}>`;
+    return `<${tagName} ${action} class="board-option chain-item ${stateClass}${picked ? " selected" : ""}" data-chain-leg="${escapeHtml(key)}" data-chain-layer="${layer}" data-chain-from="${escapeHtml(leg.fromLesson ? `${layer}|${lessonKey(leg.fromLesson)}` : "")}">${chainLayerTag(`第${layer}層${done && confirming ? " ✓" : ""}`)}${mark ? `<span class="chain-ask-mark">${mark}</span>` : ""}<span class="chain-lines">${renderCellLines(leg.toLesson)}</span>${foot ? `<small>${escapeHtml(foot)}</small>` : ""}</${tagName}>`;
   }).join("")}</div>`;
 }
 
@@ -1048,6 +998,31 @@ function chainDateRowsHtml(proposal, progress) {
 }
 
 // 週課表上方的調課鏈列：建鏈時可以點前面的老師退回那一層；確認時寫出這一層要問誰、問什麼。
+// 被問的老師要同意哪幾堂，用整句中文寫出來。號碼是整條鏈的先後（先空出、再補入），和箭頭上的相同。
+function chainAskListHtml(proposal, progress) {
+  if (!progress.current) return "";
+  const task = taskFromProposal(proposal);
+  const legs = chainLegs(proposal);
+  const asked = legs.find((item) => item.key === progress.focusKey);
+  if (!task || !asked) return "";
+  const step = progress.total - progress.current + 1;
+  const name = (lesson) => `${lesson.classCode} ${lesson.course}`;
+  const here = `${officeDateText(task.date)}（${DAY_LABELS[task.lesson.day] ?? ""}）第 ${task.lesson.period} 節`;
+  const there = (key, lesson) => {
+    const dates = chainLegDates(proposal, key);
+    const when = dates.length ? dates.map(officeDateText).join("、") : "";
+    const day = DAY_LABELS[lesson.day] ?? "";
+    return `${when ? `${when}（${day}）` : day}第 ${lesson.period} 節${dates.length > 1 ? "（日期擇一）" : dates.length ? "" : "（日期未定）"}`;
+  };
+  const line = (number, mine, from, to, otherName, other) => `<li><strong>（${number}）${escapeHtml(name(mine))}</strong>：${escapeHtml(from)} 移到 ${escapeHtml(to)}，與${escapeHtml(otherName ?? "")}的 ${escapeHtml(name(other))} 對調。</li>`;
+  const next = progress.lastLayer ? [] : [...new Map(proposalCandidates(proposal).map((candidate) => multiChainLayers(candidate))
+    .filter((layers) => legSignature(layers[progress.current - 1]) === progress.focusKey && layers[progress.current])
+    .map((layers) => [legSignature(layers[progress.current]), layers[progress.current]])).entries()];
+  const rows = next.map(([key, leg]) => line(step - 1, leg.fromLesson, here, there(key, leg.toLesson), leg.toTeacherName, leg.toLesson));
+  rows.push(line(step, asked.leg.toLesson, there(asked.key, asked.leg.toLesson), here, getTeacherName(asked.leg.fromLesson.teacherCode), asked.leg.fromLesson));
+  return `<ul class="chain-ask-list">${rows.join("")}</ul>${next.length > 1 ? '<p class="chain-hint">（' + (step - 1) + '）有多個選項，先問清楚願意換哪幾個，在課表上點選（可複選）。</p>' : ""}`;
+}
+
 function renderChainBar() {
   const bar = $("multiChainBar");
   if (!bar) return;
@@ -1059,7 +1034,7 @@ function renderChainBar() {
   const proposal = task ? getTaskProposal(task.id) : null;
   const askView = chainAskModel();
   if (askView) {
-    bar.innerHTML = `<div class="chain-ask-bar"><p class="chain-hint">這是給 ${escapeHtml(askView.leg.toTeacherName ?? "")} 看的畫面，可以用「下載圖片」傳給他。</p><button type="button" class="button button-secondary" data-chain-ask-exit>回確認畫面</button></div>`;
+    bar.innerHTML = `<div class="chain-ask-bar"><p class="chain-hint">這是給 ${escapeHtml(askView.leg.toTeacherName ?? "")} 看的畫面，可以用「下載圖片」傳給他。</p>${chainAskListHtml(getTaskProposal(task.id), chainProgressOf(getTaskProposal(task.id)))}<button type="button" class="button button-secondary" data-chain-ask-exit>回確認畫面</button></div>`;
     bar.hidden = false;
     return;
   }
@@ -1073,16 +1048,9 @@ function renderChainBar() {
   }
   if (build) {
     const blocked = build.tree.blockedLesson;
-    const chips = [
-      { name: "我", back: -1 },
-      // 建鏈時還沒詢問任何人，已選的老師不標 ✓（✓ 只代表「已同意」）。
-      { layer: 1, name: build.root.teacher.name, back: 0 },
-      ...build.nodes.map((node, index) => ({ layer: index + 2, name: node.teacherName, back: index + 1 })),
-      { layer: build.layer, name: build.picks.length ? [...new Set(build.picks.map((key) => build.tree.children.find((child) => child.key === key)?.teacherName ?? ""))].join("／") : "？", state: "current", here: true },
-    ];
-    chips.at(-2).back = null; // 目前所在那位老師不用再點
+    const undoLayer = build.nodes.length ? `<button type="button" class="button button-secondary" data-multi-back="${build.nodes.length - 1}">退回上一層</button>` : "";
     const touch = !canHoverPreview() ? "手機上點一下先看箭頭，再點一次才選定。" : "";
-    bar.innerHTML = `${chainStripHtml(chips)}<p class="chain-hint"><strong>第 ${build.layer} 層：幫 ${escapeHtml(getTeacherName(blocked.teacherCode))} 空出${escapeHtml(DAY_LABELS[blocked.day] ?? "")}第 ${escapeHtml(blocked.period)} 節。</strong>${build.last ? `點選候選課（可複選），那位老師接手「${escapeHtml(lessonBrief(blocked))}」；選好按「確定」。` : `點一堂候選課，那位老師就接手「${escapeHtml(lessonBrief(blocked))}」。`}${touch}點上面的名字可以退回，點「我」取消這條鏈。</p>`;
+    bar.innerHTML = `<p class="chain-hint"><strong>第 ${build.layer} 層：幫 ${escapeHtml(getTeacherName(blocked.teacherCode))} 空出${escapeHtml(DAY_LABELS[blocked.day] ?? "")}第 ${escapeHtml(blocked.period)} 節。</strong>${build.last ? `點選候選課（可複選），那位老師接手「${escapeHtml(lessonBrief(blocked))}」；選好按「確定」。` : `點一堂候選課，那位老師就接手「${escapeHtml(lessonBrief(blocked))}」。`}${touch}</p><div class="chain-fail">${undoLayer}<button type="button" class="button button-secondary" data-multi-back="-1">取消這條鏈</button></div>`;
     bar.hidden = false;
     return;
   }
@@ -1100,10 +1068,9 @@ function renderChainBar() {
   let hint;
   if (proposal.status === "confirmed") hint = `整條調課鏈已確認。全局視角會用同一個顏色標出 #${taskDisplayNumber(task.id)}-1、#${taskDisplayNumber(task.id)}-2…。`;
   else if (progress.current) {
-    const choose = progress.penultimate && candidates.length > 1;
-    hint = `現在詢問 ${focusName}${progress.lastLayer ? "，同意就按" : "：課表上 1、2 兩堂都同意才按"}「確認 ${focusName} 同意」${choose ? "；先點選他願意換的 1（可複選）" : ""}。`;
-  } else if (!progress.allAgreed) hint = "先問哪一位都可以：點上面的名字，或點課表上的格子。";
-  else if (!pick) hint = `有 ${progress.complete.length} 個最後一層選項都全員同意：點上面的名字選一個採用。`;
+    hint = `現在詢問 ${focusName}，請他同意下面${progress.lastLayer ? "這堂調課，同意就按" : "兩堂調課，兩堂都同意才按"}「確認 ${focusName} 同意」。`;
+  } else if (!progress.allAgreed) hint = "先問哪一位都可以：點課表上他的格子。";
+  else if (!pick) hint = `有 ${progress.complete.length} 個最後一層選項都全員同意：點課表上的格子選一個採用。`;
   else hint = planDatesComplete(pick, task) ? "全部同意，日期也都定了，按「確認」完成。" : "全部老師都同意了。每一堂都選定唯一一天，才能按「確認」。";
   const failControls = progress.current
     ? `<div class="chain-fail"><input class="report-school-input" data-chain-fail-reason type="text" maxlength="80" placeholder="失敗原因（例如：對方不同意）" aria-label="失敗原因"><button type="button" class="button button-secondary" data-chain-fail>記錄失敗</button><button type="button" class="button button-secondary" data-chain-ask-open>給老師看的畫面</button><small>${progress.failureDropsOption ? "只刪掉這個最後一層選項，其他選項保留。" : "整條調課鏈退回紅色，紀錄保留。"}</small></div>`
@@ -1113,7 +1080,7 @@ function renderChainBar() {
   const askKey = `${proposal.id}|${progress.current ? progress.focusKey : ""}`;
   if (bar.dataset.askKey !== askKey) bar.dataset.failText = "";
   bar.dataset.askKey = askKey;
-  bar.innerHTML = `${chainStripHtml(proposalChainChips(proposal, confirming))}<p class="chain-hint">${hint}</p>${failControls}${undoButton}${confirming ? chainDateRowsHtml(proposal, progress) : ""}`;
+  bar.innerHTML = `<p class="chain-hint">${hint}</p>${chainAskListHtml(proposal, progress)}${failControls}${undoButton}${confirming ? chainDateRowsHtml(proposal, progress) : ""}`;
   if (failControls) bar.querySelector("[data-chain-fail-reason]").value = bar.dataset.failText;
   bar.hidden = false;
 }
@@ -1389,13 +1356,6 @@ function renderWeeklyBoard(board = $("weeklyBoard"), tabs = $("weekTabs")) {
   const build = multiBuild();
   const ask = chainAskModel();
   const chain = !ask && savedProposal && isMultiProposal(savedProposal) ? multiChainItems(savedProposal) : null;
-  // 詢問某位老師時，起點格要寫出他在這一節「要改上的課」（第 2 位起是上一位老師的課，不是我的課）
-  // 與「原本的課」（箭頭 1 要換出去的那堂；最後一位這節沒課），被問的人才看得懂是跟誰換。
-  const askedLayers = chain?.progress.current
-    ? multiChainLayers(proposalCandidates(savedProposal)[chain.progress.pickIndex]) : null;
-  const askedLeg = askedLayers?.[chain.progress.current - 1];
-  const askedOwn = askedLeg
-    ? { name: askedLeg.toTeacherName ?? "", first: chain.progress.current === 1, last: chain.progress.lastLayer, incoming: askedLeg.fromLesson, own: askedLayers[chain.progress.current]?.fromLesson } : null;
   let candidates = build || chain || ask ? [] : task ? (savedProposal ? displayProposalCandidates(savedProposal) : visibleCandidates()) : [];
   // 待詢問課務一次只處理一個方案：選定後只顯示該方案，其餘方案在取消勾選後才回到我的週課表。
   if (savedProposal?.status === "confirming") {
@@ -1474,16 +1434,15 @@ function proposalChosenDates(proposal) {
         : "";
       const taskNumber = displayTask ? `<span class="task-number">${escapeHtml(taskDisplayNumber(displayTask.id))}</span>` : "";
       // 課名一律保留在格子上；候選若就是這堂課，只在下方顯示精簡勾選列，不再把課名清空。
-      const askedCell = askedOwn && taskInCell && task && taskInCell.id === task.id;
+      const chainStart = chain && taskInCell && task && taskInCell.id === task.id ? chainStartHtml(chain) : "";
       // 建鏈時的紅格：上段「要空出」的課（醒目），下段「因為改上」換進來的課（淡）；已談定的那格標層數。
-      const cellContent = blockedHere ? `<span class="chain-free-label">要空出</span>${renderCellLines(lesson)}`
+      const cellContent = blockedHere ? `<div class="chain-part" data-chain-block="out"><span class="chain-free-label">要空出</span>${renderCellLines(lesson)}</div>`
         : settledHere ? `${chainLayerTag(`第${build.layer - 1}層 已談定`)}${renderCellLines(lesson)}`
-        : askedCell && lesson ? (askedOwn.first ? `<span class="chain-free-label">換進來（2）</span>${renderCellLines(lesson)}` : `<div class="chain-cell-dim">${renderCellLines(lesson)}</div>`)
+        : chainStart ? chainStart
         : lesson ? renderCellLines(lesson) : relatedTask ? "" : renderCellLines(null);
       const relatedContent = blockedHere && relatedTask
-        ? `<div class="related-task-lines"><span class="chain-free-label">因為改上${build.layer === 2 ? "（你的課）" : ""}</span><strong class="related-date">${escapeHtml(officeDateText(relatedTask.date))}</strong>${renderCellLines(build.incoming)}</div>`
-        : askedCell
-        ? `${askedOwn.first || !askedOwn.incoming ? "" : `<div class="related-task-lines"><span class="chain-free-label">${escapeHtml(askedOwn.name)}改上${askedOwn.last ? "" : "（2）"}</span>${renderCellLines(askedOwn.incoming)}</div>`}${askedOwn.own ? `<div class="related-task-lines chain-asked-own"><span class="chain-free-label">${escapeHtml(askedOwn.name)}原本這節（換出去 1）</span>${renderCellLines(askedOwn.own)}</div>` : ""}`
+        ? `<div class="related-task-lines" data-chain-block="in"><span class="chain-free-label">因為改上${build.layer === 2 ? "（你的課）" : ""}</span><strong class="related-date">${escapeHtml(officeDateText(relatedTask.date))}</strong>${renderCellLines(build.incoming)}</div>`
+        : chainStart ? ""
         : relatedTask
         ? `<div class="related-task-lines${lesson ? "" : " standalone"}"><strong class="related-date">${escapeHtml(officeDateText(relatedTask.date))}</strong>${renderCellLines(relatedTask.lesson)}</div>`
         : "";
@@ -1572,7 +1531,7 @@ function renderCandidates() {
   list.hidden = !selected.length || !proposal || isMultiProposal(proposal);
   if (!candidates.length) {
     list.className = "candidate-list empty-list";
-    list.textContent = proposal ? "這堂課沒有保存的預計方案。" : "目前沒有符合篩選條件的方案，請調整處理方式、星期或教師篩選。";
+    list.textContent = proposal ? "這堂課沒有保存的預計方案。" : "目前沒有符合篩選條件的方案，請調整處理方式，或清除搜尋。";
     return;
   }
   if (list.hidden) {
@@ -2411,22 +2370,23 @@ function drawChainArrows(board) {
   } else if (chainAskModel()) {
     const ask = chainAskModel();
     const accent = getComputedStyle(board).getPropertyValue("--accent").trim() || "#003153";
-    const start = board.querySelector('[data-chain-ask="start"]');
     for (const item of board.querySelectorAll('[data-chain-ask="1"], [data-chain-ask="2"]')) {
+      // 1＝他要空出的那一節、2＝空出後改上的課。
+      const start = board.querySelector(`[data-chain-ask="${item.dataset.chainAsk === "1" ? "out" : "in"}"]`);
       const ends = linkEnds(board, start, item);
-      if (ends) arrows.push({ ...ends, label: ask.last ? "" : item.dataset.chainAsk, color: accent });
+      if (ends) arrows.push({ ...ends, label: String(item.dataset.chainAsk === "1" ? ask.step - 1 : ask.step), color: accent });
     }
   } else if (multiBuild()) {
     // 建鏈（標籤與確認時一致：1＝先空出這一節、2＝空出後改上的課）：上一層已談定的對調畫灰色虛線標 2；已勾選或正在預覽（滑鼠移過、鍵盤選到、手機點第一下）的候選畫深藍。
     const build = multiBuild();
     const start = board.querySelector(".multi-blocked");
-    const ends = linkEnds(board, start, board.querySelector(".chain-settled"));
+    const ends = linkEnds(board, start?.querySelector('[data-chain-block="in"]') ?? start, board.querySelector(".chain-settled"));
     if (ends) arrows.push({ ...ends, label: "2", color: "#8a96a3", dashed: true });
     const color = getComputedStyle(board).getPropertyValue("--accent").trim() || "#003153";
     const shown = new Set([...build.picks, chainPreviewKey].filter(Boolean));
     for (const option of board.querySelectorAll(".multi-build-option")) {
       if (!shown.has(option.dataset.multiNode ?? option.dataset.multiFinal)) continue;
-      const optionEnds = linkEnds(board, start, option);
+      const optionEnds = linkEnds(board, start?.querySelector('[data-chain-block="out"]') ?? start, option);
       if (optionEnds) arrows.push({ ...optionEnds, label: "1", color });
     }
   } else {
@@ -2443,11 +2403,12 @@ function drawChainArrows(board) {
     const dateFocus = state.chainDateLeg || (dateSegment ? legSignature(dateSegment.leg) : "");
     // 每一層固定畫箭頭：正在問的深藍（問中間的老師時標 1、2），其餘灰色；已同意實線、還沒問虛線。
     const layerArrows = [...board.querySelectorAll("[data-chain-layer]")].flatMap((item) => {
-      const ends = linkEnds(board, start, item);
+      const ends = linkEnds(board, start?.querySelector(`[data-chain-block="${CSS.escape(item.dataset.chainFrom)}"]`) ?? start, item);
       if (!ends) return [];
       const layer = Number(item.dataset.chainLayer);
       const current = dateFocus ? item.dataset.chainLeg === dateFocus : asking && (item.dataset.chainLeg === progress.focusKey || (layer === progress.current + 1 && !progress.lastLayer));
-      const label = asking && !dateFocus && current && !progress.lastLayer ? (layer === progress.current ? "2" : "1") : "";
+      if (asking && !dateFocus && !current) return []; // 詢問時只畫他要同意的線
+      const label = String(progress.total - layer + 1);
       return [{ ...ends, label, current, color: current ? accent : dateFocus ? "#d3dae0" : "#8a96a3", dashed: !current && !progress.agreed.has(item.dataset.chainLeg) }];
     });
     arrows.push(...layerArrows.sort((x, y) => x.current - y.current)); // 正在問的畫在最上面
@@ -2644,9 +2605,7 @@ function renderAll() {
   else if (askView) state.boardTeacherCode = askView.teacherCode;
   else if (activeTask() && (activeProposal ? isMultiProposal(activeProposal) : state.showMulti)) state.boardTeacherCode = state.currentTeacherCode;
   renderChainBar();
-  syncExchangeDayFilter();
   renderMultiSummary();
-  renderTeacherFilter();
   renderSubstitutePoolControls();
   renderHomeroomSettingsControls();
   // Keep the primary board mounted. Active task candidates are rendered in-place.
@@ -3249,9 +3208,7 @@ function arrangementState() {
     endDate: state.endDate,
     startPeriod: state.startPeriod,
     endPeriod: state.endPeriod,
-    exchangeDays: [...state.exchangeDays],
     multiAngleFilter: state.multiAngleFilter,
-    exchangeDayOverrides: [...state.exchangeDayOverrides],
     substitutePoolSource: state.substitutePoolSource,
     homeroomSelections: state.homeroomSelections,
     multiFailedBranches: state.multiFailedBranches,
@@ -3328,9 +3285,6 @@ function applySavedState(saved) {
   state.startPeriod = saved.startPeriod ?? 1;
   state.endPeriod = saved.endPeriod ?? (availablePeriods().at(-1) ?? 7);
   state.multiAngleFilter = ["min", "3", "4", "5"].includes(String(saved.multiAngleFilter)) ? String(saved.multiAngleFilter) : "min";
-  const savedExchangeDays = Array.isArray(saved.exchangeDays) ? saved.exchangeDays : DEFAULT_EXCHANGE_DAYS;
-  state.exchangeDays = new Set(savedExchangeDays.filter((day) => VISIBLE_DAYS.includes(day)));
-  state.exchangeDayOverrides = new Set((Array.isArray(saved.exchangeDayOverrides) ? saved.exchangeDayOverrides : []).filter((day) => day !== "六" && VISIBLE_DAYS.includes(day)));
   state.substitutePoolSource = saved.substitutePoolSource === "subject" ? "subject" : "class";
   state.homeroomSelections = saved.homeroomSelections && typeof saved.homeroomSelections === "object"
     ? Object.fromEntries(Object.entries(saved.homeroomSelections).filter(([classCode, teacherCode]) => classCode && typeof teacherCode === "string"))
@@ -3366,19 +3320,19 @@ function refreshTasks() {
   state.tasks = getTasks();
   if (!state.activeWeekStart || !weekStarts().includes(state.activeWeekStart)) state.activeWeekStart = weekStarts()[0] ?? "";
   if (!state.tasks.some((task) => task.id === state.activeTaskId)) state.activeTaskId = "";
-  state.teacherFilter = candidateTeacherCodes();
+  syncSaturdayColumn();
   state.selectedCandidateKeys.clear();
   state.multiPathSelections.clear();
   state.candidatePlanDates.clear();
   renderAll();
 }
 
-// 週六欄只在目前教師於處理範圍內週六真的有課時顯示；換範圍或換老師都要重算，不能沿用上一次的結果。
+// 週六只在兩種情況列入：目前教師於處理範圍內週六有課，或使用者開放跨類調課且課表裡有週六課。
 function syncSaturdayColumn() {
-  if (!state.startDate || !state.endDate) return;
-  const hasSaturdayLesson = dateRange(state.startDate, state.endDate).some((date) => dateToDay(date) === "六"
+  const hasSaturdayLesson = Boolean(state.startDate && state.endDate) && dateRange(state.startDate, state.endDate).some((date) => dateToDay(date) === "六"
     && availablePeriods().some((period) => slotInRange(date, period) && lessonsAt(state.model, state.currentTeacherCode, "六", period, date).length));
-  if (hasSaturdayLesson) state.exchangeDays.add("六"); else state.exchangeDays.delete("六");
+  const mixed = SCHOOL_CONFIG.allowMixedSwap && state.model?.lessons.some((lesson) => lesson.day === "六");
+  state.exchangeDays = new Set(hasSaturdayLesson || mixed ? VISIBLE_DAYS : DEFAULT_EXCHANGE_DAYS);
 }
 
 function applyRange() {
@@ -3394,7 +3348,6 @@ function applyRange() {
   state.endDate = end;
   state.startPeriod = startPeriod;
   state.endPeriod = endPeriod;
-  syncSaturdayColumn();
   state.selectedTaskIds.clear();
   state.activeTaskId = "";
   refreshTasks();
@@ -3431,8 +3384,6 @@ function resetAdjustment() {
   state.startPeriod = 1;
   state.endPeriod = availablePeriods().at(-1) ?? 7;
   state.activeWeekStart = "";
-  state.exchangeDays = new Set(DEFAULT_EXCHANGE_DAYS);
-  state.exchangeDayOverrides.clear();
   state.substitutePoolSource = "class";
   state.homeroomSelections = {};
   state.multiFailedBranches = [];
@@ -3741,7 +3692,6 @@ function bindEvents() {
       state.allTeachersUnlocked = true;
       $("teacherUnlockDialog").close();
       populateControls();
-      state.teacherFilter = candidateTeacherCodes();
       state.candidateSearchCache.clear();
       state.multiSearchCache.clear();
       refreshTasks();
@@ -3795,7 +3745,7 @@ function bindEvents() {
     state.candidateSearchCache.clear();
     state.multiSearchCache.clear();
     state.selectedCandidateKeys.clear();
-    if (state.model) renderAll();
+    if (state.model) { syncSaturdayColumn(); renderAll(); }
   });
   $("filterModes").addEventListener("change", (event) => {
     if (!event.target.matches("[data-mode]")) return;
@@ -3818,9 +3768,6 @@ function bindEvents() {
     state.selectedCandidateKeys.clear();
     state.multiPathSelections.clear();
     state.candidateSearchCache.clear();
-    state.teacherFilter = state.showSubstitute
-      ? substituteTeacherCodes(activeTask())
-      : candidateTeacherCodes();
     renderAll();
   });
   $("multiAngleFilter").addEventListener("change", (event) => {
@@ -3829,34 +3776,6 @@ function bindEvents() {
     state.multiPathSelections.clear();
     $("multiSummary").textContent = "正在計算可行的多角調組合…";
     scheduleMultiAngleRender();
-  });
-  $("teacherFilter").addEventListener("change", (event) => {
-    if (!event.target.matches("[data-teacher-filter]")) return;
-    const code = event.target.dataset.teacherFilter;
-    if (event.target.checked) state.teacherFilter.add(code); else state.teacherFilter.delete(code);
-    renderAll();
-  });
-  $("clearTeacherFilter").addEventListener("click", () => {
-    state.teacherFilter.clear();
-    renderAll();
-  });
-  $("selectAllTeacherFilter").addEventListener("click", () => {
-    state.teacherFilter = state.showSubstitute
-      ? substituteTeacherCodes(activeTask())
-      : candidateTeacherCodes();
-    renderAll();
-  });
-  $("teacherFilterSearch").addEventListener("input", (event) => {
-    setTeacherSearch(event.target.value);
-    const poolSearch = $("substituteTeacherSearch");
-    if (poolSearch) poolSearch.value = state.teacherFilterSearch;
-  });
-  $("exchangeDayFilter").addEventListener("change", (event) => {
-    if (!event.target.matches("[data-exchange-day]")) return;
-    const day = event.target.dataset.exchangeDay;
-    state.exchangeDayOverrides.add(day);
-    if (event.target.checked) state.exchangeDays.add(day); else state.exchangeDays.delete(day);
-    renderAll();
   });
   // 紅色外框（調課衝堂）：點選後顯示「改為此節」；按下後放棄原本已確認的調課（退回待處理），改為目前這個。
   document.addEventListener("click", (event) => {
@@ -3985,9 +3904,6 @@ function bindEvents() {
     syncModeControls(proposal);
     state.candidateSearchCache.clear();
     state.boardTeacherCode = proposalBoardTeacherCode(proposal);
-    state.teacherFilter = state.showSubstitute
-      ? substituteTeacherCodes(task)
-      : candidateTeacherCodes();
     state.activeWeekStart = weekStartForDate(task.date);
     state.selectedCandidateKeys.clear();
     // 待確認課務不自動選取方案；由使用者點選對應課後再跳出日期選單。
@@ -4268,8 +4184,6 @@ async function start() {
     state.currentTeacherCode = state.model.teachers.some((teacher) => teacher.code === DEFAULT_TEACHER_CODE) ? DEFAULT_TEACHER_CODE : state.model.teachers[0]?.code ?? "";
     state.startDate = "";
     state.endDate = "";
-    state.exchangeDays = new Set(DEFAULT_EXCHANGE_DAYS);
-    state.exchangeDayOverrides.clear();
     populateControls();
     configureProcessingModeControl();
     bindEvents();

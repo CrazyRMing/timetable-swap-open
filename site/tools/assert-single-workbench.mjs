@@ -9,8 +9,8 @@ const files = Object.fromEntries(await Promise.all([
 const checks = [
   ["主週課表持續掛載", files.app.includes('renderWeeklyBoard($("weeklyBoard"), $("weekTabs"));')],
   ["課務面板固定操作列", files.index.includes('id="bottomBackButton"') && files.index.includes('id="saveSelectionButton"')],
-  ["處理方式列與週課表標題同層，展開時跨滿", files.index.includes('class="workbench-top"') && files.index.includes('id="workbenchTools"') && files.index.indexOf('class="workbench-top"') < files.index.indexOf('id="workbenchTools"') && files.style.includes("grid-template-columns: minmax(0, 1fr) minmax(280px, .95fr);") && files.style.includes(".workbench-top:has(.filter-group[open])")],
-  ["移除大型處理方式標題並保留可收合篩選", !files.index.includes("選擇這堂課的處理方式") && files.index.includes('class="processing-toolbar"') && files.index.includes('<details class="filter-group"><summary>星期</summary>') && files.index.includes('<details class="filter-group"><summary>教師</summary>')],
+  ["處理方式列與週課表標題同層，展開時跨滿", files.index.includes('class="workbench-top"') && files.index.includes('id="workbenchTools"') && files.index.indexOf('class="workbench-top"') < files.index.indexOf('id="workbenchTools"') && files.style.includes("grid-template-columns: minmax(0, 1fr) minmax(280px, .95fr);")],
+  ["移除大型處理方式標題與展開式篩選", !files.index.includes("選擇這堂課的處理方式") && files.index.includes('class="processing-toolbar"') && !files.index.includes('class="filter-group"')],
   ["課務工具列不再使用大浮動面板", files.style.includes("position: static !important") && files.style.includes(".task-view-filters")],
   ["只有選取課務顯示外框", files.style.includes(".weekly-board .board-cell.active-task") && files.style.includes(".board-cell.related-task { box-shadow: none; }") && files.app.includes("displayTask && task && displayTask.id === task.id")],
   ["調課候選不重複顯示處理方式", files.app.includes('candidate.type === "調課" ? "" : candidate.type') && files.app.includes("const optionMeta")],
