@@ -18,11 +18,11 @@
 
 ## 教學影片
 
-點一下即可下載觀看（中文旁白與字幕，虛構示範資料）：
+點一下即可在瀏覽器觀看（中文旁白與字幕，虛構示範資料）：
 
-- [如何使用](https://github.com/CrazyRMing/timetable-swap-open/releases/download/tutorial-videos/1-how-to-use.mp4)（5:43）
-- [如何部署到自己的學校](https://github.com/CrazyRMing/timetable-swap-open/releases/download/tutorial-videos/2-how-to-deploy.mp4)（2:50）
-- [用 Muse 部署](https://github.com/CrazyRMing/timetable-swap-open/releases/download/tutorial-videos/3-deploy-with-muse.mp4)（4:02）
+- [如何使用](https://timetable-videos.pages.dev/1)（5:43）
+- [如何部署到自己的學校](https://timetable-videos.pages.dev/2)（2:50）
+- [用 Muse 部署](https://timetable-videos.pages.dev/3)（4:02）
 
 ## 三分鐘試用
 
